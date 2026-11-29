@@ -1925,29 +1925,35 @@ function selectDigestPicks(matches, digestDate = new Date().toISOString().slice(
 // links can't live inside a code block, so the dashboard URL is appended after
 // it.
 function formatDigestMessage(topPicks, digestDate) {
+  const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.xantechs.predictions&pcampaignid=web_share';
   const dateTag = ticketDateTag(digestDate);
   const rule = '━━━━━━━━━━━━━━━━━━━━';
-
-  let msg = '```\n';
   const cardTitle = topPicks.length > 1 ? `TOP ${topPicks.length} PICKS` : 'PICK OF THE DAY';
-  msg += `🎟 ${cardTitle} · ${dateTag}\n`;
-  msg += `${rule}\n`;
 
-  topPicks.forEach((m, idx) => {
-    const time = utcHHMM(m.date);
-    const prob = pickConfidence(m);
+  let msg = '';
+  for (let i = 0; i < topPicks.length; i += 2) {
+    const chunk = topPicks.slice(i, i + 2);
+    msg += '```\n';
+    if (i === 0) {
+      msg += `🎟 ${cardTitle} · ${dateTag}\n`;
+      msg += `${rule}\n`;
+    }
+    chunk.forEach((m, offset) => {
+      const idx = i + offset;
+      const time = utcHHMM(m.date);
+      const prob = pickConfidence(m);
 
-    msg += `#${idx + 1}  ${(m.homeTeam || '').toUpperCase()}  v  ${(m.awayTeam || '').toUpperCase()}\n` +
-           `🏆 ${shortLeague(m.league)} · ⏰ ${time}\n` +
-           `🎯 PICK  ${shortPick(m)}\n` +
-           `📊 CONF  ${confidenceBar(prob)}  ${prob}%\n` +
-           `🛡️ SAFE  ${shortSafeOption(m)}\n` +
-           `${rule}\n`;
-  });
-
-  msg += '```\n';
-  msg += '📲 All matches → https://kwesiwindsurf-crypto.github.io/ai-football-predictions/';
-  return msg;
+      msg += `#${idx + 1}  ${(m.homeTeam || '').toUpperCase()}  v  ${(m.awayTeam || '').toUpperCase()}\n` +
+             `🏆 ${shortLeague(m.league)} · ⏰ ${time}\n` +
+             `🎯 PICK  ${shortPick(m)}\n` +
+             `📊 CONF  ${confidenceBar(prob)}  ${prob}%\n` +
+             `🛡️ SAFE  ${shortSafeOption(m)}\n` +
+             `${rule}\n`;
+    });
+    msg += '```\n';
+    msg += `📲 [View all picks on the app](${PLAY_STORE_URL})\n`;
+  }
+  return msg.trimEnd();
 }
 
 async function postDailyDigestToTelegram(matches, digestDate = new Date().toISOString().slice(0, 10)) {
@@ -2126,8 +2132,8 @@ async function postDailyDashboardToTelegram(todayResults) {
   }
 
   msg += `────────────────────\n` +
-         `🌐 [View Verified Scorecard & Full Details](https://kwesiwindsurf-crypto.github.io/ai-football-predictions/)\n` +
-         `📲 _Check tomorrow's fixtures & early predictions in the app!_`;
+         `📲 [View all picks on the app](https://play.google.com/store/apps/details?id=com.xantechs.predictions&pcampaignid=web_share)\n` +
+         `🌐 [Top 5 Scorecard](https://kwesiwindsurf-crypto.github.io/ai-football-predictions/)`;
 
   const success = await sendTelegramMessage(msg);
   if (success) {
