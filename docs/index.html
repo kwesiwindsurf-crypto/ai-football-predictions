@@ -483,8 +483,8 @@
     /* Performance HUD Dashboard */
     .tracker-card {
       display: grid;
-      grid-template-columns: 270px repeat(3, 1fr);
-      gap: 1.2rem;
+      grid-template-columns: 260px repeat(4, 1fr);
+      gap: 1rem;
       background: var(--card-bg);
       border: 1px solid var(--card-border);
       border-radius: 24px;
@@ -1723,6 +1723,15 @@
         <span class="stat-tile-val" id="tracker-streak" style="color: #38bdf8;">--</span>
         <span class="stat-tile-sub" id="tracker-streak-sub">Best: --W &bull; Max Loss: --L</span>
       </div>
+
+      <div class="stat-tile touch-haptic" onclick="setDateFilter('today', document.querySelector('[data-date=today]')); triggerHaptic('light');" title="Today's Top 5 Win Rate">
+        <div class="stat-tile-top">
+          <span class="stat-tile-label">Today's Top 5</span>
+          <span class="stat-tile-icon">⚡</span>
+        </div>
+        <span class="stat-tile-val" id="tracker-today-rate" style="color: var(--win);">--%</span>
+        <span class="stat-tile-sub" id="tracker-today-sub">0W &bull; 0L &bull; 0 Pending</span>
+      </div>
     </section>
 
     <!-- Featured Banker Picks Spotlight -->
@@ -2275,6 +2284,34 @@
       }
       if (streakSubEl) {
         streakSubEl.innerText = `Best: ${bestWin}W • Max Loss: ${worstLoss}L`;
+      }
+
+      // Today's Top 5 Picks Win Rate (vs All-Time)
+      const { todayIso } = getReferenceDates();
+      const todaysTop5 = allMatches
+        .filter(m => toLocalDateStr(m.date) === todayIso)
+        .sort((a, b) => {
+          const probA = Math.max(a.prediction?.homeWinProbability || 0, a.prediction?.awayWinProbability || 0, a.prediction?.drawProbability || 0);
+          const probB = Math.max(b.prediction?.homeWinProbability || 0, b.prediction?.awayWinProbability || 0, b.prediction?.drawProbability || 0);
+          if (probB !== probA) return probB - probA;
+          return Math.abs(b.oddsRating || 0) - Math.abs(a.oddsRating || 0);
+        })
+        .slice(0, 5);
+
+      let tWins = 0, tLosses = 0, tPending = 0;
+      todaysTop5.forEach(m => {
+        if (m.evalResult === 'WON') tWins++;
+        else if (m.evalResult === 'LOST') tLosses++;
+        else tPending++;
+      });
+      const tDecided = tWins + tLosses;
+      const tRateEl = document.getElementById('tracker-today-rate');
+      const tSubEl = document.getElementById('tracker-today-sub');
+      if (tRateEl) {
+        tRateEl.innerText = tDecided > 0 ? `${Math.round((tWins / tDecided) * 100)}%` : '⏳';
+      }
+      if (tSubEl) {
+        tSubEl.innerText = `${tWins}W • ${tLosses}L • ${tPending} Pending`;
       }
 
       document.getElementById('tracker-accuracy').innerText = `${accuracy}%`;
