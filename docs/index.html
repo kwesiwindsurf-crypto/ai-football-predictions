@@ -1921,10 +1921,10 @@
       const btnToday = document.querySelector('[data-date="today"]');
       const btnTmrw = document.querySelector('[data-date="tomorrow"]');
 
-      if (btnAll) btnAll.textContent = `All Days (${allMatches.length})`;
-      if (btnYest) btnYest.textContent = `Yesterday (${yesterdayCount})`;
-      if (btnToday) btnToday.textContent = `Today (${todayCount})`;
-      if (btnTmrw) btnTmrw.textContent = `Tomorrow (${tomorrowCount})`;
+      if (btnAll) btnAll.textContent = `All Days (Top 5/day)`;
+      if (btnYest) btnYest.textContent = `Yesterday (${Math.min(5, yesterdayCount)})`;
+      if (btnToday) btnToday.textContent = `Today (${Math.min(5, todayCount)})`;
+      if (btnTmrw) btnTmrw.textContent = `Tomorrow (${Math.min(5, tomorrowCount)})`;
     }
 
     // ==========================================
@@ -2566,19 +2566,40 @@
 
       // Sort by highest AI confidence & edge, and show ONLY the Top 5 picks per day
       const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.xantechs.predictions&pcampaignid=web_share';
-      const sortedPicks = [...filtered].sort((a, b) => {
+      const byConfidence = (a, b) => {
         const probA = Math.max(a.prediction?.homeWinProbability || 0, a.prediction?.awayWinProbability || 0, a.prediction?.drawProbability || 0);
         const probB = Math.max(b.prediction?.homeWinProbability || 0, b.prediction?.awayWinProbability || 0, b.prediction?.drawProbability || 0);
         if (probB !== probA) return probB - probA;
         return Math.abs(b.oddsRating || 0) - Math.abs(a.oddsRating || 0);
-      });
-
-      const top5Picks = sortedPicks.slice(0, 5);
-      const omittedCount = Math.max(0, sortedPicks.length - top5Picks.length);
-
-      const byLeague = {
-        [`⭐ Top ${top5Picks.length} AI Picks (${currentDateFilter.toUpperCase()})`]: top5Picks
       };
+
+      const byLeague = {};
+      let shownCount = 0;
+
+      if (currentDateFilter === 'all') {
+        const byDay = {};
+        filtered.forEach(m => {
+          const d = toLocalDateStr(m.date) || 'Other';
+          if (!byDay[d]) byDay[d] = [];
+          byDay[d].push(m);
+        });
+        Object.keys(byDay).sort((a, b) => b.localeCompare(a)).forEach(dayIso => {
+          const dayTop5 = [...byDay[dayIso]].sort(byConfidence).slice(0, 5);
+          shownCount += dayTop5.length;
+          const dayLabel = dayIso === todayIso ? `Today (${dayIso})`
+            : dayIso === tomorrowIso ? `Tomorrow (${dayIso})`
+            : dayIso === yesterdayIso ? `Yesterday (${dayIso})`
+            : dayIso;
+          byLeague[`⭐ Top ${dayTop5.length} AI Picks • ${dayLabel}`] = dayTop5;
+        });
+      } else {
+        const top5Picks = [...filtered].sort(byConfidence).slice(0, 5);
+        shownCount = top5Picks.length;
+        const label = currentDateFilter.charAt(0).toUpperCase() + currentDateFilter.slice(1);
+        byLeague[`⭐ Top ${top5Picks.length} AI Picks • ${label}`] = top5Picks;
+      }
+
+      const omittedCount = Math.max(0, filtered.length - shownCount);
       const sortedLeagues = Object.keys(byLeague);
 
       sortedLeagues.forEach(leagueName => {
