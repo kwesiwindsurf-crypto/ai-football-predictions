@@ -3,9 +3,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../../../core/services/app_settings_service.dart';
 import '../../../../core/services/matches_provider.dart';
 import '../../../../core/services/analytics_service.dart';
+import '../../../../core/services/notification_service.dart';
+import '../../../../core/services/pro_service.dart';
 import '../../../../core/widgets/app_tab_header.dart';
 import '../../../../core/widgets/breathing_gradient.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../pro/presentation/pages/paywall_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -14,7 +17,8 @@ class SettingsScreen extends StatefulWidget {
   State<SettingsScreen> createState() => _SettingsScreenState();
 }
 
-class _SettingsScreenState extends State<SettingsScreen> with AutomaticKeepAliveClientMixin {
+class _SettingsScreenState extends State<SettingsScreen>
+    with AutomaticKeepAliveClientMixin {
   @override
   bool get wantKeepAlive => true;
 
@@ -30,26 +34,29 @@ class _SettingsScreenState extends State<SettingsScreen> with AutomaticKeepAlive
   Widget build(BuildContext context) {
     super.build(context);
     return ListenableBuilder(
-      listenable: _settings,
+      listenable: Listenable.merge([_settings, ProService.instance]),
       builder: (context, _) {
         final primary = Theme.of(context).primaryColor;
         final textPrimary = AppTheme.textPrimaryOf(context);
         final textSecondary = AppTheme.textSecondaryOf(context);
 
         return Scaffold(
-              backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-              appBar: AppTabHeader.asAppBar(
-                context,
-                icon: const Icon(Icons.tune_rounded),
-                title: 'Settings',
-                subtitle: 'Engine, alerts & theme',
-                trailing: const AppTabHeaderBadge(label: 'v3.4'),
-              ),
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+          appBar: AppTabHeader.asAppBar(
+            context,
+            icon: const Icon(Icons.tune_rounded),
+            title: 'Settings',
+            subtitle: 'Engine, alerts & theme',
+            trailing: const AppTabHeaderBadge(label: 'v3.4'),
+          ),
           body: ListView(
-            padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 16.0,
+              vertical: 8.0,
+            ),
             children: [
               // VIP / Pro Member Banner
-              _buildProBanner(primary),
+              _buildProBanner(),
               const SizedBox(height: 24),
 
               // SECTION 1: APPEARANCE & THEME
@@ -66,7 +73,10 @@ class _SettingsScreenState extends State<SettingsScreen> with AutomaticKeepAlive
                   iconBg: const Color(0xFF0EA5E9),
                   title: 'Odds Format',
                   subtitle: _settings.oddsFormat,
-                  trailing: Icon(Icons.chevron_right_rounded, color: textSecondary),
+                  trailing: Icon(
+                    Icons.chevron_right_rounded,
+                    color: textSecondary,
+                  ),
                   onTap: () => _showOddsFormatPicker(context),
                 ),
                 _buildDivider(),
@@ -74,8 +84,13 @@ class _SettingsScreenState extends State<SettingsScreen> with AutomaticKeepAlive
                   icon: Icons.schedule_rounded,
                   iconBg: const Color(0xFF6366F1),
                   title: 'Time Format',
-                  subtitle: _settings.timeFormat == '24-hour' ? '24-Hour (20:45)' : '12-Hour (8:45 PM)',
-                  trailing: Icon(Icons.chevron_right_rounded, color: textSecondary),
+                  subtitle: _settings.timeFormat == '24-hour'
+                      ? '24-Hour (20:45)'
+                      : '12-Hour (8:45 PM)',
+                  trailing: Icon(
+                    Icons.chevron_right_rounded,
+                    color: textSecondary,
+                  ),
                   onTap: () => _showTimeFormatPicker(context),
                 ),
                 _buildDivider(),
@@ -83,8 +98,14 @@ class _SettingsScreenState extends State<SettingsScreen> with AutomaticKeepAlive
                   icon: Icons.tab_rounded,
                   iconBg: const Color(0xFF8B5CF6),
                   title: 'Default Home Tab',
-                  subtitle: _settings.defaultHomeTab,
-                  trailing: Icon(Icons.chevron_right_rounded, color: textSecondary),
+                  subtitle: (!ProService.instance.isPro &&
+                          _settings.defaultHomeTab == 'Live')
+                      ? 'Today'
+                      : _settings.defaultHomeTab,
+                  trailing: Icon(
+                    Icons.chevron_right_rounded,
+                    color: textSecondary,
+                  ),
                   onTap: () => _showDefaultTabPicker(context),
                 ),
               ]),
@@ -92,111 +113,315 @@ class _SettingsScreenState extends State<SettingsScreen> with AutomaticKeepAlive
 
               // SECTION 2: NOTIFICATIONS & ALERTS
               _buildSectionHeader('NOTIFICATIONS & ALERTS', textSecondary),
-              _buildAlertsStatusCard(primary, textPrimary, textSecondary),
-              const SizedBox(height: 10),
-              _buildGroupedCard([
-                _buildSwitchTile(
-                  icon: Icons.notifications_active_rounded,
-                  iconBg: const Color(0xFF10B981),
-                  title: 'Match Notifications',
-                  subtitle: 'In-app alerts only while matches are live',
-                  value: _settings.masterAlerts,
-                  onChanged: (val) => _settings.setMasterAlerts(val),
-                  primary: primary,
-                ),
-                if (_settings.masterAlerts) ...[
-                  _buildDivider(),
-                  _buildSwitchTile(
-                    icon: Icons.alarm_on_rounded,
-                    iconBg: const Color(0xFF14B8A6),
-                    title: 'Kickoff Reminders',
-                    subtitle: '15 minutes before scheduled kickoff',
-                    value: _settings.alertKickoff,
-                    onChanged: (val) => _settings.setAlertKickoff(val),
-                    primary: primary,
-                  ),
-                  _buildDivider(),
-                  _buildSwitchTile(
-                    icon: Icons.sports_soccer_rounded,
-                    iconBg: const Color(0xFF22C55E),
-                    title: 'Goal & Score Alerts',
-                    subtitle: 'In-app alerts when an active live match scores',
-                    value: _settings.alertGoals,
-                    onChanged: (val) => _settings.setAlertGoals(val),
-                    primary: primary,
-                  ),
-                  _buildDivider(),
-                  _buildSwitchTile(
-                    icon: Icons.auto_awesome_rounded,
-                    iconBg: const Color(0xFFA855F7),
-                    title: 'High AI Confidence Alerts',
-                    subtitle: 'Notify on high value picks (>70% confidence)',
-                    value: _settings.alertAiHighConfidence,
-                    onChanged: (val) => _settings.setAlertAiHighConfidence(val),
-                    primary: primary,
-                  ),
-                  _buildDivider(),
-                  _buildSwitchTile(
-                    icon: Icons.trending_up_rounded,
-                    iconBg: const Color(0xFFEC4899),
-                    title: 'Value Bet (+EV) Signals',
-                    subtitle: 'Market drops & mathematical value alerts',
-                    value: _settings.alertValueBets,
-                    onChanged: (val) => _settings.setAlertValueBets(val),
-                    primary: primary,
-                  ),
-
-                  _buildDivider(),
-                  _buildSwitchTile(
-                    icon: Icons.vibration_rounded,
-                    iconBg: const Color(0xFF64748B),
-                    title: 'Sound & Haptic Feedback',
-                    subtitle: 'Vibrate on major match events',
-                    value: _settings.alertSoundHaptics,
-                    onChanged: (val) => _settings.setAlertSoundHaptics(val),
-                    primary: primary,
-                  ),
-                ],
-              ]),
+              ListenableBuilder(
+                listenable: ProService.instance,
+                builder: (context, _) {
+                  final isPro = ProService.instance.isPro;
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      _buildAlertsStatusCard(
+                        primary,
+                        textPrimary,
+                        textSecondary,
+                        isPro: isPro,
+                      ),
+                      const SizedBox(height: 10),
+                      _buildGroupedCard([
+                        _buildSwitchTile(
+                          icon: Icons.today_rounded,
+                          iconBg: const Color(0xFF0EA5E9),
+                          title: 'Daily Picks Reminder',
+                          subtitle:
+                              'Don\'t forget to check today\'s picks (free)',
+                          value: _settings.alertDailyDigest,
+                          onChanged: (val) async {
+                            await _settings.setAlertDailyDigest(val);
+                            await NotificationService.instance
+                                .syncDailyPicksReminder();
+                          },
+                          primary: primary,
+                        ),
+                        _buildDivider(),
+                        ...(isPro
+                            ? [
+                                _buildSwitchTile(
+                                  icon: Icons.notifications_active_rounded,
+                                  iconBg: const Color(0xFF10B981),
+                                  title: 'Match Notifications',
+                                  subtitle:
+                                      'In-app alerts only while matches are live',
+                                  value: _settings.masterAlerts,
+                                  onChanged: (val) =>
+                                      _settings.setMasterAlerts(val),
+                                  primary: primary,
+                                ),
+                                if (_settings.masterAlerts) ...[
+                                  _buildDivider(),
+                                  _buildSwitchTile(
+                                    icon: Icons.alarm_on_rounded,
+                                    iconBg: const Color(0xFF14B8A6),
+                                    title: 'Kickoff Reminders',
+                                    subtitle:
+                                        '15 minutes before scheduled kickoff',
+                                    value: _settings.alertKickoff,
+                                    onChanged: (val) =>
+                                        _settings.setAlertKickoff(val),
+                                    primary: primary,
+                                  ),
+                                  _buildDivider(),
+                                  _buildSwitchTile(
+                                    icon: Icons.sports_soccer_rounded,
+                                    iconBg: const Color(0xFF22C55E),
+                                    title: 'Goal & Score Alerts',
+                                    subtitle:
+                                        'In-app alerts when an active live match scores',
+                                    value: _settings.alertGoals,
+                                    onChanged: (val) =>
+                                        _settings.setAlertGoals(val),
+                                    primary: primary,
+                                  ),
+                                  _buildDivider(),
+                                  _buildSwitchTile(
+                                    icon: Icons.auto_awesome_rounded,
+                                    iconBg: const Color(0xFFA855F7),
+                                    title: 'High AI Confidence Alerts',
+                                    subtitle:
+                                        'Notify on high value picks (>70% confidence)',
+                                    value: _settings.alertAiHighConfidence,
+                                    onChanged: (val) => _settings
+                                        .setAlertAiHighConfidence(val),
+                                    primary: primary,
+                                  ),
+                                  _buildDivider(),
+                                  _buildSwitchTile(
+                                    icon: Icons.trending_up_rounded,
+                                    iconBg: const Color(0xFFEC4899),
+                                    title: 'Value Bet (+EV) Signals',
+                                    subtitle:
+                                        'Market drops & mathematical value alerts',
+                                    value: _settings.alertValueBets,
+                                    onChanged: (val) =>
+                                        _settings.setAlertValueBets(val),
+                                    primary: primary,
+                                  ),
+                                  _buildDivider(),
+                                  _buildSwitchTile(
+                                    icon: Icons.vibration_rounded,
+                                    iconBg: const Color(0xFF64748B),
+                                    title: 'Sound & Haptic Feedback',
+                                    subtitle: 'Vibrate on major match events',
+                                    value: _settings.alertSoundHaptics,
+                                    onChanged: (val) =>
+                                        _settings.setAlertSoundHaptics(val),
+                                    primary: primary,
+                                  ),
+                                ],
+                              ]
+                            : [
+                                _buildProLockedAlertTile(
+                                  context,
+                                  icon: Icons.notifications_active_rounded,
+                                  iconBg: const Color(0xFF10B981),
+                                  title: 'Match Notifications',
+                                  subtitle:
+                                      'PRO only · live in-app match alerts',
+                                  textSecondary: textSecondary,
+                                ),
+                                _buildDivider(),
+                                _buildProLockedAlertTile(
+                                  context,
+                                  icon: Icons.alarm_on_rounded,
+                                  iconBg: const Color(0xFF14B8A6),
+                                  title: 'Kickoff Reminders',
+                                  subtitle:
+                                      'PRO only · 15 minutes before kickoff',
+                                  textSecondary: textSecondary,
+                                ),
+                                _buildDivider(),
+                                _buildProLockedAlertTile(
+                                  context,
+                                  icon: Icons.sports_soccer_rounded,
+                                  iconBg: const Color(0xFF22C55E),
+                                  title: 'Goal & Score Alerts',
+                                  subtitle:
+                                      'PRO only · instant live goal notifications',
+                                  textSecondary: textSecondary,
+                                ),
+                                _buildDivider(),
+                                _buildProLockedAlertTile(
+                                  context,
+                                  icon: Icons.auto_awesome_rounded,
+                                  iconBg: const Color(0xFFA855F7),
+                                  title: 'High AI Confidence Alerts',
+                                  subtitle:
+                                      'PRO only · >70% confidence pick alerts',
+                                  textSecondary: textSecondary,
+                                ),
+                                _buildDivider(),
+                                _buildProLockedAlertTile(
+                                  context,
+                                  icon: Icons.trending_up_rounded,
+                                  iconBg: const Color(0xFFEC4899),
+                                  title: 'Value Bet (+EV) Signals',
+                                  subtitle:
+                                      'PRO only · market drops & +EV alerts',
+                                  textSecondary: textSecondary,
+                                ),
+                                _buildDivider(),
+                                _buildProLockedAlertTile(
+                                  context,
+                                  icon: Icons.vibration_rounded,
+                                  iconBg: const Color(0xFF64748B),
+                                  title: 'Sound & Haptic Feedback',
+                                  subtitle:
+                                      'PRO only · vibrate on major match events',
+                                  textSecondary: textSecondary,
+                                ),
+                              ]),
+                      ]),
+                    ],
+                  );
+                },
+              ),
               const SizedBox(height: 24),
 
               // SECTION 3: FEED & DISPLAY
               _buildSectionHeader('FEED & DISPLAY', textSecondary),
-              _buildGroupedCard([
-                _buildSwitchTile(
-                  icon: Icons.visibility_off_outlined,
-                  iconBg: const Color(0xFF6B7280),
-                  title: 'Hide Finished Matches',
-                  subtitle: 'Only show upcoming & live matches in feed',
-                  value: _settings.hideFinishedMatches,
-                  onChanged: (val) => _settings.setHideFinishedMatches(val),
-                  primary: primary,
-                ),
-              ]),
+              ListenableBuilder(
+                listenable: ProService.instance,
+                builder: (context, _) {
+                  final isPro = ProService.instance.isPro;
+                  return _buildGroupedCard([
+                    _buildSwitchTile(
+                      icon: Icons.visibility_off_outlined,
+                      iconBg: const Color(0xFF6B7280),
+                      title: 'Hide Finished Matches',
+                      subtitle: 'Only show upcoming & live matches in feed',
+                      value: _settings.hideFinishedMatches,
+                      onChanged: (val) => _settings.setHideFinishedMatches(val),
+                      primary: primary,
+                    ),
+                    _buildDivider(),
+                    if (isPro) ...[
+                      _buildSwitchTile(
+                        icon: Icons.bolt_rounded,
+                        iconBg: const Color(0xFF00D06C),
+                        title: 'Dynamic Live Island',
+                        subtitle:
+                            'Floating live score pill in the home header',
+                        value: _settings.showDynamicLiveIsland,
+                        onChanged: (val) =>
+                            _settings.setShowDynamicLiveIsland(val),
+                        primary: primary,
+                      ),
+                      _buildDivider(),
+                      _buildSwitchTile(
+                        icon: Icons.view_carousel_rounded,
+                        iconBg: const Color(0xFFEF4444),
+                        title: 'Live Matches Carousel',
+                        subtitle:
+                            'Horizontal live match cards at top of feed',
+                        value: _settings.showLiveMatchesCarousel,
+                        onChanged: (val) =>
+                            _settings.setShowLiveMatchesCarousel(val),
+                        primary: primary,
+                      ),
+                      _buildDivider(),
+                      _buildSwitchTile(
+                        icon: Icons.sensors_rounded,
+                        iconBg: const Color(0xFFF59E0B),
+                        title: 'Live Filter Tab',
+                        subtitle: 'Quick LIVE filter pill in the date bar',
+                        value: _settings.showLiveFilterChip,
+                        onChanged: (val) =>
+                            _settings.setShowLiveFilterChip(val),
+                        primary: primary,
+                      ),
+                    ] else ...[
+                      _buildProLockedAlertTile(
+                        context,
+                        icon: Icons.bolt_rounded,
+                        iconBg: const Color(0xFF00D06C),
+                        title: 'Dynamic Live Island',
+                        subtitle:
+                            'PRO only · floating live score pill in header',
+                        textSecondary: textSecondary,
+                      ),
+                      _buildDivider(),
+                      _buildProLockedAlertTile(
+                        context,
+                        icon: Icons.view_carousel_rounded,
+                        iconBg: const Color(0xFFEF4444),
+                        title: 'Live Matches Carousel',
+                        subtitle:
+                            'PRO only · live match cards at top of feed',
+                        textSecondary: textSecondary,
+                      ),
+                      _buildDivider(),
+                      _buildProLockedAlertTile(
+                        context,
+                        icon: Icons.sensors_rounded,
+                        iconBg: const Color(0xFFF59E0B),
+                        title: 'Live Filter Tab',
+                        subtitle: 'PRO only · quick LIVE filter in date bar',
+                        textSecondary: textSecondary,
+                      ),
+                    ],
+                  ]);
+                },
+              ),
               const SizedBox(height: 24),
 
               // SECTION 4: AI PREDICTIONS & ANALYTICS
               _buildSectionHeader('AI ENGINE & PREDICTIONS', textSecondary),
-              _buildGroupedCard([
-                _buildSettingsTile(
-                  icon: Icons.tune_rounded,
-                  iconBg: const Color(0xFF8B5CF6),
-                  title: 'Confidence Filter',
-                  subtitle: 'Min ${_settings.minConfidenceFilter}% confidence',
-                  trailing: Icon(Icons.chevron_right_rounded, color: textSecondary),
-                  onTap: () => _showConfidenceFilterPicker(context),
-                ),
-                _buildDivider(),
-                _buildSwitchTile(
-                  icon: Icons.insights_rounded,
-                  iconBg: const Color(0xFF10B981),
-                  title: 'Expected Value (+EV) Badges',
-                  subtitle: 'Display positive EV percentage on match cards',
-                  value: _settings.showExpectedValue,
-                  onChanged: (val) => _settings.setShowExpectedValue(val),
-                  primary: primary,
-                ),
-              ]),
+              ListenableBuilder(
+                listenable: ProService.instance,
+                builder: (context, _) {
+                  final isPro = ProService.instance.isPro;
+                  return _buildGroupedCard([
+                    _buildSettingsTile(
+                      icon: Icons.tune_rounded,
+                      iconBg: const Color(0xFF8B5CF6),
+                      title: 'Confidence Filter',
+                      subtitle: isPro
+                          ? 'Min ${_settings.minConfidenceFilter}% confidence'
+                          : 'Min ${_settings.minConfidenceFilter}% · 70%+ is PRO',
+                      trailing: Icon(
+                        isPro
+                            ? Icons.chevron_right_rounded
+                            : Icons.lock_outline_rounded,
+                        color: textSecondary,
+                      ),
+                      onTap: () => _showConfidenceFilterPicker(context),
+                    ),
+                    _buildDivider(),
+                    if (isPro)
+                      _buildSwitchTile(
+                        icon: Icons.insights_rounded,
+                        iconBg: const Color(0xFF10B981),
+                        title: 'Expected Value (+EV) Badges',
+                        subtitle:
+                            'Display positive EV percentage on match cards',
+                        value: _settings.showExpectedValue,
+                        onChanged: (val) => _settings.setShowExpectedValue(val),
+                        primary: primary,
+                      )
+                    else
+                      _buildSettingsTile(
+                        icon: Icons.insights_rounded,
+                        iconBg: const Color(0xFF10B981),
+                        title: 'Expected Value (+EV) Badges',
+                        subtitle: 'PRO only · unlock EV insights',
+                        trailing: Icon(
+                          Icons.lock_outline_rounded,
+                          color: textSecondary,
+                        ),
+                        onTap: () => PaywallScreen.open(context),
+                      ),
+                  ]);
+                },
+              ),
               const SizedBox(height: 24),
 
               // SECTION 5: APP MAINTENANCE & INFO
@@ -207,7 +432,10 @@ class _SettingsScreenState extends State<SettingsScreen> with AutomaticKeepAlive
                   iconBg: const Color(0xFFEF4444),
                   title: 'Clear Cache & Sync Data',
                   subtitle: 'Refresh local storage and match history',
-                  trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 14),
+                  trailing: const Icon(
+                    Icons.arrow_forward_ios_rounded,
+                    size: 14,
+                  ),
                   onTap: () => _clearCache(context),
                 ),
                 _buildDivider(),
@@ -216,7 +444,10 @@ class _SettingsScreenState extends State<SettingsScreen> with AutomaticKeepAlive
                   iconBg: const Color(0xFF64748B),
                   title: 'Reset All Preferences',
                   subtitle: 'Restore factory default settings',
-                  trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 14),
+                  trailing: const Icon(
+                    Icons.arrow_forward_ios_rounded,
+                    size: 14,
+                  ),
                   onTap: () => _confirmResetPreferences(context),
                 ),
                 _buildDivider(),
@@ -226,7 +457,10 @@ class _SettingsScreenState extends State<SettingsScreen> with AutomaticKeepAlive
                   title: 'App Version',
                   subtitle: 'v1.4.2 · Pro Neural Engine',
                   trailing: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 3,
+                    ),
                     decoration: BoxDecoration(
                       color: Colors.green.withValues(alpha: 0.15),
                       borderRadius: BorderRadius.circular(6),
@@ -247,7 +481,10 @@ class _SettingsScreenState extends State<SettingsScreen> with AutomaticKeepAlive
                   iconBg: const Color(0xFF6366F1),
                   title: 'Privacy & Terms',
                   subtitle: 'Data usage & prediction disclaimer',
-                  trailing: Icon(Icons.chevron_right_rounded, color: textSecondary),
+                  trailing: Icon(
+                    Icons.chevron_right_rounded,
+                    color: textSecondary,
+                  ),
                   onTap: () => _showPrivacyDialog(context),
                 ),
               ]),
@@ -293,20 +530,13 @@ class _SettingsScreenState extends State<SettingsScreen> with AutomaticKeepAlive
           ),
         ],
       ),
-      child: Column(
-        children: children,
-      ),
+      child: Column(children: children),
     );
   }
 
   Widget _buildDivider() {
     final borderColor = AppTheme.cardBorderOf(context);
-    return Divider(
-      height: 1,
-      indent: 58,
-      thickness: 0.7,
-      color: borderColor,
-    );
+    return Divider(height: 1, indent: 58, thickness: 0.7, color: borderColor);
   }
 
   Widget _buildSettingsTile({
@@ -352,10 +582,7 @@ class _SettingsScreenState extends State<SettingsScreen> with AutomaticKeepAlive
                   const SizedBox(height: 2),
                   Text(
                     subtitle,
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: textSecondary,
-                    ),
+                    style: TextStyle(fontSize: 12, color: textSecondary),
                   ),
                 ],
               ),
@@ -367,7 +594,61 @@ class _SettingsScreenState extends State<SettingsScreen> with AutomaticKeepAlive
     );
   }
 
-  Widget _buildAlertsStatusCard(Color primary, Color textPrimary, Color textSecondary) {
+  Widget _buildProLockedAlertTile(
+    BuildContext context, {
+    required IconData icon,
+    required Color iconBg,
+    required String title,
+    required String subtitle,
+    required Color textSecondary,
+  }) {
+    return _buildSettingsTile(
+      icon: icon,
+      iconBg: iconBg,
+      title: title,
+      subtitle: subtitle,
+      trailing: Icon(Icons.lock_outline_rounded, color: textSecondary),
+      onTap: () => PaywallScreen.open(context),
+    );
+  }
+
+  Widget _buildAlertsStatusCard(
+    Color primary,
+    Color textPrimary,
+    Color textSecondary, {
+    required bool isPro,
+  }) {
+    if (!isPro) {
+      return GestureDetector(
+        onTap: () => PaywallScreen.open(context),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          decoration: BoxDecoration(
+            color: primary.withValues(alpha: 0.08),
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: primary.withValues(alpha: 0.28)),
+          ),
+          child: Row(
+            children: [
+              Icon(Icons.lock_outline_rounded, size: 18, color: primary),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  'Live alerts are a PRO feature · Upgrade to enable',
+                  style: TextStyle(
+                    color: textPrimary,
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+              Icon(Icons.chevron_right_rounded, size: 18, color: primary),
+            ],
+          ),
+        ),
+      );
+    }
+
     // Mirrors the status that used to live behind the Matches bell icon.
     return ListenableBuilder(
       listenable: MatchesProvider.instance,
@@ -376,7 +657,9 @@ class _SettingsScreenState extends State<SettingsScreen> with AutomaticKeepAlive
         final isLiveNow = MatchesProvider.instance.hasLiveMatches;
         final label = !alertsOn
             ? 'Alerts paused'
-            : (isLiveNow ? 'Live alerts active now' : 'Quiet until a live match kicks off');
+            : (isLiveNow
+                  ? 'Live alerts active now'
+                  : 'Quiet until a live match kicks off');
         final color = !alertsOn
             ? textSecondary
             : (isLiveNow ? primary : AppTheme.secondary);
@@ -456,10 +739,7 @@ class _SettingsScreenState extends State<SettingsScreen> with AutomaticKeepAlive
                 const SizedBox(height: 2),
                 Text(
                   subtitle,
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: textSecondary,
-                  ),
+                  style: TextStyle(fontSize: 12, color: textSecondary),
                 ),
               ],
             ),
@@ -529,7 +809,10 @@ class _SettingsScreenState extends State<SettingsScreen> with AutomaticKeepAlive
               Flexible(
                 fit: FlexFit.loose,
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 4,
+                  ),
                   decoration: BoxDecoration(
                     color: const Color(0xFF00D06C).withValues(alpha: 0.16),
                     borderRadius: BorderRadius.circular(AppTheme.radiusPill),
@@ -555,11 +838,7 @@ class _SettingsScreenState extends State<SettingsScreen> with AutomaticKeepAlive
           const SizedBox(height: 12),
           Text(
             'Adjust the corner curvature of match cards, leagues, and modals live:',
-            style: TextStyle(
-              fontSize: 13,
-              height: 1.35,
-              color: textSecondary,
-            ),
+            style: TextStyle(fontSize: 13, height: 1.35, color: textSecondary),
           ),
           const SizedBox(height: 16),
           Row(
@@ -606,12 +885,25 @@ class _SettingsScreenState extends State<SettingsScreen> with AutomaticKeepAlive
     final textPrimary = AppTheme.textPrimaryOf(context);
     final textSecondary = AppTheme.textSecondaryOf(context);
     final isDark = AppTheme.isDark(context);
+    final isPro = ProService.instance.isPro;
+    // 'subtle' (14px) is free default; 'high' (28px) and 'ultra' (36px) are Pro gated
+    final isLocked = !isPro && presetKey != 'subtle';
 
-    final unselectedBg = isDark ? const Color(0xFF161C24) : const Color(0xFFF1F5F9);
-    final unselectedBorder = isDark ? const Color(0xFF263040) : const Color(0xFFCBD5E1);
+    final unselectedBg = isDark
+        ? const Color(0xFF161C24)
+        : const Color(0xFFF1F5F9);
+    final unselectedBorder = isDark
+        ? const Color(0xFF263040)
+        : const Color(0xFFCBD5E1);
 
     return GestureDetector(
-      onTap: () => _settings.setCardCurveRadius(presetKey),
+      onTap: () {
+        if (isLocked) {
+          PaywallScreen.open(context);
+          return;
+        }
+        _settings.setCardCurveRadius(presetKey);
+      },
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.symmetric(vertical: 14),
@@ -635,13 +927,26 @@ class _SettingsScreenState extends State<SettingsScreen> with AutomaticKeepAlive
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(
-              title,
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: isSelected ? FontWeight.w900 : FontWeight.w600,
-                color: isSelected ? Colors.black : textPrimary,
-              ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  title,
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: isSelected ? FontWeight.w900 : FontWeight.w600,
+                    color: isSelected ? Colors.black : textPrimary,
+                  ),
+                ),
+                if (isLocked) ...[
+                  const SizedBox(width: 4),
+                  Icon(
+                    Icons.lock_rounded,
+                    size: 13,
+                    color: isSelected ? Colors.black : textSecondary,
+                  ),
+                ],
+              ],
             ),
             const SizedBox(height: 3),
             Text(
@@ -700,7 +1005,11 @@ class _SettingsScreenState extends State<SettingsScreen> with AutomaticKeepAlive
 
   // --- THEME & ACCENT PICKERS ---
 
-  Widget _buildThemeModeSelector(Color primary, Color textPrimary, Color textSecondary) {
+  Widget _buildThemeModeSelector(
+    Color primary,
+    Color textPrimary,
+    Color textSecondary,
+  ) {
     return Padding(
       padding: const EdgeInsets.all(16.0),
       child: Column(
@@ -733,10 +1042,7 @@ class _SettingsScreenState extends State<SettingsScreen> with AutomaticKeepAlive
                     const SizedBox(height: 2),
                     Text(
                       'Choose your preferred appearance mode',
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: textSecondary,
-                      ),
+                      style: TextStyle(fontSize: 12, color: textSecondary),
                     ),
                   ],
                 ),
@@ -799,7 +1105,9 @@ class _SettingsScreenState extends State<SettingsScreen> with AutomaticKeepAlive
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.symmetric(vertical: 10),
         decoration: BoxDecoration(
-          color: isSelected ? primary.withValues(alpha: 0.15) : Colors.transparent,
+          color: isSelected
+              ? primary.withValues(alpha: 0.15)
+              : Colors.transparent,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
             color: isSelected ? primary : borderColor,
@@ -828,85 +1136,260 @@ class _SettingsScreenState extends State<SettingsScreen> with AutomaticKeepAlive
     );
   }
 
-  Widget _buildAccentColorSelector(Color primary, Color textPrimary, Color textSecondary) {
+  Widget _buildAccentColorSelector(
+    Color primary,
+    Color textPrimary,
+    Color textSecondary,
+  ) {
     final accents = [
-      {'key': 'cyan', 'name': 'Neon Blue', 'color': const Color(0xFF38BDF8)},
-      {'key': 'emerald', 'name': 'FotMob Green', 'color': const Color(0xFF10B981)},
-      {'key': 'violet', 'name': 'Royal Violet', 'color': const Color(0xFF8B5CF6)},
-      {'key': 'amber', 'name': 'Cyber Amber', 'color': const Color(0xFFF59E0B)},
+      (
+        key: 'green',
+        name: 'Scorecast Mint',
+        top: const Color(0xFF00D06C),
+        bottom: const Color(0xFF00E5FF),
+      ),
+      (
+        key: 'cyan',
+        name: 'Arctic Pulse',
+        top: const Color(0xFF38BDF8),
+        bottom: const Color(0xFF8B5CF6),
+      ),
+      (
+        key: 'emerald',
+        name: 'Emerald Gold',
+        top: const Color(0xFF10B981),
+        bottom: const Color(0xFFF59E0B),
+      ),
+      (
+        key: 'violet',
+        name: 'Neon Dusk',
+        top: const Color(0xFF8B5CF6),
+        bottom: const Color(0xFFEC4899),
+      ),
+      (
+        key: 'amber',
+        name: 'Solar Flare',
+        top: const Color(0xFFF59E0B),
+        bottom: const Color(0xFFEF4444),
+      ),
+      (
+        key: 'crimson',
+        name: 'Crimson Volt',
+        top: const Color(0xFFEF4444),
+        bottom: const Color(0xFFF97316),
+      ),
+      (
+        key: 'indigo',
+        name: 'Cyber Indigo',
+        top: const Color(0xFF6366F1),
+        bottom: const Color(0xFF06B6D4),
+      ),
+      (
+        key: 'rose',
+        name: 'Rose Mint',
+        top: const Color(0xFFF43F5E),
+        bottom: const Color(0xFF10B981),
+      ),
+      (
+        key: 'lime',
+        name: 'Electric Lime',
+        top: const Color(0xFF84CC16),
+        bottom: const Color(0xFF14B8A6),
+      ),
+      (
+        key: 'cobalt',
+        name: 'Cobalt Gold',
+        top: const Color(0xFF2563EB),
+        bottom: const Color(0xFFFACC15),
+      ),
+      (
+        key: 'magenta',
+        name: 'Hyper Magenta',
+        top: const Color(0xFFD946EF),
+        bottom: const Color(0xFF38BDF8),
+      ),
+      (
+        key: 'coral',
+        name: 'Coral Teal',
+        top: const Color(0xFFFB7185),
+        bottom: const Color(0xFF2DD4BF),
+      ),
+      (
+        key: 'gold',
+        name: 'Royal Gold',
+        top: const Color(0xFFEAB308),
+        bottom: const Color(0xFFA855F7),
+      ),
+      (
+        key: 'ocean',
+        name: 'Deep Ocean',
+        top: const Color(0xFF0EA5E9),
+        bottom: const Color(0xFF22C55E),
+      ),
     ];
 
+    final isPro = ProService.instance.isPro;
+    final activeKey = isPro ? _settings.accentKey : 'green';
+    final activePalette = accents.firstWhere(
+      (a) => a.key == activeKey,
+      orElse: () => accents.first,
+    );
+
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      child: Row(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            width: 36,
-            height: 36,
-            decoration: BoxDecoration(
-              color: primary.withValues(alpha: 0.15),
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Icon(Icons.color_lens_rounded, size: 20, color: primary),
+          Row(
+            children: [
+              Container(
+                width: 36,
+                height: 36,
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    stops: const [0.5, 0.5],
+                    colors: [
+                      activePalette.top.withValues(alpha: 0.25),
+                      activePalette.bottom.withValues(alpha: 0.25),
+                    ],
+                  ),
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(
+                    color: activePalette.top.withValues(alpha: 0.35),
+                  ),
+                ),
+                child: Icon(Icons.color_lens_rounded, size: 20, color: primary),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Accent Palette',
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                        color: textPrimary,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      isPro
+                          ? '${activePalette.name} · 2-tone theme'
+                          : 'Scorecast Mint is free · 13 more combos with PRO',
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: isPro ? textSecondary : const Color(0xFF00D06C),
+                        fontWeight: isPro ? FontWeight.normal : FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+          const SizedBox(height: 14),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(vertical: 4),
+            child: Row(
               children: [
-                Text(
-                  'Accent Style',
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                    color: textPrimary,
+                for (int i = 0; i < accents.length; i++) ...[
+                  if (i > 0) const SizedBox(width: 12),
+                  Builder(
+                    builder: (context) {
+                      final acc = accents[i];
+                      final isSelected = activeKey == acc.key;
+                      final isLocked = !isPro && acc.key != 'green';
+
+                      return Tooltip(
+                        message: acc.name,
+                        child: GestureDetector(
+                          onTap: () {
+                            if (isLocked) {
+                              PaywallScreen.open(context);
+                              return;
+                            }
+                            _settings.setAccentKey(acc.key);
+                          },
+                          child: Container(
+                            width: 34,
+                            height: 34,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              gradient: LinearGradient(
+                                begin: Alignment.topCenter,
+                                end: Alignment.bottomCenter,
+                                stops: const [0.5, 0.5],
+                                colors: [acc.top, acc.bottom],
+                              ),
+                              border: Border.all(
+                                color: isSelected
+                                    ? Colors.white
+                                    : Colors.white.withValues(alpha: 0.16),
+                                width: isSelected ? 2.5 : 1,
+                              ),
+                              boxShadow: isSelected
+                                  ? [
+                                      BoxShadow(
+                                        color: acc.top.withValues(alpha: 0.45),
+                                        blurRadius: 8,
+                                        offset: const Offset(0, -2),
+                                      ),
+                                      BoxShadow(
+                                        color: acc.bottom.withValues(
+                                          alpha: 0.45,
+                                        ),
+                                        blurRadius: 8,
+                                        offset: const Offset(0, 2),
+                                      ),
+                                    ]
+                                  : null,
+                            ),
+                            child: Center(
+                              child: isSelected
+                                  ? Container(
+                                      padding: const EdgeInsets.all(2),
+                                      decoration: BoxDecoration(
+                                        color: Colors.black.withValues(
+                                          alpha: 0.45,
+                                        ),
+                                        shape: BoxShape.circle,
+                                      ),
+                                      child: const Icon(
+                                        Icons.check_rounded,
+                                        size: 15,
+                                        color: Colors.white,
+                                      ),
+                                    )
+                                  : (isLocked
+                                        ? Container(
+                                            padding: const EdgeInsets.all(2.5),
+                                            decoration: BoxDecoration(
+                                              color: Colors.black.withValues(
+                                                alpha: 0.45,
+                                              ),
+                                              shape: BoxShape.circle,
+                                            ),
+                                            child: const Icon(
+                                              Icons.lock_rounded,
+                                              size: 12,
+                                              color: Colors.white,
+                                            ),
+                                          )
+                                        : null),
+                            ),
+                          ),
+                        ),
+                      );
+                    },
                   ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  'Primary highlight color',
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: textSecondary,
-                  ),
-                ),
+                ],
               ],
             ),
-          ),
-          Row(
-            children: accents.map((acc) {
-              final isSelected = _settings.accentKey == acc['key'];
-              final color = acc['color'] as Color;
-
-              return GestureDetector(
-                onTap: () => _settings.setAccentKey(acc['key'] as String),
-                child: Container(
-                  margin: const EdgeInsets.only(left: 8),
-                  width: 28,
-                  height: 28,
-                  decoration: BoxDecoration(
-                    color: color,
-                    shape: BoxShape.circle,
-                    border: Border.all(
-                      color: isSelected ? Colors.white : Colors.transparent,
-                      width: 2.5,
-                    ),
-                    boxShadow: isSelected
-                        ? [
-                            BoxShadow(
-                              color: color.withValues(alpha: 0.5),
-                              blurRadius: 8,
-                              spreadRadius: 1,
-                            )
-                          ]
-                        : null,
-                  ),
-                  child: isSelected
-                      ? const Icon(Icons.check, size: 16, color: Colors.white)
-                      : null,
-                ),
-              );
-            }).toList(),
           ),
         ],
       ),
@@ -915,80 +1398,95 @@ class _SettingsScreenState extends State<SettingsScreen> with AutomaticKeepAlive
 
   // --- PRO BANNER ---
 
-  Widget _buildProBanner(Color primary) {
+  Widget _buildProBanner() {
     final isDark = AppTheme.isDark(context);
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      decoration: BoxDecoration(
-        // Dark mode keeps the dark premium slab; light mode gets a clean
-        // mint tint so the banner doesn't read as a black block on white.
-        color: isDark ? const Color(0xFF09140F) : const Color(0xFFE9F7EF),
-        borderRadius: BorderRadius.circular(36),
-        border: Border.all(
-          color: const Color(0xFF00D06C).withValues(alpha: isDark ? 0.35 : 0.3),
-          width: 1.2,
-        ),
-      ),
-      child: Row(
-        children: [
-          BreathingTile(
-            size: 44,
-            radius: 16,
-            child: Center(
-              child: _CrownIcon(
-                size: 22,
-                color: Colors.white,
+    return ListenableBuilder(
+      listenable: ProService.instance,
+      builder: (context, _) {
+        final isPro = ProService.instance.isPro;
+        final accent = AppSettingsService.instance.accentColor;
+        return GestureDetector(
+          onTap: () => PaywallScreen.open(context),
+          behavior: HitTestBehavior.opaque,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            decoration: BoxDecoration(
+              // Dark mode keeps the dark premium slab; light mode gets a clean
+              // mint tint so the banner doesn't read as a black block on white.
+              color: isDark ? const Color(0xFF09140F) : const Color(0xFFE9F7EF),
+              borderRadius: BorderRadius.circular(36),
+              border: Border.all(
+                color: accent.withValues(alpha: isDark ? 0.35 : 0.3),
+                width: 1.2,
               ),
             ),
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
+            child: Row(
               children: [
-                Text(
-                  'AI Scorecast PRO',
-                  style: TextStyle(
-                    color: isDark ? Colors.white : AppTheme.textPrimaryOf(context),
-                    fontSize: 16.5,
-                    fontWeight: FontWeight.w900,
-                    letterSpacing: -0.2,
+                BreathingTile(
+                  size: 44,
+                  radius: 16,
+                  child: Center(
+                    child: _CrownIcon(size: 22, color: Colors.white),
                   ),
                 ),
-                const SizedBox(height: 3),
-                Text(
-                  'Tier 1 Neural Predictions Active',
-                  style: TextStyle(
-                    color: isDark
-                        ? const Color(0xFF94A3B8)
-                        : const Color(0xFF52796F),
-                    fontSize: 12,
-                    fontWeight: FontWeight.w500,
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        isPro ? 'AI Scorecast PRO' : 'AI Scorecast',
+                        style: TextStyle(
+                          color: isDark
+                              ? Colors.white
+                              : AppTheme.textPrimaryOf(context),
+                          fontSize: 16.5,
+                          fontWeight: FontWeight.w900,
+                          letterSpacing: -0.2,
+                        ),
+                      ),
+                      const SizedBox(height: 3),
+                      Text(
+                        isPro
+                            ? '${ProService.instance.planLabel} · ads removed'
+                            : 'Ad-free insights, filters & unlimited picks',
+                        style: TextStyle(
+                          color: isDark
+                              ? const Color(0xFF94A3B8)
+                              : const Color(0xFF52796F),
+                          fontSize: 12,
+                          fontWeight: FontWeight.w500,
+                        ),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
                   ),
-                  overflow: TextOverflow.ellipsis,
+                ),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 7,
+                  ),
+                  decoration: BoxDecoration(
+                    color: accent,
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Text(
+                    isPro ? 'ACTIVE' : 'GO PRO',
+                    style: const TextStyle(
+                      color: Colors.black,
+                      fontWeight: FontWeight.w900,
+                      fontSize: 11,
+                      letterSpacing: 0.6,
+                    ),
+                  ),
                 ),
               ],
             ),
           ),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
-            decoration: BoxDecoration(
-              color: const Color(0xFF00D06C),
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: const Text(
-              'ACTIVE',
-              style: TextStyle(
-                color: Colors.black,
-                fontWeight: FontWeight.w900,
-                fontSize: 12,
-                letterSpacing: 0.6,
-              ),
-            ),
-          ),
-        ],
-      ),
+        );
+      },
     );
   }
 
@@ -1013,18 +1511,26 @@ class _SettingsScreenState extends State<SettingsScreen> with AutomaticKeepAlive
   }
 
   void _showDefaultTabPicker(BuildContext context) {
+    final isPro = ProService.instance.isPro;
     _showSelectionSheet(
       title: 'Default Home Tab',
-      options: ['Today', 'Tomorrow', 'Live'],
-      current: _settings.defaultHomeTab,
+      options: const ['Today', 'Tomorrow', 'Live'],
+      lockedOptions: isPro ? const {} : const {'Live'},
+      formatLabel: (val) => (val == 'Live' && !isPro) ? 'Live (PRO)' : val,
+      current: (!isPro && _settings.defaultHomeTab == 'Live')
+          ? 'Today'
+          : _settings.defaultHomeTab,
       onSelect: (val) => _settings.setDefaultHomeTab(val),
     );
   }
 
   void _showConfidenceFilterPicker(BuildContext context) {
+    final isPro = ProService.instance.isPro;
     _showSelectionSheet(
-      title: 'Minimum Confidence Threshold',
-      options: ['50', '60', '70', '80'],
+      title: isPro
+          ? 'Minimum Confidence Threshold'
+          : 'Minimum Confidence Threshold (PRO for 70%+)',
+      options: isPro ? const ['50', '60', '70', '80'] : const ['50', '60'],
       formatLabel: (val) => '$val% Minimum Win Probability',
       current: _settings.minConfidenceFilter.toString(),
       onSelect: (val) => _settings.setMinConfidenceFilter(int.parse(val)),
@@ -1037,6 +1543,7 @@ class _SettingsScreenState extends State<SettingsScreen> with AutomaticKeepAlive
     required String current,
     required ValueChanged<String> onSelect,
     String Function(String)? formatLabel,
+    Set<String> lockedOptions = const {},
   }) {
     final primary = Theme.of(context).primaryColor;
     final surface = AppTheme.surfaceOf(context);
@@ -1058,7 +1565,10 @@ class _SettingsScreenState extends State<SettingsScreen> with AutomaticKeepAlive
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 8,
+                  ),
                   child: Text(
                     title,
                     style: TextStyle(
@@ -1070,25 +1580,45 @@ class _SettingsScreenState extends State<SettingsScreen> with AutomaticKeepAlive
                 ),
                 const Divider(),
                 ...options.map((opt) {
-                  final isSelected = opt == current;
+                  final isLocked = lockedOptions.contains(opt);
+                  final isSelected = !isLocked && opt == current;
                   final label = formatLabel != null ? formatLabel(opt) : opt;
 
                   return ListTile(
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 2),
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 20,
+                      vertical: 2,
+                    ),
                     title: Text(
                       label,
                       style: TextStyle(
                         fontSize: 14,
-                        fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-                        color: isSelected ? primary : textPrimary,
+                        fontWeight: isSelected
+                            ? FontWeight.bold
+                            : FontWeight.normal,
+                        color: isSelected
+                            ? primary
+                            : (isLocked ? textSecondary : textPrimary),
                       ),
                     ),
-                    trailing: isSelected
-                        ? Icon(Icons.check_circle_rounded, color: primary)
-                        : Icon(Icons.radio_button_unchecked, color: textSecondary),
+                    trailing: isLocked
+                        ? Icon(
+                            Icons.lock_outline_rounded,
+                            color: textSecondary,
+                          )
+                        : (isSelected
+                              ? Icon(Icons.check_circle_rounded, color: primary)
+                              : Icon(
+                                  Icons.radio_button_unchecked,
+                                  color: textSecondary,
+                                )),
                     onTap: () {
-                      onSelect(opt);
                       Navigator.pop(context);
+                      if (isLocked) {
+                        PaywallScreen.open(this.context);
+                        return;
+                      }
+                      onSelect(opt);
                     },
                   );
                 }),
@@ -1118,7 +1648,10 @@ class _SettingsScreenState extends State<SettingsScreen> with AutomaticKeepAlive
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: AppTheme.surfaceOf(context),
-        title: Text('Reset Preferences?', style: TextStyle(color: AppTheme.textPrimaryOf(context))),
+        title: Text(
+          'Reset Preferences?',
+          style: TextStyle(color: AppTheme.textPrimaryOf(context)),
+        ),
         content: Text(
           'This will reset all theme, alert, and feed customization settings back to default.',
           style: TextStyle(color: AppTheme.textSecondaryOf(context)),
@@ -1126,7 +1659,10 @@ class _SettingsScreenState extends State<SettingsScreen> with AutomaticKeepAlive
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: Text('Cancel', style: TextStyle(color: AppTheme.textSecondaryOf(context))),
+            child: Text(
+              'Cancel',
+              style: TextStyle(color: AppTheme.textSecondaryOf(context)),
+            ),
           ),
           TextButton(
             onPressed: () async {
@@ -1138,7 +1674,10 @@ class _SettingsScreenState extends State<SettingsScreen> with AutomaticKeepAlive
                 );
               }
             },
-            child: const Text('Reset', style: TextStyle(color: Colors.red, fontWeight: FontWeight.bold)),
+            child: const Text(
+              'Reset',
+              style: TextStyle(color: Colors.red, fontWeight: FontWeight.bold),
+            ),
           ),
         ],
       ),
@@ -1150,19 +1689,29 @@ class _SettingsScreenState extends State<SettingsScreen> with AutomaticKeepAlive
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: AppTheme.surfaceOf(context),
-        title: Text('Privacy & Terms', style: TextStyle(color: AppTheme.textPrimaryOf(context))),
+        title: Text(
+          'Privacy & Terms',
+          style: TextStyle(color: AppTheme.textPrimaryOf(context)),
+        ),
         content: SingleChildScrollView(
           child: Text(
             'AI Scorecast provides automated football analytics, probability models, and team insights for informational purposes only.\n\n'
             'We do not accept bets or operate gambling services. Odds ratings and predictions represent statistical probabilities and do not guarantee future match outcomes.\n\n'
             'All match data is periodically synced and processed locally.',
-            style: TextStyle(color: AppTheme.textSecondaryOf(context), fontSize: 13, height: 1.5),
+            style: TextStyle(
+              color: AppTheme.textSecondaryOf(context),
+              fontSize: 13,
+              height: 1.5,
+            ),
           ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: Text('Close', style: TextStyle(color: Theme.of(context).primaryColor)),
+            child: Text(
+              'Close',
+              style: TextStyle(color: Theme.of(context).primaryColor),
+            ),
           ),
         ],
       ),
@@ -1240,4 +1789,3 @@ class _CrownPainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
-

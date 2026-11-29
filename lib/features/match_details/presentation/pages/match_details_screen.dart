@@ -7,7 +7,11 @@ import '../../../../core/theme/app_theme.dart';
 
 import '../../../../core/services/analytics_service.dart';
 import '../../../../core/services/api_service.dart';
+import '../../../../core/services/free_usage_service.dart';
 import '../../../../core/services/matches_provider.dart';
+import '../../../../core/services/pro_service.dart';
+import '../../../../core/widgets/pro_gate_widget.dart';
+import '../../../pro/presentation/pages/paywall_screen.dart';
 
 
 class MatchDetailsScreen extends StatefulWidget {
@@ -30,6 +34,10 @@ class _MatchDetailsScreenState extends State<MatchDetailsScreen>
   late model.Match _liveMatch;
   Timer? _refreshTimer;
   final ApiService _apiService = ApiService();
+
+  /// Free users get a daily number of deep AI-analysis views; Pro is unlimited.
+  bool _aiTabLocked = false;
+  bool _aiEntryHandled = false;
 
   @override
   void initState() {
@@ -58,7 +66,60 @@ class _MatchDetailsScreenState extends State<MatchDetailsScreen>
     _fadeIn = CurvedAnimation(parent: _headerAnim, curve: Curves.easeOut);
     _headerAnim.forward();
     MatchesProvider.instance.addListener(_onProviderMatchesUpdated);
+    ProService.instance.addListener(_onProChanged);
+    _tabController.addListener(_onTabChanged);
+    // Decide the gate before the first build, regardless of which tab opens
+    // first. This prevents the AI tab from rendering its content for a frame
+    // before the rewarded-ad unlock appears. The check is side-effect free
+    // (no listener notification).
+    _aiTabLocked = !FreeUsageService.instance.hasAiInsightAvailable(
+      isPro: ProService.instance.isPro,
+    );
+    if (_tabController.index == 1) {
+      // consumeAiInsight() notifies Provider listeners. Doing that from
+      // initState marks dependents as needing a rebuild while the widget tree
+      // is still being built, which throws "markNeedsBuild() called during
+      // build". Wait until after the first frame instead.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _handleAiTabEntry();
+      });
+    }
     _startAutoRefreshIfNeeded();
+    // Interstitials are shown at the navigation break in AI Insights, before
+    // this page loads, so they never pop up over freshly loaded content.
+  }
+
+  void _onTabChanged() {
+    if (_tabController.index == 1) _handleAiTabEntry();
+  }
+
+  void _onProChanged() {
+    if (!mounted) return;
+    if (ProService.instance.isPro && _aiTabLocked) {
+      setState(() => _aiTabLocked = false);
+    }
+  }
+
+  void _handleAiTabEntry() {
+    if (_aiEntryHandled || !mounted) return;
+    final allowed = FreeUsageService.instance
+        .consumeAiInsight(isPro: ProService.instance.isPro);
+    if (allowed) {
+      _aiEntryHandled = true;
+      return;
+    }
+    if (_aiTabLocked) return;
+    setState(() => _aiTabLocked = true);
+  }
+
+  void _onAiRewardUnlocked() {
+    if (!mounted) return;
+    FreeUsageService.instance.grantRewardInsight();
+    FreeUsageService.instance.consumeAiInsight(isPro: false);
+    setState(() {
+      _aiTabLocked = false;
+      _aiEntryHandled = true;
+    });
   }
 
   void _onProviderMatchesUpdated() {
@@ -79,7 +140,7 @@ class _MatchDetailsScreenState extends State<MatchDetailsScreen>
 
   /// Polls the API every 30 s while the match is live or within 3 h of kickoff.
   void _startAutoRefreshIfNeeded() {
-    if (_liveMatch.isPostponed) return;
+    if (!ProService.instance.isPro || _liveMatch.isPostponed) return;
     final isLive = _liveMatch.status == model.MatchStatus.live;
     final now = DateTime.now();
     final minsAfterKickoff = now.difference(_liveMatch.date.toLocal()).inMinutes;
@@ -117,6 +178,8 @@ class _MatchDetailsScreenState extends State<MatchDetailsScreen>
   @override
   void dispose() {
     MatchesProvider.instance.removeListener(_onProviderMatchesUpdated);
+    ProService.instance.removeListener(_onProChanged);
+    _tabController.removeListener(_onTabChanged);
     _refreshTimer?.cancel();
     _pulseAnim.dispose();
     _tabController.dispose();
@@ -270,7 +333,7 @@ class _MatchDetailsScreenState extends State<MatchDetailsScreen>
               controller: _tabController,
               children: [
                 _buildTimelineTab(),
-                _buildAIInsightsTab(),
+                _aiTabLocked ? _buildAiGate() : _buildAIInsightsTab(),
                 _buildMatchStatsTab(),
               ],
             ),
@@ -280,13 +343,25 @@ class _MatchDetailsScreenState extends State<MatchDetailsScreen>
     );
   }
 
+  Widget _buildAiGate() {
+    return ProGateWidget(
+      icon: Icons.auto_awesome_rounded,
+      title: 'Unlock AI insights',
+      message:
+          'Upgrade to PRO for unlimited AI insights on every match, or watch '
+          'a short video ad to unlock this match.',
+      onUpgrade: () => PaywallScreen.open(context),
+      onRewardUnlocked: _onAiRewardUnlocked,
+    );
+  }
+
   // ─────────────────────────────────────────────────────────────
   // HERO HEADER (Image 3)
   // ─────────────────────────────────────────────────────────────
   Widget _buildHeroHeader() {
     final m = _liveMatch;
     final isPostponed = m.isPostponed;
-    final isLive = m.status == model.MatchStatus.live;
+    final isLive = ProService.instance.isPro && m.status == model.MatchStatus.live;
     final isFinished = m.status == model.MatchStatus.finished && !isPostponed;
     final surface = AppTheme.surfaceOf(context);
     final borderColor = AppTheme.cardBorderOf(context);

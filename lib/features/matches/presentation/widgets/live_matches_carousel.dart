@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import '../../../../core/services/app_settings_service.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../../core/widgets/breathing_gradient.dart';
 import '../../../../models/match_model.dart' as model;
 import '../../../match_details/presentation/pages/match_details_screen.dart';
 
@@ -179,26 +181,33 @@ class _LiveMatchesCarouselState extends State<LiveMatchesCarousel>
           ),
         );
       },
-      child: Container(
-        margin: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
-        padding: const EdgeInsets.fromLTRB(13, 12, 13, 10),
-        decoration: BoxDecoration(
-          color: surface,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+        child: BreathingHalo(
+          inset: 0,
+          strokeWidth: 1.6,
           borderRadius: BorderRadius.circular(AppTheme.radiusLg),
-          border: Border.all(
-            color: const Color(0xFFEF4444).withValues(alpha: 0.35),
-            width: 1,
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(
-                alpha: AppTheme.isDark(context) ? 0.4 : 0.08,
-              ),
-              blurRadius: 12,
-              offset: const Offset(0, 4),
+          child: Container(
+            padding: const EdgeInsets.fromLTRB(13, 12, 13, 10),
+            decoration: BoxDecoration(
+              color: surface,
+              borderRadius: BorderRadius.circular(AppTheme.radiusLg),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(
+                    alpha: AppTheme.isDark(context) ? 0.4 : 0.08,
+                  ),
+                  blurRadius: 12,
+                  offset: const Offset(0, 4),
+                ),
+                BoxShadow(
+                  color: AppSettingsService.instance.accentSecondaryColor
+                      .withValues(alpha: 0.14),
+                  blurRadius: 14,
+                  spreadRadius: 0,
+                ),
+              ],
             ),
-          ],
-        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -361,6 +370,8 @@ class _LiveMatchesCarouselState extends State<LiveMatchesCarousel>
               pulse: _pulse,
             ),
           ],
+        ),
+          ),
         ),
       ),
     );

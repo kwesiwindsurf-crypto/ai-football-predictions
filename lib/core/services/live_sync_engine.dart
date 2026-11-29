@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import '../../models/match_model.dart';
 import 'api_service.dart';
 import 'betting_tracker_service.dart';
+import 'pro_service.dart';
 
 /// Central, app-level live synchronization engine.
 ///
@@ -86,6 +87,8 @@ class LiveSyncEngine with WidgetsBindingObserver {
 
   /// Concurrency-safe tick: fetches live deltas and broadcasts to the tracker & listeners.
   Future<void> _tick({bool forceSync = false}) async {
+    // Live score polling is Pro-only; free users only get scheduled & FT results.
+    if (!ProService.instance.isPro) return;
     // 🛡️ Mutex lock: Prevent overlapping requests if Render takes >25s
     if (_isFetching || !_isRunning) return;
     _isFetching = true;

@@ -6,13 +6,18 @@ import 'package:flutter/rendering.dart' show ScrollDirection;
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
+import '../../../../core/services/ad_service.dart';
+import '../../../../core/services/app_settings_service.dart';
 import '../../../../core/services/betting_tracker_service.dart';
 import '../../../../core/services/matches_provider.dart';
+import '../../../../core/services/pro_service.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/app_tab_header.dart';
+import '../../../../core/widgets/pro_gate_widget.dart';
 import '../../../../core/widgets/shimmer_loading.dart';
 import '../../../../models/match_model.dart' as model;
 import '../../../match_details/presentation/pages/match_details_screen.dart';
+import '../../../pro/presentation/pages/paywall_screen.dart';
 
 /// AI Insights — a GoalFlow-style feed of the strongest AI picks.
 /// Date tabs (Yesterday / Today / Tomorrow) + filter pills
@@ -21,12 +26,32 @@ class InsightsScreen extends StatefulWidget {
   const InsightsScreen({super.key});
 
   @override
-  State<InsightsScreen> createState() => _InsightsScreenState();
+  State<InsightsScreen> createState() => InsightsScreenState();
 }
 
-class _InsightsScreenState extends State<InsightsScreen> with TickerProviderStateMixin {
+class InsightsScreenState extends State<InsightsScreen>
+    with TickerProviderStateMixin {
   int _dayOffset = 0; // -1 yesterday, 0 today, 1 tomorrow
   String _filter = 'All';
+
+  /// Picks revealed by watching a rewarded ad.
+  final Set<String> _adUnlockedPicks = <String>{};
+  static const int _freeInsightPicks = 2;
+
+  /// Re-locks ad-unlocked picks and gated filters when user leaves the screen
+  void resetAdUnlockedPicks() {
+    if ((_adUnlockedPicks.isNotEmpty ||
+            (!ProService.instance.isPro && _filter != 'All')) &&
+        mounted) {
+      setState(() {
+        _adUnlockedPicks.clear();
+        if (!ProService.instance.isPro && _filter != 'All') {
+          _filter = 'All';
+        }
+      });
+    }
+  }
+
   final PageController _heroController = PageController(viewportFraction: 0.88);
   Timer? _heroAutoScroll;
   Timer? _retryTimer;
@@ -43,9 +68,21 @@ class _InsightsScreenState extends State<InsightsScreen> with TickerProviderStat
   void initState() {
     super.initState();
     _startHeroAutoScroll();
+    ProService.instance.addListener(_onProChanged);
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) _ensureDataLoaded();
+      if (!mounted) return;
+      _ensureDataLoaded();
+      if (!ProService.instance.isPro && _filter != 'All') {
+        setState(() => _filter = 'All');
+      }
     });
+  }
+
+  void _onProChanged() {
+    if (!mounted) return;
+    if (!ProService.instance.isPro && _filter != 'All') {
+      setState(() => _filter = 'All');
+    }
   }
 
   Future<void> _ensureDataLoaded() async {
@@ -53,7 +90,8 @@ class _InsightsScreenState extends State<InsightsScreen> with TickerProviderStat
     if (provider.allMatches.isNotEmpty) return;
     await provider.ensureLoaded();
     if (!mounted) return;
-    if (provider.allMatches.isEmpty && (_retryTimer == null || !_retryTimer!.isActive)) {
+    if (provider.allMatches.isEmpty &&
+        (_retryTimer == null || !_retryTimer!.isActive)) {
       _retryTimer = Timer(const Duration(seconds: 4), () {
         if (mounted && MatchesProvider.instance.allMatches.isEmpty) {
           _ensureDataLoaded();
@@ -62,10 +100,21 @@ class _InsightsScreenState extends State<InsightsScreen> with TickerProviderStat
     }
   }
 
+  /// Open a match from AI Insights. The interstitial is shown at the
+  /// transition (before the new page loads) and awaited until dismissed.
+  Future<void> _openMatchDetails(model.Match match) async {
+    await AdService.instance.showInterstitial();
+    if (!mounted) return;
+    await Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => MatchDetailsScreen(match: match)),
+    );
+  }
+
   void _startHeroAutoScroll() {
     _heroAutoScroll?.cancel();
     _heroAutoScroll = Timer.periodic(const Duration(seconds: 5), (_) {
-      if (!_heroController.hasClients) return;
+      if (!mounted || !_heroController.hasClients) return;
       final pages = _heroPickCount();
       if (pages <= 1) return;
       final next = _heroPage + 1 >= pages ? 0 : _heroPage + 1;
@@ -79,13 +128,16 @@ class _InsightsScreenState extends State<InsightsScreen> with TickerProviderStat
 
   int _heroPickCount() {
     final featured = _candidates()
-      ..sort((a, b) => b.prediction.confidence.compareTo(a.prediction.confidence));
+      ..sort(
+        (a, b) => b.prediction.confidence.compareTo(a.prediction.confidence),
+      );
     final n = featured.take(8).length;
     return n < 1 ? 1 : n;
   }
 
   @override
   void dispose() {
+    ProService.instance.removeListener(_onProChanged);
     _heroAutoScroll?.cancel();
     _retryTimer?.cancel();
     _heroZoom.dispose();
@@ -119,7 +171,8 @@ class _InsightsScreenState extends State<InsightsScreen> with TickerProviderStat
   /// game is live right now (momentum reads).
   bool _isHot(model.Match m) {
     final c = m.prediction.confidence;
-    return m.status == model.MatchStatus.live || c >= 68;
+    return (ProService.instance.isPro && m.status == model.MatchStatus.live) ||
+        c >= 68;
   }
 
   /// Value edge = model probability minus bookmaker implied probability
@@ -133,20 +186,25 @@ class _InsightsScreenState extends State<InsightsScreen> with TickerProviderStat
   List<model.Match> _candidates() {
     final provider = context.read<MatchesProvider>();
     final now = DateTime.now();
-    final dayStart = DateTime(now.year, now.month, now.day)
-        .add(Duration(days: _dayOffset));
+    final dayStart = DateTime(
+      now.year,
+      now.month,
+      now.day,
+    ).add(Duration(days: _dayOffset));
     final dayEnd = dayStart.add(const Duration(days: 1));
 
     return provider.allMatches
-        .where((m) =>
-            !m.isPostponed &&
-            m.status != model.MatchStatus.cancelled &&
-            // No market odds → no publishable pick. The fallback model is a
-            // modelling aid, not a betting signal.
-            (m.homeOdds ?? 0) > 0 &&
-            (m.awayOdds ?? 0) > 0 &&
-            m.date.isAfter(dayStart) &&
-            m.date.isBefore(dayEnd))
+        .where(
+          (m) =>
+              !m.isPostponed &&
+              m.status != model.MatchStatus.cancelled &&
+              // No market odds → no publishable pick. The fallback model is a
+              // modelling aid, not a betting signal.
+              (m.homeOdds ?? 0) > 0 &&
+              (m.awayOdds ?? 0) > 0 &&
+              m.date.isAfter(dayStart) &&
+              m.date.isBefore(dayEnd),
+        )
         .toList();
   }
 
@@ -167,8 +225,7 @@ class _InsightsScreenState extends State<InsightsScreen> with TickerProviderStat
         filtered = entries.where((e) => _isHot(e.$1)).toList();
         break;
       case 'Value':
-        filtered =
-            entries.where((e) => e.$2 != null && e.$2! >= 8).toList();
+        filtered = entries.where((e) => e.$2 != null && e.$2! >= 8).toList();
         break;
       default:
         filtered = entries;
@@ -177,10 +234,13 @@ class _InsightsScreenState extends State<InsightsScreen> with TickerProviderStat
     // Strongest model reads first; within the same confidence, bigger
     // value edge wins.
     filtered.sort((a, b) {
-      final c = a.$1.prediction.confidence.compareTo(b.$1.prediction.confidence);
+      final c = a.$1.prediction.confidence.compareTo(
+        b.$1.prediction.confidence,
+      );
       if (c != 0) return c;
-      return (b.$2 ?? double.negativeInfinity)
-          .compareTo(a.$2 ?? double.negativeInfinity);
+      return (b.$2 ?? double.negativeInfinity).compareTo(
+        a.$2 ?? double.negativeInfinity,
+      );
     });
     return filtered;
   }
@@ -199,20 +259,23 @@ class _InsightsScreenState extends State<InsightsScreen> with TickerProviderStat
       // Rebuild whenever allMatches, loading/error state, or live scores update.
       // Previously watching only `liveMatchIds` skipped rebuilds whenever the
       // initial fixture list loaded with 0 live games.
-      body: Consumer<MatchesProvider>(
-        builder: (context, provider, _) => RefreshIndicator(
-          onRefresh: MatchesProvider.instance.refresh,
-          child: CustomScrollView(
-            physics: const AlwaysScrollableScrollPhysics(
-              parent: BouncingScrollPhysics(),
+      body: ListenableBuilder(
+        listenable: ProService.instance,
+        builder: (context, _) => Consumer<MatchesProvider>(
+          builder: (context, provider, _) => RefreshIndicator(
+            onRefresh: MatchesProvider.instance.refresh,
+            child: CustomScrollView(
+              physics: const AlwaysScrollableScrollPhysics(
+                parent: BouncingScrollPhysics(),
+              ),
+              slivers: [
+                SliverToBoxAdapter(child: _buildHeroCarousel()),
+                SliverToBoxAdapter(child: _buildHeroDots()),
+                SliverToBoxAdapter(child: _buildDateTabs()),
+                SliverToBoxAdapter(child: _buildFilterPills()),
+                ..._buildInsightFeedSlivers(provider),
+              ],
             ),
-            slivers: [
-              SliverToBoxAdapter(child: _buildHeroCarousel()),
-              SliverToBoxAdapter(child: _buildHeroDots()),
-              SliverToBoxAdapter(child: _buildDateTabs()),
-              SliverToBoxAdapter(child: _buildFilterPills()),
-              ..._buildInsightFeedSlivers(provider),
-            ],
           ),
         ),
       ),
@@ -252,11 +315,13 @@ class _InsightsScreenState extends State<InsightsScreen> with TickerProviderStat
   Widget _buildHeroCarousel() {
     final pool = _candidates();
     // Live/upcoming reads first; settled matches only when the day is over.
-    final pending =
-        pool.where((m) => m.status != model.MatchStatus.finished).toList();
+    final pending = pool
+        .where((m) => m.status != model.MatchStatus.finished)
+        .toList();
     final featured = (pending.isEmpty ? pool : pending)
-      ..sort((a, b) =>
-          b.prediction.confidence.compareTo(a.prediction.confidence));
+      ..sort(
+        (a, b) => b.prediction.confidence.compareTo(a.prediction.confidence),
+      );
     // The carousel is capped at the photo pool: every visible card must own a
     // distinct backdrop, so the card count can never exceed the pool size.
     final cardCount = _stadiumPhotos.length < 8 ? _stadiumPhotos.length : 8;
@@ -279,7 +344,8 @@ class _InsightsScreenState extends State<InsightsScreen> with TickerProviderStat
           controller: _heroController,
           itemCount: picks.length,
           onPageChanged: (i) => setState(() => _heroPage = i),
-          itemBuilder: (context, i) => _buildHeroCard(context, picks[i], backdrops[i]),
+          itemBuilder: (context, i) =>
+              _buildHeroCard(context, picks[i], backdrops[i]),
         ),
       ),
     );
@@ -301,18 +367,18 @@ class _InsightsScreenState extends State<InsightsScreen> with TickerProviderStat
   /// grounds belong here. The pool is deliberately larger than the carousel so
   /// two visible cards can never share an image.
   static const List<String> _stadiumPhotos = [
-    'https://images.unsplash.com/photo-1522778119026-d647f0596c20', // packed floodlit bowl
-    'https://images.unsplash.com/photo-1489944440615-453fc2b6a9a9', // covered stand at night
-    'https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d', // floodlights over the pitch
-    'https://images.unsplash.com/photo-1577223625816-7546f13df25d', // players' tunnel
-    'https://images.unsplash.com/photo-1504450758481-7338eba7524a', // arena bowl, lights on
-    'https://images.unsplash.com/photo-1540747913346-19e32dc3e97e', // open bowl at dusk
-    'https://images.unsplash.com/photo-1543351611-58f69d7c1781', // empty pitch at sunset
-    'https://images.unsplash.com/photo-1459865264687-595d652de67e', // touchline and grass
-    'https://images.unsplash.com/photo-1574629810360-7efbbe195018', // ball at a defender's feet
-    'https://images.unsplash.com/photo-1556056504-5c7696c4c28d', // marked pitch, evening light
-    'https://images.unsplash.com/photo-1587329310686-91414b8e3cb7', // goal net, stand behind
-    'https://images.unsplash.com/photo-1496241028573-69327bf8f9d5', // aerial view of the pitches
+    'https://images.pexels.com/photos/13434565/pexels-photo-13434565.jpeg?auto=compress&cs=tinysrgb&w=800', // Etihad Stadium
+    'https://images.pexels.com/photos/14317118/pexels-photo-14317118.jpeg?auto=compress&cs=tinysrgb&w=800', // Empty stadium bowl
+    'https://images.pexels.com/photos/15362139/pexels-photo-15362139.jpeg?auto=compress&cs=tinysrgb&w=800', // Wide stadium view
+    'https://images.pexels.com/photos/12537018/pexels-photo-12537018.jpeg?auto=compress&cs=tinysrgb&w=800', // Packed matchday stadium
+    'https://images.pexels.com/photos/7151514/pexels-photo-7151514.jpeg?auto=compress&cs=tinysrgb&w=800', // Stadium crowd stands
+    'https://images.pexels.com/photos/28738234/pexels-photo-28738234.jpeg?auto=compress&cs=tinysrgb&w=800', // Istanbul stadium
+    'https://images.pexels.com/photos/38689793/pexels-photo-38689793.jpeg?auto=compress&cs=tinysrgb&w=800', // Silesia Stadium match
+    'https://images.pexels.com/photos/15480801/pexels-photo-15480801.jpeg?auto=compress&cs=tinysrgb&w=800', // Drone shot stadium
+    'https://images.pexels.com/photos/30367164/pexels-photo-30367164.jpeg?auto=compress&cs=tinysrgb&w=800', // Old Trafford stadium
+    'https://images.pexels.com/photos/40452801/pexels-photo-40452801.jpeg?auto=compress&cs=tinysrgb&w=800', // UCL stadium signage
+    'https://images.pexels.com/photos/41257/pexels-photo-41257.jpeg?auto=compress&cs=tinysrgb&w=800', // Night stadium pitch
+    'https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=800&q=70', // Packed floodlit bowl
   ];
 
   /// Deterministic, collision-free backdrop per card.
@@ -332,7 +398,7 @@ class _InsightsScreenState extends State<InsightsScreen> with TickerProviderStat
         probes++;
       }
       used.add(index);
-      assigned.add('${_stadiumPhotos[index]}?auto=format&fit=crop&w=800&q=70');
+      assigned.add(_stadiumPhotos[index]);
     }
     return assigned;
   }
@@ -350,18 +416,15 @@ class _InsightsScreenState extends State<InsightsScreen> with TickerProviderStat
   }
 
   Widget _buildHeroCard(BuildContext context, model.Match m, String photo) {
-    final isLive = m.status == model.MatchStatus.live;
+    final isLive =
+        ProService.instance.isPro && m.status == model.MatchStatus.live;
     final isFinished = m.status == model.MatchStatus.finished;
-    final kickoff =
-        DateFormat('HH:mm').format(m.date.toLocal()).replaceAll(':', ':');
+    final kickoff = DateFormat(
+      'HH:mm',
+    ).format(m.date.toLocal()).replaceAll(':', ':');
 
     return GestureDetector(
-      onTap: () {
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (_) => MatchDetailsScreen(match: m)),
-        );
-      },
+      onTap: () => _openMatchDetails(m),
       child: Container(
         margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
         clipBehavior: Clip.antiAlias,
@@ -378,10 +441,7 @@ class _InsightsScreenState extends State<InsightsScreen> with TickerProviderStat
               builder: (context, child) {
                 final t = _heroZoom.value;
                 final scale = 1.05 + 0.06 * t; // 1.05 → 1.11 breathing zoom
-                return Transform.scale(
-                  scale: scale,
-                  child: child,
-                );
+                return Transform.scale(scale: scale, child: child);
               },
               child: Image.network(
                 photo,
@@ -416,8 +476,10 @@ class _InsightsScreenState extends State<InsightsScreen> with TickerProviderStat
               child: Row(
                 children: [
                   Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 3,
+                    ),
                     decoration: BoxDecoration(
                       color: Colors.black.withValues(alpha: 0.55),
                       borderRadius: BorderRadius.circular(6),
@@ -436,8 +498,10 @@ class _InsightsScreenState extends State<InsightsScreen> with TickerProviderStat
                   ),
                   const Spacer(),
                   Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 3,
+                    ),
                     decoration: BoxDecoration(
                       color: isLive
                           ? Colors.red.withValues(alpha: 0.85)
@@ -447,13 +511,13 @@ class _InsightsScreenState extends State<InsightsScreen> with TickerProviderStat
                     child: Text(
                       isLive
                           ? (m.statusShort == 'HT'
-                              ? 'HT LIVE'
-                              : (m.elapsed != null
-                                  ? "${m.elapsed}' LIVE"
-                                  : 'LIVE'))
+                                ? 'HT LIVE'
+                                : (m.elapsed != null
+                                      ? "${m.elapsed}' LIVE"
+                                      : 'LIVE'))
                           : isFinished
-                              ? '${m.homeScore ?? 0} - ${m.awayScore ?? 0}  FT'
-                              : kickoff,
+                          ? '${m.homeScore ?? 0} - ${m.awayScore ?? 0}  FT'
+                          : kickoff,
                       style: const TextStyle(
                         color: Colors.white,
                         fontSize: 9.5,
@@ -479,9 +543,7 @@ class _InsightsScreenState extends State<InsightsScreen> with TickerProviderStat
                   fontSize: 17,
                   fontWeight: FontWeight.w900,
                   letterSpacing: -0.2,
-                  shadows: [
-                    Shadow(color: Colors.black54, blurRadius: 6),
-                  ],
+                  shadows: [Shadow(color: Colors.black54, blurRadius: 6)],
                 ),
               ),
             ),
@@ -490,8 +552,7 @@ class _InsightsScreenState extends State<InsightsScreen> with TickerProviderStat
               left: 14,
               bottom: 10,
               child: Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                 decoration: BoxDecoration(
                   color: Colors.black.withValues(alpha: 0.55),
                   borderRadius: BorderRadius.circular(6),
@@ -516,19 +577,19 @@ class _InsightsScreenState extends State<InsightsScreen> with TickerProviderStat
 
   String _short(String team) {
     final words = team.trim().split(RegExp(r'\s+'));
-    final drop = {
-      'afc', 'fc', 'cf', 'sc', 'club', 'the',
-    };
+    final drop = {'afc', 'fc', 'cf', 'sc', 'club', 'the'};
     final kept = words.where((w) => !drop.contains(w.toLowerCase())).toList();
     return kept.join(' ');
   }
 
-
   Widget _buildDateTabs() {
     final borderColor = AppTheme.cardBorderOf(context);
     final now = DateTime.now();
-    final selected =
-        DateTime(now.year, now.month, now.day).add(Duration(days: _dayOffset));
+    final selected = DateTime(
+      now.year,
+      now.month,
+      now.day,
+    ).add(Duration(days: _dayOffset));
     final pickCount = _candidates().length;
 
     return Container(
@@ -615,53 +676,165 @@ class _InsightsScreenState extends State<InsightsScreen> with TickerProviderStat
     );
   }
 
+  /// Rewarded placement for AI Insights: free users can opt in to watch one
+  /// short video ad to unlock Major, Hot, or Value filters for the session.
+  void _openFilterGate(BuildContext context, String filterName) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (sheetContext) => Container(
+        decoration: BoxDecoration(
+          color: Theme.of(sheetContext).scaffoldBackgroundColor,
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+        ),
+        child: SafeArea(
+          top: false,
+          child: ProGateWidget(
+            icon: Icons.auto_awesome_rounded,
+            title: '$filterName picks are a Pro feature',
+            message:
+                'Go Pro for unlimited $filterName picks, or watch one short '
+                'video ad to unlock the $filterName filter for this session.',
+            onUpgrade: () {
+              Navigator.of(sheetContext).pop();
+              PaywallScreen.open(context);
+            },
+            onRewardUnlocked: () {
+              Navigator.of(sheetContext).pop();
+              setState(() => _filter = filterName);
+            },
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// Blurred lower-ranked picks: one rewarded ad reveals the tapped pick for
+  /// this session. Pro users skip the gate entirely.
+  void _openPickGate(BuildContext context, model.Match match) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (sheetContext) => Container(
+        decoration: BoxDecoration(
+          color: Theme.of(sheetContext).scaffoldBackgroundColor,
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+        ),
+        child: SafeArea(
+          top: false,
+          child: ProGateWidget(
+            icon: Icons.blur_on_rounded,
+            title: 'Reveal this AI pick',
+            message:
+                'Go Pro to see every pick, or watch one short video ad to '
+                'reveal ${_short(match.homeTeam)} vs ${_short(match.awayTeam)} '
+                'for this session.',
+            onUpgrade: () {
+              Navigator.of(sheetContext).pop();
+              PaywallScreen.open(context);
+            },
+            onRewardUnlocked: () {
+              Navigator.of(sheetContext).pop();
+              setState(() => _adUnlockedPicks.add(match.id));
+            },
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _buildFilterPills() {
     final surface = AppTheme.surfaceOf(context);
     final borderColor = AppTheme.cardBorderOf(context);
     final textPrimary = AppTheme.textPrimaryOf(context);
 
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 10),
-      color: surface,
-      child: Wrap(
-        alignment: WrapAlignment.center,
-        spacing: 8,
-        runSpacing: 6,
-        children: [
-          for (int i = 0; i < _filters.length; i++)
-            GestureDetector(
-              onTap: () => setState(() => _filter = _filters[i]),
-              behavior: HitTestBehavior.opaque,
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 180),
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
-                decoration: BoxDecoration(
-                  color: _filter == _filters[i]
-                      ? AppTheme.primary.withValues(alpha: 0.18)
-                      : Colors.transparent,
-                  borderRadius: BorderRadius.circular(999),
-                  border: Border.all(
-                    color: _filter == _filters[i]
-                        ? AppTheme.primary.withValues(alpha: 0.5)
-                        : borderColor,
+    return ListenableBuilder(
+      listenable: Listenable.merge([
+        ProService.instance,
+        AppSettingsService.instance,
+      ]),
+      builder: (context, _) {
+        final isPro = ProService.instance.isPro;
+        final accent = AppSettingsService.instance.accentColor;
+        final accentSecondary = AppSettingsService.instance.accentSecondaryColor;
+        return Container(
+          width: double.infinity,
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 10),
+          color: surface,
+          child: Wrap(
+            alignment: WrapAlignment.center,
+            spacing: 8,
+            runSpacing: 6,
+            children: [
+              for (int i = 0; i < _filters.length; i++)
+                GestureDetector(
+                  onTap: () {
+                    if (_filters[i] != 'All' && !isPro) {
+                      _openFilterGate(context, _filters[i]);
+                      return;
+                    }
+                    setState(() => _filter = _filters[i]);
+                  },
+                  behavior: HitTestBehavior.opaque,
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 180),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 7,
+                    ),
+                    decoration: BoxDecoration(
+                      gradient: _filter == _filters[i]
+                          ? LinearGradient(
+                              begin: Alignment.topCenter,
+                              end: Alignment.bottomCenter,
+                              colors: [
+                                accent.withValues(alpha: 0.24),
+                                accentSecondary.withValues(alpha: 0.14),
+                              ],
+                            )
+                          : null,
+                      borderRadius: BorderRadius.circular(999),
+                      border: Border.all(
+                        color: _filter == _filters[i]
+                            ? accent.withValues(alpha: 0.55)
+                            : borderColor,
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          _filters[i],
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: _filter == _filters[i]
+                                ? FontWeight.w800
+                                : FontWeight.w600,
+                            color: _filter == _filters[i]
+                                ? accent
+                                : textPrimary,
+                          ),
+                        ),
+                        if (_filters[i] != 'All' && !isPro) ...[
+                          const SizedBox(width: 5),
+                          Icon(
+                            Icons.lock_rounded,
+                            size: 13,
+                            color: _filter == _filters[i]
+                                ? accent
+                                : textPrimary.withValues(alpha: 0.6),
+                          ),
+                        ],
+                      ],
+                    ),
                   ),
                 ),
-                child: Text(
-                  _filters[i],
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight:
-                        _filter == _filters[i] ? FontWeight.w800 : FontWeight.w600,
-                    color: _filter == _filters[i]
-                        ? AppTheme.primary
-                        : textPrimary,
-                  ),
-                ),
-              ),
-            ),
-        ],
-      ),
+            ],
+          ),
+        );
+      },
     );
   }
 
@@ -671,11 +844,7 @@ class _InsightsScreenState extends State<InsightsScreen> with TickerProviderStat
 
     if (insights.isEmpty) {
       if (!hasAnyData) {
-        return const [
-          SliverToBoxAdapter(
-            child: MatchListShimmer(),
-          ),
-        ];
+        return const [SliverToBoxAdapter(child: MatchListShimmer())];
       }
       return [
         SliverFillRemaining(
@@ -685,8 +854,11 @@ class _InsightsScreenState extends State<InsightsScreen> with TickerProviderStat
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(Icons.auto_awesome_outlined,
-                    size: 44, color: AppTheme.textSecondaryOf(context)),
+                Icon(
+                  Icons.auto_awesome_outlined,
+                  size: 44,
+                  color: AppTheme.textSecondaryOf(context),
+                ),
                 const SizedBox(height: 12),
                 Text(
                   'No insights for this filter yet',
@@ -720,7 +892,7 @@ class _InsightsScreenState extends State<InsightsScreen> with TickerProviderStat
           separatorBuilder: (_, _) => const SizedBox(height: 10),
           itemBuilder: (context, i) => i == 0
               ? _buildSpotlightCard(context)
-              : _buildInsightCard(context, insights[i - 1]),
+              : _buildInsightCard(context, insights[i - 1], i - 1),
         ),
       ),
     ];
@@ -733,10 +905,13 @@ class _InsightsScreenState extends State<InsightsScreen> with TickerProviderStat
     final pool = _candidates();
     // Prefer a match that can still be played; fall back to settled ones so
     // past days still get a spotlight.
-    final pending =
-        pool.where((m) => m.status != model.MatchStatus.finished).toList();
+    final pending = pool
+        .where((m) => m.status != model.MatchStatus.finished)
+        .toList();
     final featured = (pending.isEmpty ? pool : pending)
-      ..sort((a, b) => b.prediction.confidence.compareTo(a.prediction.confidence));
+      ..sort(
+        (a, b) => b.prediction.confidence.compareTo(a.prediction.confidence),
+      );
     return featured.isEmpty ? null : featured.first;
   }
 
@@ -763,12 +938,13 @@ class _InsightsScreenState extends State<InsightsScreen> with TickerProviderStat
     final m = _pickOfTheDay();
     if (m == null) return const SizedBox.shrink();
     final p = m.prediction;
-    final isLive = m.status == model.MatchStatus.live;
+    final isLive =
+        ProService.instance.isPro && m.status == model.MatchStatus.live;
     final isFinished = m.status == model.MatchStatus.finished;
-    final green = AppTheme.primaryOf(context);
+    final green = AppSettingsService.instance.accentColor;
+    final secondaryAccent = AppSettingsService.instance.accentSecondaryColor;
     const amber = Color(0xFFF59E0B);
-    const indigo = Color(0xFF6366F1);
-    const fedGreen = Color(0xFF00D06C);
+    final fedGreen = green;
     final surface = AppTheme.surfaceOf(context);
     final borderColor = AppTheme.cardBorderOf(context);
     final textSecondary = AppTheme.textSecondaryOf(context);
@@ -791,7 +967,11 @@ class _InsightsScreenState extends State<InsightsScreen> with TickerProviderStat
     final now = DateTime.now();
     final today0 = DateTime(now.year, now.month, now.day);
     final localMatchDate = m.date.toLocal();
-    final matchDay0 = DateTime(localMatchDate.year, localMatchDate.month, localMatchDate.day);
+    final matchDay0 = DateTime(
+      localMatchDate.year,
+      localMatchDate.month,
+      localMatchDate.day,
+    );
     final dayDiff = matchDay0.difference(today0).inDays;
     final dayLabel = switch (dayDiff) {
       0 => 'TODAY',
@@ -801,12 +981,7 @@ class _InsightsScreenState extends State<InsightsScreen> with TickerProviderStat
     };
 
     return GestureDetector(
-      onTap: () {
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (_) => MatchDetailsScreen(match: m)),
-        );
-      },
+      onTap: () => _openMatchDetails(m),
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(18),
@@ -819,7 +994,7 @@ class _InsightsScreenState extends State<InsightsScreen> with TickerProviderStat
             colors: [
               green.withValues(alpha: 0.14),
               surface,
-              indigo.withValues(alpha: 0.10),
+              secondaryAccent.withValues(alpha: 0.12),
             ],
             stops: const [0.0, 0.45, 1.0],
           ),
@@ -839,7 +1014,7 @@ class _InsightsScreenState extends State<InsightsScreen> with TickerProviderStat
                     Icons.star_rounded,
                     size: 12,
                     color: AppTheme.isDark(context)
-                        ? const Color(0xFF00D06C)
+                        ? green
                         : const Color(0xFF04895A),
                   ),
                   const SizedBox(width: 6),
@@ -850,7 +1025,7 @@ class _InsightsScreenState extends State<InsightsScreen> with TickerProviderStat
                       fontWeight: FontWeight.w900,
                       letterSpacing: 1,
                       color: AppTheme.isDark(context)
-                          ? const Color(0xFF00D06C)
+                          ? green
                           : const Color(0xFF04895A),
                       fontFamily: 'monospace',
                     ),
@@ -921,7 +1096,9 @@ class _InsightsScreenState extends State<InsightsScreen> with TickerProviderStat
                         Container(
                           margin: const EdgeInsets.only(top: 6),
                           padding: const EdgeInsets.symmetric(
-                              horizontal: 7, vertical: 3),
+                            horizontal: 7,
+                            vertical: 3,
+                          ),
                           decoration: BoxDecoration(
                             color: Colors.red.withValues(alpha: 0.85),
                             borderRadius: BorderRadius.circular(5),
@@ -1031,7 +1208,9 @@ class _InsightsScreenState extends State<InsightsScreen> with TickerProviderStat
                               children: [
                                 Container(
                                   padding: const EdgeInsets.symmetric(
-                                      horizontal: 7, vertical: 2.5),
+                                    horizontal: 7,
+                                    vertical: 2.5,
+                                  ),
                                   decoration: BoxDecoration(
                                     color: fedGreen.withValues(alpha: 0.16),
                                     borderRadius: BorderRadius.circular(5),
@@ -1060,7 +1239,9 @@ class _InsightsScreenState extends State<InsightsScreen> with TickerProviderStat
                                 if (pickOdds != null)
                                   Container(
                                     padding: const EdgeInsets.symmetric(
-                                        horizontal: 6, vertical: 2.5),
+                                      horizontal: 6,
+                                      vertical: 2.5,
+                                    ),
                                     decoration: BoxDecoration(
                                       color: green,
                                       borderRadius: BorderRadius.circular(5),
@@ -1101,13 +1282,22 @@ class _InsightsScreenState extends State<InsightsScreen> with TickerProviderStat
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
                           _spotProbabilityBar(
-                              p.homeWinProbability, fedGreen, textSecondary),
+                            p.homeWinProbability,
+                            fedGreen,
+                            textSecondary,
+                          ),
                           const SizedBox(width: 4),
                           _spotProbabilityBar(
-                              p.drawProbability, amber, textSecondary),
+                            p.drawProbability,
+                            amber,
+                            textSecondary,
+                          ),
                           const SizedBox(width: 4),
                           _spotProbabilityBar(
-                              p.awayWinProbability, indigo, textSecondary),
+                            p.awayWinProbability,
+                            secondaryAccent,
+                            textSecondary,
+                          ),
                         ],
                       ),
                     ],
@@ -1122,10 +1312,8 @@ class _InsightsScreenState extends State<InsightsScreen> with TickerProviderStat
   }
 
   /// One vertical probability bar of the spotlight mini chart.
-  Widget _spotProbabilityBar(
-      double pct, Color color, Color labelColor) {
-    final height =
-        4.0 + (pct.clamp(1, 100)) / 100.0 * 24.0;
+  Widget _spotProbabilityBar(double pct, Color color, Color labelColor) {
+    final height = 4.0 + (pct.clamp(1, 100)) / 100.0 * 24.0;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -1151,25 +1339,34 @@ class _InsightsScreenState extends State<InsightsScreen> with TickerProviderStat
     );
   }
 
-  Widget _buildInsightCard(BuildContext context, (model.Match, double?) entry) {
+  Widget _buildInsightCard(
+    BuildContext context,
+    (model.Match, double?) entry,
+    int index,
+  ) {
     final m = entry.$1;
     final p = m.prediction;
-    final isLive = m.status == model.MatchStatus.live;
+    final isLive =
+        ProService.instance.isPro && m.status == model.MatchStatus.live;
     final isFinished = m.status == model.MatchStatus.finished;
+    // Free users get the strongest picks for free; the rest stay blurred until
+    // a rewarded ad (or Pro) unlocks that specific pick.
+    final isLocked =
+        !ProService.instance.isPro &&
+        index >= _freeInsightPicks &&
+        !_adUnlockedPicks.contains(m.id);
     // Real settlement of the AI pick once the match is over.
-    final verdict =
-        isFinished ? BettingTrackerService.instance.pickVerdict(m) : null;
+    final verdict = isFinished
+        ? BettingTrackerService.instance.pickVerdict(m)
+        : null;
     final confidence = p.confidence;
     final pickLabel = m.resolvedPickLabel;
     final pickChance = m.resolvedPickProbability(pickLabel);
 
     return GestureDetector(
-      onTap: () {
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (_) => MatchDetailsScreen(match: m)),
-        );
-      },
+      onTap: isLocked
+          ? () => _openPickGate(context, m)
+          : () => _openMatchDetails(m),
       child: Container(
         decoration: BoxDecoration(
           color: AppTheme.surfaceOf(context),
@@ -1188,7 +1385,9 @@ class _InsightsScreenState extends State<InsightsScreen> with TickerProviderStat
               width: double.infinity,
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
               decoration: BoxDecoration(
-                color: AppTheme.textSecondaryOf(context).withValues(alpha: 0.06),
+                color: AppTheme.textSecondaryOf(
+                  context,
+                ).withValues(alpha: 0.06),
                 border: Border(
                   bottom: BorderSide(color: AppTheme.cardBorderOf(context)),
                 ),
@@ -1364,131 +1563,204 @@ class _InsightsScreenState extends State<InsightsScreen> with TickerProviderStat
                 ],
               ),
             ),
-            // AI pick strip: bolt + verbatim recommendation + chance ring
-            Container(
-              width: double.infinity,
-              margin: const EdgeInsets.fromLTRB(13, 0, 13, 10),
-              padding: const EdgeInsets.fromLTRB(10, 7, 8, 7),
-              decoration: BoxDecoration(
-                color: AppTheme.isDark(context)
-                    ? AppTheme.secondary.withValues(alpha: 0.08)
-                    : const Color(0xFFEDF9FC),
-                border: Border.all(
-                  color: AppTheme.isDark(context)
-                      ? AppTheme.secondary.withValues(alpha: 0.22)
-                      : const Color(0xFF0891B2).withValues(alpha: 0.28),
+            // AI pick strip + probability gauge. Lower-ranked picks are
+            // AI pick & 1X2 probability strip — replaced with a clean locked
+            // row for free users; team names and score above stay visible.
+            if (isLocked)
+              Container(
+                margin: const EdgeInsets.fromLTRB(13, 0, 13, 10),
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                decoration: BoxDecoration(
+                  color: AppTheme.textSecondaryOf(context).withValues(alpha: 0.05),
+                  border: Border.all(color: AppTheme.cardBorderOf(context)),
+                  borderRadius: BorderRadius.circular(10),
                 ),
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: Row(
-                children: [
-                  Icon(
-                    Icons.bolt_rounded,
-                    size: 14,
-                    color: AppTheme.isDark(context)
-                        ? AppTheme.secondary
-                        : const Color(0xFF0891B2),
-                  ),
-                  const SizedBox(width: 7),
-                  Expanded(
-                    child: Text(
-                      pickLabel,
-                      style: TextStyle(
-                        fontSize: 12.5,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: -0.2,
-                        color: AppTheme.textPrimaryOf(context),
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                child: Row(
+                  children: [
+                    Icon(
+                      Icons.lock_rounded,
+                      size: 15,
+                      color: AppTheme.textSecondaryOf(context),
                     ),
-                  ),
-                  const SizedBox(width: 9),
-                  SizedBox(
-                      width: 30,
-                      height: 30,
-                      child: CustomPaint(
-                        painter: _RingProgressPainter(
-                          value: (pickChance / 100.0).clamp(0.0, 1.0),
-                          color: AppTheme.secondary,
-                          trackColor: AppTheme.isDark(context)
-                              ? Colors.white.withValues(alpha: 0.10)
-                              : Colors.black.withValues(alpha: 0.08),
-                        ),
-                        child: Center(
-                          child: Text(
-                            '${pickChance.round()}',
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'AI pick hidden',
                             style: TextStyle(
-                              fontSize: 9,
-                              fontWeight: FontWeight.w900,
-                              fontFamily: 'monospace',
+                              fontSize: 12,
+                              fontWeight: FontWeight.w800,
                               color: AppTheme.textPrimaryOf(context),
                             ),
                           ),
-                        ),
+                          const SizedBox(height: 2),
+                          Text(
+                            'Watch ad or go PRO to reveal this pick',
+                            style: TextStyle(
+                              fontSize: 10.5,
+                              color: AppTheme.textSecondaryOf(context),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                ],
-              ),
-            ),
-            // Probability bar + confidence dots + pick progress gauge
-            Padding(
-              padding: const EdgeInsets.fromLTRB(13, 0, 13, 10),
-              child: Column(
+                    const SizedBox(width: 8),
+                    Icon(
+                      Icons.play_circle_fill_rounded,
+                      size: 22,
+                      color: AppSettingsService.instance.accentColor,
+                    ),
+                  ],
+                ),
+              )
+            else
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Row(
-                children: [
-                  Expanded(
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(3),
-                      child: SizedBox(
-                        height: 5,
+                      // AI pick strip: bolt + verbatim recommendation + chance ring
+                      Container(
+                        width: double.infinity,
+                        margin: const EdgeInsets.fromLTRB(13, 0, 13, 10),
+                        padding: const EdgeInsets.fromLTRB(10, 7, 8, 7),
+                        decoration: BoxDecoration(
+                          color: AppTheme.isDark(context)
+                              ? AppTheme.secondary.withValues(alpha: 0.08)
+                              : const Color(0xFFEDF9FC),
+                          border: Border.all(
+                            color: AppTheme.isDark(context)
+                                ? AppTheme.secondary.withValues(alpha: 0.22)
+                                : const Color(
+                                    0xFF0891B2,
+                                  ).withValues(alpha: 0.28),
+                          ),
+                          borderRadius: BorderRadius.circular(10),
+                        ),
                         child: Row(
                           children: [
-                            Expanded(
-                              flex: p.homeWinProbability.round().clamp(1, 100),
-                              child: Container(color: const Color(0xFF00D06C)),
+                            Icon(
+                              Icons.bolt_rounded,
+                              size: 14,
+                              color: AppTheme.isDark(context)
+                                  ? AppTheme.secondary
+                                  : const Color(0xFF0891B2),
                             ),
-                            const SizedBox(width: 2),
+                            const SizedBox(width: 7),
                             Expanded(
-                              flex: p.drawProbability.round().clamp(1, 100),
-                              child: Container(color: const Color(0xFFF59E0B)),
+                              child: Text(
+                                pickLabel,
+                                style: TextStyle(
+                                  fontSize: 12.5,
+                                  fontWeight: FontWeight.w700,
+                                  letterSpacing: -0.2,
+                                  color: AppTheme.textPrimaryOf(context),
+                                ),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
                             ),
-                            const SizedBox(width: 2),
-                            Expanded(
-                              flex: p.awayWinProbability.round().clamp(1, 100),
-                              child: Container(color: const Color(0xFF6366F1)),
+                            const SizedBox(width: 9),
+                            SizedBox(
+                              width: 30,
+                              height: 30,
+                              child: CustomPaint(
+                                painter: _RingProgressPainter(
+                                  value: (pickChance / 100.0).clamp(0.0, 1.0),
+                                  color: AppTheme.secondary,
+                                  trackColor: AppTheme.isDark(context)
+                                      ? Colors.white.withValues(alpha: 0.10)
+                                      : Colors.black.withValues(alpha: 0.08),
+                                ),
+                                child: Center(
+                                  child: Text(
+                                    '${pickChance.round()}',
+                                    style: TextStyle(
+                                      fontSize: 9,
+                                      fontWeight: FontWeight.w900,
+                                      fontFamily: 'monospace',
+                                      color: AppTheme.textPrimaryOf(context),
+                                    ),
+                                  ),
+                                ),
+                              ),
                             ),
                           ],
                         ),
                       ),
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  // Confidence dots (5)
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: List.generate(5, (i) {
-                      final filled =
-                          (confidence / 20).ceil().clamp(0, 5) > i;
-                      return Container(
-                        width: 4,
-                        height: 4,
-                        margin: const EdgeInsets.only(left: 2.5),
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: filled
-                              ? _confidenceColor(confidence)
-                              : AppTheme.cardBorderOf(context),
+                      // Probability bar + confidence dots + pick progress gauge
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(13, 0, 13, 10),
+                        child: Column(
+                          children: [
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(3),
+                                    child: SizedBox(
+                                      height: 5,
+                                      child: Row(
+                                        children: [
+                                          Expanded(
+                                            flex: p.homeWinProbability
+                                                .round()
+                                                .clamp(1, 100),
+                                            child: Container(
+                                              color: const Color(0xFF00D06C),
+                                            ),
+                                          ),
+                                          const SizedBox(width: 2),
+                                          Expanded(
+                                            flex: p.drawProbability
+                                                .round()
+                                                .clamp(1, 100),
+                                            child: Container(
+                                              color: const Color(0xFFF59E0B),
+                                            ),
+                                          ),
+                                          const SizedBox(width: 2),
+                                          Expanded(
+                                            flex: p.awayWinProbability
+                                                .round()
+                                                .clamp(1, 100),
+                                            child: Container(
+                                              color: const Color(0xFF6366F1),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 10),
+                                // Confidence dots (5)
+                                Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: List.generate(5, (i) {
+                                    final filled =
+                                        (confidence / 20).ceil().clamp(0, 5) >
+                                        i;
+                                    return Container(
+                                      width: 4,
+                                      height: 4,
+                                      margin: const EdgeInsets.only(left: 2.5),
+                                      decoration: BoxDecoration(
+                                        shape: BoxShape.circle,
+                                        color: filled
+                                            ? _confidenceColor(confidence)
+                                            : AppTheme.cardBorderOf(context),
+                                      ),
+                                    );
+                                  }),
+                                ),
+                              ],
+                            ),
+                          ],
                         ),
-                      );
-                    }),
-                  ),
+                      ),
                 ],
               ),
-                ],
-              ),
-            ),
           ],
         ),
       ),
@@ -1637,7 +1909,9 @@ class _InsightsScreenState extends State<InsightsScreen> with TickerProviderStat
     final words = teamName.trim().split(RegExp(r'\s+'));
     final initials = words.length >= 2
         ? '${words[0][0]}${words[1][0]}'.toUpperCase()
-        : teamName.substring(0, teamName.length >= 2 ? 2 : teamName.length).toUpperCase();
+        : teamName
+              .substring(0, teamName.length >= 2 ? 2 : teamName.length)
+              .toUpperCase();
 
     final colors = [
       const [Color(0xFF1E3A8A), Color(0xFF3B82F6)],
@@ -1646,7 +1920,8 @@ class _InsightsScreenState extends State<InsightsScreen> with TickerProviderStat
       const [Color(0xFF7C2D12), Color(0xFFF97316)],
       const [Color(0xFF581C87), Color(0xFF8B5CF6)],
     ];
-    final pair = colors[teamName.codeUnits.fold(0, (a, c) => a + c) % colors.length];
+    final pair =
+        colors[teamName.codeUnits.fold(0, (a, c) => a + c) % colors.length];
 
     return Container(
       width: 22,
@@ -1757,11 +2032,7 @@ class _StadiumPitchPainter extends CustomPainter {
       ..shader = LinearGradient(
         begin: Alignment.topCenter,
         end: Alignment.bottomCenter,
-        colors: const [
-          Color(0x66000000),
-          Color(0x00000000),
-          Color(0x8C000000),
-        ],
+        colors: const [Color(0x66000000), Color(0x00000000), Color(0x8C000000)],
         stops: const [0.0, 0.45, 1.0],
       ).createShader(Offset.zero & size);
     canvas.drawRect(Offset.zero & size, vignette);
@@ -1809,7 +2080,12 @@ class _TriGaugePainter extends CustomPainter {
       if (fraction <= 0) return;
       seg.color = color;
       canvas.drawArc(
-          rect, -math.pi / 2 + sweep, 2 * math.pi * fraction, false, seg);
+        rect,
+        -math.pi / 2 + sweep,
+        2 * math.pi * fraction,
+        false,
+        seg,
+      );
       sweep += 2 * math.pi * fraction;
     }
 

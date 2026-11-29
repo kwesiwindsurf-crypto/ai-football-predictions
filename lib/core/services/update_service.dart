@@ -2,85 +2,61 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:in_app_update/in_app_update.dart';
 
-import '../theme/app_theme.dart';
-
-/// Play Store flexible update: downloads in the background while the app stays
-/// usable, then offers a restart to install.
 class UpdateService {
+  /// Automatically checks and triggers the Flexible Update UI (Bottom Sheet)
+  /// This matches the UI from your image.
   static Future<void> checkForUpdates({BuildContext? context}) async {
-    // The plugin only implements Android; every other target throws.
-    if (kDebugMode || kIsWeb || defaultTargetPlatform != TargetPlatform.android) {
+    // Cannot run on web
+    if (kIsWeb) return;
+
+    // Don't check for updates in debug mode to avoid unnecessary errors
+    if (kDebugMode) {
+      debugPrint('[UpdateService] Update checks disabled in debug mode');
       return;
     }
 
     try {
-      final info = await InAppUpdate.checkForUpdate();
+      debugPrint('[UpdateService] Checking for updates via Play Store...');
 
-      // A download finished in an earlier session but was never installed.
-      if (info.updateAvailability ==
-              UpdateAvailability.developerTriggeredUpdateInProgress &&
-          info.installStatus == InstallStatus.downloaded) {
-        if (context != null && context.mounted) _promptRestart(context);
-        return;
+      // The package automatically uses your App ID from build.gradle
+      AppUpdateInfo info = await InAppUpdate.checkForUpdate();
+
+      if (info.updateAvailability == UpdateAvailability.updateAvailable) {
+        debugPrint('[UpdateService] Update found: Version ${info.availableVersionCode}');
+
+        // TRIGGERS THE BOTTOM SHEET UI (Flexible flow)
+        // User can still use the app while it downloads.
+        await InAppUpdate.startFlexibleUpdate();
+
+        // Once the background download finishes, show a prompt to install/restart
+        if (context != null && context.mounted) {
+          _showRestartSnackbar(context);
+        }
+      } else {
+        debugPrint('[UpdateService] App is already up to date.');
       }
-
-      if (info.updateAvailability != UpdateAvailability.updateAvailable ||
-          !info.flexibleUpdateAllowed) {
-        return;
-      }
-
-      // Returns without throwing when the user dismisses Play's sheet.
-      final result = await InAppUpdate.startFlexibleUpdate();
-      if (result != AppUpdateResult.success) return;
-
-      if (context != null && context.mounted) _promptRestart(context);
     } catch (e) {
       debugPrint('[UpdateService] Native update failed: $e');
+      // If the native process fails (e.g. Play Services missing),
+      // we don't redirect to a URL anymore. You can log the error here.
     }
   }
 
-  /// A banner rather than a SnackBar: a persistent SnackBar would queue every
-  /// other toast in the app behind it until the user restarts.
-  static void _promptRestart(BuildContext context) {
-    final messenger = ScaffoldMessenger.of(context);
-    messenger.showMaterialBanner(
-      MaterialBanner(
-        backgroundColor: AppTheme.surfaceOf(context),
-        leading: const Icon(Icons.system_update_alt_rounded,
-            color: AppTheme.success),
-        content: Text(
-          'Update downloaded and ready to install',
-          style: TextStyle(
-            color: AppTheme.textPrimaryOf(context),
-            fontSize: 13,
-            fontWeight: FontWeight.w600,
-          ),
+  /// Shows a Snackbar to finalize the "Flexible" update installation
+  static void _showRestartSnackbar(BuildContext context) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: const Text('An update has just been downloaded.'),
+        duration: const Duration(days: 1), // Keep it visible until action is taken
+        backgroundColor: Colors.green[800],
+        action: SnackBarAction(
+          label: 'RESTART',
+          textColor: Colors.white,
+          onPressed: () async {
+            // This closes the app and installs the update immediately
+            await InAppUpdate.completeFlexibleUpdate();
+          },
         ),
-        actions: [
-          TextButton(
-            onPressed: messenger.hideCurrentMaterialBanner,
-            child: Text(
-              'LATER',
-              style: TextStyle(
-                color: AppTheme.textSecondaryOf(context),
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ),
-          TextButton(
-            onPressed: () async {
-              messenger.hideCurrentMaterialBanner();
-              await InAppUpdate.completeFlexibleUpdate();
-            },
-            child: const Text(
-              'RESTART',
-              style: TextStyle(
-                color: AppTheme.success,
-                fontWeight: FontWeight.w800,
-              ),
-            ),
-          ),
-        ],
       ),
     );
   }

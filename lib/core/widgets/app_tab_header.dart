@@ -51,6 +51,7 @@ class AppTabHeader extends StatelessWidget {
       listenable: AppSettingsService.instance,
       builder: (context, _) {
         final primary = AppSettingsService.instance.accentColor;
+        final secondary = AppSettingsService.instance.accentSecondaryColor;
         final surface = AppTheme.surfaceOf(context);
         final textPrimary = AppTheme.textPrimaryOf(context);
         final textSecondary = AppTheme.textSecondaryOf(context);
@@ -81,15 +82,22 @@ class AppTabHeader extends StatelessWidget {
                   padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
                   child: Row(
                     children: [
-                      // Style 4 circular tinted badge icon
+                      // Style 4 circular dual-tone badge icon
                       Container(
                         width: 36,
                         height: 36,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: primary.withValues(alpha: 0.14),
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [
+                              primary.withValues(alpha: 0.22),
+                              secondary.withValues(alpha: 0.14),
+                            ],
+                          ),
                           border: Border.all(
-                            color: primary.withValues(alpha: 0.35),
+                            color: primary.withValues(alpha: 0.40),
                             width: 1.1,
                           ),
                         ),
@@ -128,7 +136,11 @@ class AppTabHeader extends StatelessWidget {
                                   width: 6,
                                   height: 6,
                                   decoration: BoxDecoration(
-                                    color: primary,
+                                    gradient: LinearGradient(
+                                      begin: Alignment.topCenter,
+                                      end: Alignment.bottomCenter,
+                                      colors: [primary, secondary],
+                                    ),
                                     shape: BoxShape.circle,
                                   ),
                                 ),
@@ -156,14 +168,15 @@ class AppTabHeader extends StatelessWidget {
                     ],
                   ),
                 ),
-                // Centered dynamic accent hairline
+                // Centered dynamic dual-tone accent hairline
                 Container(
                   height: 1.5,
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
                       colors: [
                         Colors.transparent,
-                        primary.withValues(alpha: 0.78),
+                        primary.withValues(alpha: 0.82),
+                        secondary.withValues(alpha: 0.82),
                         Colors.transparent,
                       ],
                     ),

@@ -1,22 +1,31 @@
+import 'dart:math' as math;
+
 import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show HapticFeedback;
 import 'package:intl/intl.dart' show DateFormat;
 import 'package:provider/provider.dart';
 import '../../../../core/services/api_service.dart';
 import '../../../../core/services/betting_tracker_service.dart';
 import '../../../../core/services/analytics_service.dart';
 import '../../../../core/services/matches_provider.dart';
+import '../../../../core/services/pro_service.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/app_tab_header.dart';
+import '../../../../core/widgets/breathing_gradient.dart';
+import '../../../../core/widgets/pro_gate_widget.dart';
+import '../../../pro/presentation/pages/paywall_screen.dart';
 
 class TrackerScreen extends StatefulWidget {
-  const TrackerScreen({super.key});
+  final VoidCallback? onLeave;
+  const TrackerScreen({super.key, this.onLeave});
 
   @override
-  State<TrackerScreen> createState() => _TrackerScreenState();
+  State<TrackerScreen> createState() => TrackerScreenState();
 }
 
-class _TrackerScreenState extends State<TrackerScreen> with AutomaticKeepAliveClientMixin {
+class TrackerScreenState extends State<TrackerScreen>
+    with AutomaticKeepAliveClientMixin, TickerProviderStateMixin {
   @override
   bool get wantKeepAlive => true;
 
@@ -26,12 +35,64 @@ class _TrackerScreenState extends State<TrackerScreen> with AutomaticKeepAliveCl
   String _selectedTimeframe = 'all'; // 'all', 'today'
   String _selectedStatusFilter = 'all'; // 'all', 'won', 'lost', 'live'
   bool _isRefreshing = false;
+  final Set<String> _adUnlockedBets = <String>{};
+  static const int _freeTrackerPicks = 3;
+
+  int _animRun = 0;
+
+  late final AnimationController _entranceCtrl = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 950),
+  );
+
+  /// Replays the staggered section entrance, number count-up, and chart draw
+  /// when the user navigates to the Tracker tab.
+  void replayEntrance() {
+    if (!mounted) return;
+    setState(() => _animRun++);
+    _entranceCtrl.forward(from: 0);
+  }
+
+  /// Re-locks any ad-unlocked picks when leaving the screen
+  void resetAdUnlockedPicks() {
+    if (_adUnlockedBets.isNotEmpty && mounted) {
+      setState(() => _adUnlockedBets.clear());
+    }
+  }
 
   @override
   void initState() {
     super.initState();
     AnalyticsService.instance.logScreenView('TrackerScreen');
+    _entranceCtrl.forward();
     _refreshData();
+  }
+
+  @override
+  void dispose() {
+    _entranceCtrl.dispose();
+    super.dispose();
+  }
+
+  Widget _stagger(double start, double end, Widget child) {
+    final curve = CurvedAnimation(
+      parent: _entranceCtrl,
+      curve: Interval(start, end, curve: Curves.easeOutCubic),
+    );
+    return AnimatedBuilder(
+      animation: curve,
+      builder: (context, c) => Opacity(
+        opacity: curve.value,
+        child: Transform.translate(
+          offset: Offset(0, 24 * (1 - curve.value)),
+          child: Transform.scale(
+            scale: 0.97 + 0.03 * curve.value,
+            child: c,
+          ),
+        ),
+      ),
+      child: child,
+    );
   }
 
   Future<void> _refreshData({bool force = false}) async {
@@ -95,50 +156,66 @@ class _TrackerScreenState extends State<TrackerScreen> with AutomaticKeepAliveCl
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
               // 1. User Start Date Timeline Banner
-              Selector<BettingTrackerService, ({DateTime startDate, int daysActive})>(
-                selector: (_, tracker) => (
-                  startDate: tracker.userStartDate,
-                  daysActive: tracker.daysActive,
+              _stagger(
+                0.0,
+                0.45,
+                Selector<BettingTrackerService, ({DateTime startDate, int daysActive})>(
+                  selector: (_, tracker) => (
+                    startDate: tracker.userStartDate,
+                    daysActive: tracker.daysActive,
+                  ),
+                  builder: (context, data, _) {
+                    final formattedStartDate = DateFormat('MMM d, yyyy').format(data.startDate);
+                    return _buildUserTimelineBanner(
+                      formattedStartDate: formattedStartDate,
+                      daysActive: data.daysActive,
+                      primary: primary,
+                      surface: surface,
+                      borderColor: borderColor,
+                      textPrimary: textPrimary,
+                      textSecondary: textSecondary,
+                    );
+                  },
                 ),
-                builder: (context, data, _) {
-                  final formattedStartDate = DateFormat('MMM d, yyyy').format(data.startDate);
-                  return _buildUserTimelineBanner(
-                    formattedStartDate: formattedStartDate,
-                    daysActive: data.daysActive,
-                    primary: primary,
-                    surface: surface,
-                    borderColor: borderColor,
-                    textPrimary: textPrimary,
-                    textSecondary: textSecondary,
-                  );
-                },
               ),
               const SizedBox(height: 14),
 
               // 2. Timeframe Selector Pills
-              _buildTimeframeSelector(primary, surface, borderColor, textPrimary, textSecondary),
+              _stagger(
+                0.10,
+                0.55,
+                _buildTimeframeSelector(primary, surface, borderColor, textPrimary, textSecondary),
+              ),
               const SizedBox(height: 16),
 
               // 3. Main Hero Analytics Card (Win Rate, Units Profit, ROI)
-              Selector<BettingTrackerService, TrackerStats>(
-                selector: (_, tracker) => tracker.getCachedStats(timeframe: _selectedTimeframe),
-                builder: (context, stats, _) {
-                  return _buildHeroPerformanceCard(stats, primary, surface, borderColor, isDark);
-                },
+              _stagger(
+                0.20,
+                0.68,
+                Selector<BettingTrackerService, TrackerStats>(
+                  selector: (_, tracker) => tracker.getCachedStats(timeframe: _selectedTimeframe),
+                  builder: (context, stats, _) {
+                    return _buildHeroPerformanceCard(stats, primary, surface, borderColor, isDark);
+                  },
+                ),
               ),
               const SizedBox(height: 16),
 
               // 4. Cumulative Units & Win Rate Trend Chart (Vintage Points)
-              Selector<BettingTrackerService, List<CumulativePoint>>(
-                selector: (_, tracker) => tracker.getCachedStats(timeframe: _selectedTimeframe).progression,
-                shouldRebuild: (prev, next) {
-                  if (prev.length != next.length) return true;
-                  if (prev.isEmpty) return false;
-                  return prev.last.cumulativeUnits != next.last.cumulativeUnits;
-                },
-                builder: (context, points, _) {
-                  return _buildTrendProgressionCard(points, primary, surface, borderColor, textPrimary, textSecondary);
-                },
+              _stagger(
+                0.32,
+                0.80,
+                Selector<BettingTrackerService, List<CumulativePoint>>(
+                  selector: (_, tracker) => tracker.getCachedStats(timeframe: _selectedTimeframe).progression,
+                  shouldRebuild: (prev, next) {
+                    if (prev.length != next.length) return true;
+                    if (prev.isEmpty) return false;
+                    return prev.last.cumulativeUnits != next.last.cumulativeUnits;
+                  },
+                  builder: (context, points, _) {
+                    return _buildTrendProgressionCard(points, primary, surface, borderColor, textPrimary, textSecondary);
+                  },
+                ),
               ),
               const SizedBox(height: 20),
 
@@ -148,28 +225,36 @@ class _TrackerScreenState extends State<TrackerScreen> with AutomaticKeepAliveCl
                 shouldRebuild: (prev, next) => !listEquals(prev, next),
                 builder: (context, recentForm, _) {
                   if (recentForm.isEmpty) return const SizedBox.shrink();
-                  return Padding(
-                    padding: const EdgeInsets.only(bottom: 20),
-                    child: _buildFormGuideRow(recentForm, surface, borderColor, textPrimary, textSecondary),
+                  return _stagger(
+                    0.44,
+                    0.90,
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 20),
+                      child: _buildFormGuideRow(recentForm, surface, borderColor, textPrimary, textSecondary),
+                    ),
                   );
                 },
               ),
 
               // 6. Outcome Filter Header & Chips (Tabs)
-              Selector<BettingTrackerService, ({int total, int won, int lost, int live, int pending})>(
-                selector: (_, tracker) {
-                  final s = tracker.getCachedStats(timeframe: _selectedTimeframe);
-                  return (
-                    total: s.totalBets,
-                    won: s.wins,
-                    lost: s.losses,
-                    live: s.live,
-                    pending: s.pending,
-                  );
-                },
-                builder: (context, counts, _) {
-                  return _buildOutcomeFilterBar(counts, primary, surface, borderColor, textPrimary, textSecondary);
-                },
+              _stagger(
+                0.52,
+                0.96,
+                Selector<BettingTrackerService, ({int total, int won, int lost, int live, int pending})>(
+                  selector: (_, tracker) {
+                    final s = tracker.getCachedStats(timeframe: _selectedTimeframe);
+                    return (
+                      total: s.totalBets,
+                      won: s.wins,
+                      lost: s.losses,
+                      live: s.live,
+                      pending: s.pending,
+                    );
+                  },
+                  builder: (context, counts, _) {
+                    return _buildOutcomeFilterBar(counts, primary, surface, borderColor, textPrimary, textSecondary);
+                  },
+                ),
               ),
               const SizedBox(height: 12),
 
@@ -181,30 +266,94 @@ class _TrackerScreenState extends State<TrackerScreen> with AutomaticKeepAliveCl
                 ),
                 shouldRebuild: (prev, next) => !listEquals(prev, next),
                 builder: (context, betIds, _) {
+                  final Widget listContent;
                   if (betIds.isEmpty) {
-                    return _buildEmptyState(surface, borderColor, textSecondary);
+                    listContent = KeyedSubtree(
+                      key: ValueKey('empty-$_selectedTimeframe-$_selectedStatusFilter'),
+                      child: _buildEmptyState(surface, borderColor, textSecondary),
+                    );
+                  } else {
+                    final isPro = ProService.instance.isPro;
+                    listContent = ListView.builder(
+                      key: ValueKey('list-$_selectedTimeframe-$_selectedStatusFilter'),
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemCount: betIds.length,
+                      itemBuilder: (context, index) {
+                        final isLocked = !isPro &&
+                            index >= _freeTrackerPicks &&
+                            !_adUnlockedBets.contains(betIds[index]);
+
+                        return TrackedBetCardTile(
+                          key: ValueKey(betIds[index]),
+                          betId: betIds[index],
+                          surface: surface,
+                          borderColor: borderColor,
+                          textPrimary: textPrimary,
+                          textSecondary: textSecondary,
+                          primary: primary,
+                          isLocked: isLocked,
+                          onUnlockTap: () => _showUnlockTrackerSheet(betIds[index]),
+                        );
+                      },
+                    );
                   }
-                  return ListView.builder(
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemCount: betIds.length,
-                    itemBuilder: (context, index) {
-                      return TrackedBetCardTile(
-                        key: ValueKey(betIds[index]),
-                        betId: betIds[index],
-                        surface: surface,
-                        borderColor: borderColor,
-                        textPrimary: textPrimary,
-                        textSecondary: textSecondary,
-                        primary: primary,
-                      );
-                    },
+
+                  return AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 280),
+                    switchInCurve: Curves.easeOutCubic,
+                    switchOutCurve: Curves.easeInCubic,
+                    transitionBuilder: (child, anim) => FadeTransition(
+                      opacity: anim,
+                      child: SlideTransition(
+                        position: Tween<Offset>(
+                          begin: const Offset(0, 0.04),
+                          end: Offset.zero,
+                        ).animate(anim),
+                        child: child,
+                      ),
+                    ),
+                    child: listContent,
                   );
                 },
               ),
 
               const SizedBox(height: 32),
             ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _showUnlockTrackerSheet(String betId) {
+    final bet = _tracker.getBetById(betId);
+    final matchLabel = bet != null ? '${bet.homeTeam} vs ${bet.awayTeam}' : 'this match';
+
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: Colors.transparent,
+      builder: (sheetContext) => Container(
+        decoration: BoxDecoration(
+          color: Theme.of(sheetContext).scaffoldBackgroundColor,
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+        ),
+        child: SafeArea(
+          top: false,
+          child: ProGateWidget(
+            icon: Icons.lock_rounded,
+            title: 'Reveal this tracked pick',
+            message:
+                'Go Pro to see every tracked pick and outcome, or watch one short video ad to '
+                'reveal $matchLabel for this session.',
+            onUpgrade: () {
+              Navigator.of(sheetContext).pop();
+              PaywallScreen.open(context);
+            },
+            onRewardUnlocked: () {
+              Navigator.of(sheetContext).pop();
+              setState(() => _adUnlockedBets.add(betId));
+            },
           ),
         ),
       ),
@@ -375,6 +524,7 @@ class _TrackerScreenState extends State<TrackerScreen> with AutomaticKeepAliveCl
     final profitColor = profitPositive ? AppTheme.success : AppTheme.secondary;
 
     return Container(
+      key: ValueKey('hero-$_animRun-$_selectedTimeframe'),
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         // Dark keeps its tinted gradient; light mode gets a clean white card
@@ -435,13 +585,18 @@ class _TrackerScreenState extends State<TrackerScreen> with AutomaticKeepAliveCl
                     crossAxisAlignment: CrossAxisAlignment.baseline,
                     textBaseline: TextBaseline.alphabetic,
                     children: [
-                      Text(
-                        stats.winRate.toStringAsFixed(1),
-                        style: TextStyle(
-                          color: isDark ? Colors.white : Colors.black87,
-                          fontSize: 42,
-                          fontWeight: FontWeight.w900,
-                          height: 1,
+                      TweenAnimationBuilder<double>(
+                        tween: Tween<double>(begin: 0, end: stats.winRate),
+                        duration: const Duration(milliseconds: 650),
+                        curve: Curves.easeOutCubic,
+                        builder: (context, val, _) => Text(
+                          val.toStringAsFixed(1),
+                          style: TextStyle(
+                            color: isDark ? Colors.white : Colors.black87,
+                            fontSize: 42,
+                            fontWeight: FontWeight.w900,
+                            height: 1,
+                          ),
                         ),
                       ),
                       Text(
@@ -486,20 +641,30 @@ class _TrackerScreenState extends State<TrackerScreen> with AutomaticKeepAliveCl
                       ),
                     ),
                     const SizedBox(height: 2),
-                    Text(
-                      '${profitPositive ? '+' : ''}${stats.netProfit.toStringAsFixed(2)}u',
-                      style: TextStyle(
-                        color: profitColor,
-                        fontSize: 24,
-                        fontWeight: FontWeight.w900,
+                    TweenAnimationBuilder<double>(
+                      tween: Tween<double>(begin: 0, end: stats.netProfit),
+                      duration: const Duration(milliseconds: 650),
+                      curve: Curves.easeOutCubic,
+                      builder: (context, val, _) => Text(
+                        '${val >= 0 ? '+' : ''}${val.toStringAsFixed(2)}u',
+                        style: TextStyle(
+                          color: profitColor,
+                          fontSize: 24,
+                          fontWeight: FontWeight.w900,
+                        ),
                       ),
                     ),
-                    Text(
-                      'ROI: ${profitPositive ? '+' : ''}${stats.roi.toStringAsFixed(1)}%',
-                      style: TextStyle(
-                        color: profitColor.withValues(alpha: 0.9),
-                        fontSize: 11,
-                        fontWeight: FontWeight.bold,
+                    TweenAnimationBuilder<double>(
+                      tween: Tween<double>(begin: 0, end: stats.roi),
+                      duration: const Duration(milliseconds: 650),
+                      curve: Curves.easeOutCubic,
+                      builder: (context, val, _) => Text(
+                        'ROI: ${val >= 0 ? '+' : ''}${val.toStringAsFixed(1)}%',
+                        style: TextStyle(
+                          color: profitColor.withValues(alpha: 0.9),
+                          fontSize: 11,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ),
                   ],
@@ -625,7 +790,7 @@ class _TrackerScreenState extends State<TrackerScreen> with AutomaticKeepAliveCl
           ),
           const SizedBox(height: 8),
           Text(
-            'Visual progress of 1-unit flat staking strategy from your first day:',
+            'Visual progress of 1-unit flat staking strategy — drag the line to inspect any match:',
             style: TextStyle(color: textSecondary, fontSize: 11),
           ),
           const SizedBox(height: 16),
@@ -653,18 +818,14 @@ class _TrackerScreenState extends State<TrackerScreen> with AutomaticKeepAliveCl
               ),
             )
           else
-            SizedBox(
-              height: 140,
-              child: CustomPaint(
-                size: const Size(double.infinity, 140),
-                painter: _ProgressionChartPainter(
-                  points: points,
-                  lineColor: primary,
-                  fillColor: primary.withValues(alpha: 0.18),
-                  baselineColor: borderColor,
-                  textColor: textSecondary,
-                ),
-              ),
+            _ProfitTrajectoryChart(
+              key: ValueKey('chart-$_animRun-$_selectedTimeframe'),
+              points: points,
+              primary: primary,
+              surface: surface,
+              borderColor: borderColor,
+              textPrimary: textPrimary,
+              textSecondary: textSecondary,
             ),
         ],
       ),
@@ -847,6 +1008,8 @@ class TrackedBetCardTile extends StatelessWidget {
   final Color textPrimary;
   final Color textSecondary;
   final Color primary;
+  final bool isLocked;
+  final VoidCallback? onUnlockTap;
 
   const TrackedBetCardTile({
     super.key,
@@ -856,7 +1019,55 @@ class TrackedBetCardTile extends StatelessWidget {
     required this.textPrimary,
     required this.textSecondary,
     required this.primary,
+    this.isLocked = false,
+    this.onUnlockTap,
   });
+
+  /// Neutral placeholder for a locked tracked pick. Shows no pick, odds,
+  /// outcome, or accent colours so the hidden selection cannot be inferred.
+  Widget _buildLockedBetStrip(BuildContext context) {
+    return GestureDetector(
+      onTap: onUnlockTap,
+      behavior: HitTestBehavior.opaque,
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        decoration: BoxDecoration(
+          color: textSecondary.withValues(alpha: 0.05),
+          border: Border.all(color: borderColor),
+          borderRadius: BorderRadius.circular(10),
+        ),
+        child: Row(
+          children: [
+            Icon(Icons.lock_rounded, size: 15, color: textSecondary),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Tracked pick hidden',
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w800,
+                      color: textPrimary,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    'Watch ad or go PRO to reveal this pick',
+                    style: TextStyle(fontSize: 10.5, color: textSecondary),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            Icon(Icons.play_circle_fill_rounded, size: 22, color: primary),
+          ],
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -907,15 +1118,14 @@ class TrackedBetCardTile extends StatelessWidget {
 
         final matchDate = DateFormat('MMM d • HH:mm').format(bet.date);
 
-        return Container(
-          margin: const EdgeInsets.only(bottom: 12),
+        final card = Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
             color: surface,
             borderRadius: BorderRadius.circular(18),
-            border: Border.all(
-              color: isLive ? Colors.orange.withValues(alpha: 0.4) : borderColor,
-            ),
+            border: (isLive && ProService.instance.isPro)
+                ? null
+                : Border.all(color: borderColor),
             boxShadow: [
               BoxShadow(
                 color: Colors.black.withValues(alpha: 0.03),
@@ -991,83 +1201,378 @@ class TrackedBetCardTile extends StatelessWidget {
               ],
               const SizedBox(height: 10),
 
-              // AI Pick & Outcome Chips
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                alignment: WrapAlignment.spaceBetween,
-                children: [
-                  // AI Pick Badge
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                    decoration: BoxDecoration(
-                      color: primary.withValues(alpha: 0.1),
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(Icons.smart_toy_outlined, size: 14, color: primary),
-                        const SizedBox(width: 6),
-                        ConstrainedBox(
-                          constraints: const BoxConstraints(maxWidth: 170),
-                          child: Text(
-                            'Pick: ${bet.pick}',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              color: textPrimary,
-                              fontSize: 11,
-                              fontWeight: FontWeight.w600,
+              // AI Pick & Outcome chips. Locked picks render a neutral
+              // placeholder so the pick, odds, and outcome cannot be guessed.
+              if (isLocked)
+                _buildLockedBetStrip(context)
+              else
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  alignment: WrapAlignment.spaceBetween,
+                  children: [
+                    // AI Pick Badge
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                      decoration: BoxDecoration(
+                        color: primary.withValues(alpha: 0.1),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(Icons.smart_toy_outlined, size: 14, color: primary),
+                          const SizedBox(width: 6),
+                          ConstrainedBox(
+                            constraints: const BoxConstraints(maxWidth: 170),
+                            child: Text(
+                              'Pick: ${bet.pick}',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                color: textPrimary,
+                                fontSize: 11,
+                                fontWeight: FontWeight.w600,
+                              ),
                             ),
                           ),
-                        ),
-                        const SizedBox(width: 4),
-                        Text(
-                          '@${bet.odds.toStringAsFixed(2)}',
-                          style: TextStyle(
-                            color: primary,
-                            fontSize: 11,
-                            fontWeight: FontWeight.bold,
+                          const SizedBox(width: 4),
+                          Text(
+                            '@${bet.odds.toStringAsFixed(2)}',
+                            style: TextStyle(
+                              color: primary,
+                              fontSize: 11,
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
 
-                  // Outcome Badge
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                    decoration: BoxDecoration(
-                      color: badgeColor.withValues(alpha: 0.15),
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: badgeColor.withValues(alpha: 0.35)),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(badgeIcon, size: 13, color: badgeColor),
-                        const SizedBox(width: 4),
-                        Text(
-                          badgeText,
-                          style: TextStyle(
-                            color: badgeColor,
-                            fontSize: 11,
-                            fontWeight: FontWeight.w800,
+                    // Outcome Badge
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                      decoration: BoxDecoration(
+                        color: badgeColor.withValues(alpha: 0.15),
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(color: badgeColor.withValues(alpha: 0.35)),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(badgeIcon, size: 13, color: badgeColor),
+                          const SizedBox(width: 4),
+                          Text(
+                            badgeText,
+                            style: TextStyle(
+                              color: badgeColor,
+                              fontSize: 11,
+                              fontWeight: FontWeight.w800,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                           ),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
-                ],
-              ),
+                  ],
+                ),
             ],
           ),
         );
+
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: isLive && ProService.instance.isPro
+              ? BreathingHalo(
+                  inset: 0,
+                  strokeWidth: 1.5,
+                  borderRadius: BorderRadius.circular(18),
+                  child: card,
+                )
+              : card,
+        );
       },
+    );
+  }
+}
+
+/// Drag-to-inspect wrapper for the cumulative profit curve.
+class _ProfitTrajectoryChart extends StatefulWidget {
+  final List<CumulativePoint> points;
+  final Color primary;
+  final Color surface;
+  final Color borderColor;
+  final Color textPrimary;
+  final Color textSecondary;
+
+  const _ProfitTrajectoryChart({
+    super.key,
+    required this.points,
+    required this.primary,
+    required this.surface,
+    required this.borderColor,
+    required this.textPrimary,
+    required this.textSecondary,
+  });
+
+  @override
+  State<_ProfitTrajectoryChart> createState() => _ProfitTrajectoryChartState();
+}
+
+class _ProfitTrajectoryChartState extends State<_ProfitTrajectoryChart>
+    with TickerProviderStateMixin {
+  late final AnimationController _glide;
+  late final AnimationController _drawCtrl;
+  late final Animation<double> _drawAnim;
+  int? _selected;
+  bool _scrubbing = false;
+  double _fromIndex = 0;
+  double _toIndex = 0;
+  int _lastTick = -1;
+
+  int get _latestIndex => widget.points.length - 1;
+  int get _index => _selected ?? _latestIndex;
+
+  double get _displayIndex {
+    final t = Curves.easeOut.transform(_glide.value);
+    return _fromIndex + (_toIndex - _fromIndex) * t;
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _fromIndex = _toIndex = _latestIndex.toDouble();
+    _glide = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 120),
+      value: 1,
+    );
+    _drawCtrl = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1150),
+    )..forward();
+    _drawAnim = CurvedAnimation(
+      parent: _drawCtrl,
+      curve: Curves.easeOutCubic,
+    );
+  }
+
+  @override
+  void didUpdateWidget(covariant _ProfitTrajectoryChart oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.points.length != oldWidget.points.length) {
+      final target = _selected?.clamp(0, _latestIndex);
+      _selected = target;
+      _fromIndex = _toIndex = target?.toDouble() ?? _latestIndex.toDouble();
+      _glide.value = 1;
+      _drawCtrl.forward(from: 0);
+    }
+  }
+
+  @override
+  void dispose() {
+    _glide.dispose();
+    _drawCtrl.dispose();
+    super.dispose();
+  }
+
+  void _glideTo(double target) {
+    if (_glide.isCompleted && (_toIndex - target).abs() < 0.01) return;
+    _fromIndex = _displayIndex;
+    _toIndex = target;
+    _glide.forward(from: 0);
+  }
+
+  void _select(int index) {
+    final clamped = index.clamp(0, _latestIndex);
+    if (clamped == _index) return;
+    _selected = clamped;
+    _glideTo(clamped.toDouble());
+    if (clamped != _lastTick) {
+      _lastTick = clamped;
+      HapticFeedback.selectionClick();
+    }
+    setState(() {});
+  }
+
+  void _beginScrub(int index) {
+    setState(() => _scrubbing = true);
+    _select(index);
+  }
+
+  void _endScrub() {
+    if (!_scrubbing) return;
+    setState(() {
+      _scrubbing = false;
+      _selected = null;
+    });
+    _glideTo(_latestIndex.toDouble());
+  }
+
+  int _indexAt(double dx, double width) {
+    if (widget.points.length <= 1) return 0;
+    final ratio = (dx / width).clamp(0.0, 1.0);
+    return (ratio * _latestIndex).round();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final point = widget.points[_index];
+    final profitPositive = point.cumulativeUnits >= 0;
+    final valueStyle = TextStyle(
+      color: widget.textPrimary,
+      fontSize: 13,
+      fontWeight: FontWeight.w800,
+    );
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final width = constraints.maxWidth;
+            return GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTapDown: (d) => _beginScrub(_indexAt(d.localPosition.dx, width)),
+              onTapUp: (_) => _endScrub(),
+              onTapCancel: _endScrub,
+              onHorizontalDragStart: (d) =>
+                  _beginScrub(_indexAt(d.localPosition.dx, width)),
+              onHorizontalDragUpdate: (d) =>
+                  _select(_indexAt(d.localPosition.dx, width)),
+              onHorizontalDragEnd: (_) => _endScrub(),
+              onHorizontalDragCancel: _endScrub,
+              child: SizedBox(
+                height: 140,
+                width: double.infinity,
+                child: AnimatedBuilder(
+                  animation: Listenable.merge([_glide, _drawCtrl]),
+                  builder: (context, _) {
+                    return CustomPaint(
+                      painter: _ProgressionChartPainter(
+                        points: widget.points,
+                        lineColor: widget.primary,
+                        fillColor: widget.primary.withValues(alpha: 0.18),
+                        baselineColor: widget.borderColor,
+                        textColor: widget.textSecondary,
+                        highlightIndex: _scrubbing ? _displayIndex : null,
+                        highlightPulse:
+                            1 + 0.3 * math.sin(math.pi * _glide.value),
+                        highlightSurface: widget.surface,
+                        drawProgress: _drawAnim.value,
+                      ),
+                    );
+                  },
+                ),
+              ),
+            );
+          },
+        ),
+        const SizedBox(height: 12),
+        Row(
+          children: [
+            Expanded(
+              flex: 11,
+              child: _readoutCell(
+                label: _scrubbing ? 'Match date' : 'Latest date',
+                value: _switchedValue(
+                  DateFormat('MMM d').format(point.date.toLocal()),
+                  valueStyle,
+                ),
+              ),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              flex: 9,
+              child: _readoutCell(
+                label: 'Profit',
+                value: _switchedValue(
+                  '${profitPositive ? '+' : ''}${point.cumulativeUnits.toStringAsFixed(2)}u',
+                  valueStyle.copyWith(
+                    color: profitPositive
+                        ? AppTheme.success
+                        : AppTheme.secondary,
+                    fontFamily: 'monospace',
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              flex: 12,
+              child: _readoutCell(
+                label: 'Win rate',
+                value: _switchedValue(
+                  '${point.runningWinRate.toStringAsFixed(0)}% · ${point.totalBets} bets',
+                  valueStyle,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _readoutCell({required String label, required Widget value}) {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(10, 7, 10, 8),
+      decoration: BoxDecoration(
+        color: Theme.of(context).scaffoldBackgroundColor,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(
+          color: widget.borderColor.withValues(alpha: 0.7),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              color: widget.textSecondary,
+              fontSize: 9.5,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 0.4,
+            ),
+          ),
+          const SizedBox(height: 3),
+          ClipRect(child: value),
+        ],
+      ),
+    );
+  }
+
+  Widget _switchedValue(String text, TextStyle style) {
+    return AnimatedSwitcher(
+      duration: const Duration(milliseconds: 160),
+      switchInCurve: Curves.easeOut,
+      switchOutCurve: Curves.easeIn,
+      layoutBuilder: (current, previous) => Stack(
+        alignment: Alignment.centerLeft,
+        children: [...previous, ?current],
+      ),
+      transitionBuilder: (child, animation) => FadeTransition(
+        opacity: animation,
+        child: SlideTransition(
+          position: Tween<Offset>(
+            begin: const Offset(0, 0.35),
+            end: Offset.zero,
+          ).animate(animation),
+          child: child,
+        ),
+      ),
+      child: Text(
+        text,
+        key: ValueKey(text),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: style,
+      ),
     );
   }
 }
@@ -1079,6 +1584,10 @@ class _ProgressionChartPainter extends CustomPainter {
   final Color fillColor;
   final Color baselineColor;
   final Color textColor;
+  final double? highlightIndex;
+  final double highlightPulse;
+  final Color highlightSurface;
+  final double drawProgress;
 
   _ProgressionChartPainter({
     required this.points,
@@ -1086,6 +1595,10 @@ class _ProgressionChartPainter extends CustomPainter {
     required this.fillColor,
     required this.baselineColor,
     required this.textColor,
+    this.highlightIndex,
+    this.highlightPulse = 1,
+    this.highlightSurface = Colors.black,
+    this.drawProgress = 1.0,
   });
 
   @override
@@ -1160,7 +1673,11 @@ class _ProgressionChartPainter extends CustomPainter {
     fillPath.lineTo(getX(points.length - 1), zeroY);
     fillPath.close();
 
-    // Fill under curve
+    // Fill under curve + stroke line clipped by drawProgress for smooth reveal
+    canvas.save();
+    canvas.clipRect(
+      Rect.fromLTWH(0, -16, size.width * drawProgress.clamp(0.0, 1.0), size.height + 32),
+    );
     final fillPaint = Paint()
       ..shader = LinearGradient(
         begin: Alignment.topCenter,
@@ -1181,25 +1698,28 @@ class _ProgressionChartPainter extends CustomPainter {
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round;
     canvas.drawPath(linePath, strokePaint);
+    canvas.restore();
 
-    // 3. Draw dots on milestone points
+    // 3. Draw milestone dots progressively as the curve draws past them
     for (int i = 0; i < points.length; i++) {
+      final pointProgress = points.length <= 1 ? 0.0 : i / (points.length - 1);
+      if (pointProgress > drawProgress + 0.01) continue;
+
       final px = getX(i);
       final py = getY(points[i].cumulativeUnits);
 
-      // Draw small dot
       canvas.drawCircle(
         Offset(px, py),
         3.0,
         Paint()..color = lineColor,
       );
 
-      // Last point glowing aura
-      if (i == points.length - 1) {
+      // Last point glowing aura + label once the ball arrives
+      if (i == points.length - 1 && drawProgress >= 0.96) {
         canvas.drawCircle(
           Offset(px, py),
-          6.0,
-          Paint()..color = lineColor.withValues(alpha: 0.3),
+          7.0,
+          Paint()..color = lineColor.withValues(alpha: 0.30),
         );
         canvas.drawCircle(
           Offset(px, py),
@@ -1207,7 +1727,6 @@ class _ProgressionChartPainter extends CustomPainter {
           Paint()..color = Colors.white,
         );
 
-        // Value text at the end
         final val = points[i].cumulativeUnits;
         final tpLast = TextPainter(
           text: TextSpan(
@@ -1223,10 +1742,86 @@ class _ProgressionChartPainter extends CustomPainter {
         tpLast.paint(canvas, Offset(size.width - tpLast.width - 2, py - 18));
       }
     }
+
+    // 4. Traveling glowing ball riding the curve from start (down) to end (up),
+    // or scrub highlight ring when the user drags the chart.
+    final double? activeIndex = highlightIndex ??
+        (drawProgress < 1.0 && points.isNotEmpty
+            ? drawProgress * (points.length - 1)
+            : null);
+    if (activeIndex != null) {
+      final spot = _curvePoint(activeIndex, size, rangeMin, rangeTotal);
+      if (highlightIndex != null) {
+        _drawDashedLine(
+          canvas,
+          Offset(spot.dx, 0),
+          Offset(spot.dx, size.height),
+          Paint()
+            ..color = lineColor.withValues(alpha: 0.45)
+            ..strokeWidth = 1,
+        );
+      }
+      final radius = highlightIndex != null ? 7.0 * highlightPulse : 6.5;
+      canvas.drawCircle(
+        spot,
+        radius + 3.5,
+        Paint()..color = lineColor.withValues(alpha: 0.25),
+      );
+      canvas.drawCircle(spot, radius, Paint()..color = highlightSurface);
+      canvas.drawCircle(
+        spot,
+        radius,
+        Paint()
+          ..color = lineColor
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2.2,
+      );
+      canvas.drawCircle(spot, 3.0, Paint()..color = Colors.white);
+    }
+  }
+
+  /// Position along the actual bezier segment so the ring never drifts off the line.
+  Offset _curvePoint(double index, Size size, double rangeMin, double rangeTotal) {
+    double getY(double val) =>
+        size.height - (((val - rangeMin) / rangeTotal) * size.height);
+
+    if (points.length <= 1) {
+      return Offset(size.width / 2, getY(points.first.cumulativeUnits));
+    }
+
+    final clamped = index.clamp(0.0, (points.length - 1).toDouble());
+    final i = clamped.floor().clamp(0, points.length - 2);
+    final t = clamped - i;
+    final x1 = (i / (points.length - 1)) * size.width;
+    final x2 = ((i + 1) / (points.length - 1)) * size.width;
+    final y1 = getY(points[i].cumulativeUnits);
+    final y2 = getY(points[i + 1].cumulativeUnits);
+
+    final x = x1 + (x2 - x1) * (1.5 * t * (1 - t) + t * t * t);
+    final y = y1 + (y2 - y1) * (3 * t * t - 2 * t * t * t);
+    return Offset(x, y);
+  }
+
+  void _drawDashedLine(Canvas canvas, Offset from, Offset to, Paint paint) {
+    final total = (to - from).distance;
+    if (total <= 0) return;
+    final dir = (to - from) / total;
+    const dash = 4.0;
+    const gap = 4.0;
+    var d = 0.0;
+    while (d < total) {
+      final end = math.min(d + dash, total);
+      canvas.drawLine(from + dir * d, from + dir * end, paint);
+      d += dash + gap;
+    }
   }
 
   @override
   bool shouldRepaint(covariant _ProgressionChartPainter oldDelegate) {
-    return oldDelegate.points != points || oldDelegate.lineColor != lineColor;
+    return oldDelegate.points != points ||
+        oldDelegate.lineColor != lineColor ||
+        oldDelegate.highlightIndex != highlightIndex ||
+        oldDelegate.highlightPulse != highlightPulse ||
+        oldDelegate.drawProgress != drawProgress;
   }
 }

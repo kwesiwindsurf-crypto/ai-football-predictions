@@ -55,8 +55,9 @@ class AppTheme {
   static Color primaryOf(BuildContext context) =>
       Theme.of(context).primaryColor;
 
-  static ThemeData darkTheme([Color? primaryColor]) {
+  static ThemeData darkTheme([Color? primaryColor, Color? secondaryColor]) {
     final effectivePrimary = primaryColor ?? primary;
+    final effectiveSecondary = secondaryColor ?? secondary;
     return ThemeData(
       brightness: Brightness.dark,
       scaffoldBackgroundColor: background,
@@ -64,7 +65,7 @@ class AppTheme {
       cardColor: surface,
       colorScheme: ColorScheme.dark(
         primary: effectivePrimary,
-        secondary: secondary,
+        secondary: effectiveSecondary,
         surface: surface,
       ),
       textTheme: GoogleFonts.interTextTheme(ThemeData.dark().textTheme).copyWith(
@@ -118,8 +119,9 @@ class AppTheme {
     );
   }
 
-  static ThemeData lightTheme([Color? primaryColor]) {
+  static ThemeData lightTheme([Color? primaryColor, Color? secondaryColor]) {
     final effectivePrimary = primaryColor ?? const Color(0xFF0284C7); // Rich vibrant blue / emerald
+    final effectiveSecondary = secondaryColor ?? const Color(0xFFDB2777);
     return ThemeData(
       brightness: Brightness.light,
       scaffoldBackgroundColor: lightBackground,
@@ -127,7 +129,7 @@ class AppTheme {
       cardColor: lightSurface,
       colorScheme: ColorScheme.light(
         primary: effectivePrimary,
-        secondary: const Color(0xFFDB2777),
+        secondary: effectiveSecondary,
         surface: lightSurface,
       ),
       textTheme: GoogleFonts.interTextTheme(ThemeData.light().textTheme).copyWith(

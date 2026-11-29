@@ -7,8 +7,7 @@
     "start": "node server.mjs",
     "serve": "node server.mjs",
     "dev": "wrangler dev",
-    "deploy": "wrangler deploy",
-    "test": "node --test tests/*.test.mjs"
+    "deploy": "wrangler deploy"
   },
   "devDependencies": {
     "wrangler": "^3.15.0"

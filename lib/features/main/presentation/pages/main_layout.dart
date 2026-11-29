@@ -14,13 +14,31 @@ class MainLayout extends StatefulWidget {
 
 class _MainLayoutState extends State<MainLayout> {
   int _currentIndex = 0;
+  final GlobalKey<InsightsScreenState> _insightsKey = GlobalKey<InsightsScreenState>();
+  final GlobalKey<TrackerScreenState> _trackerKey = GlobalKey<TrackerScreenState>();
 
-  final List<Widget> _screens = [
+  late final List<Widget> _screens = [
     const HomeScreen(),
-    const InsightsScreen(),
-    const TrackerScreen(),
+    InsightsScreen(key: _insightsKey),
+    TrackerScreen(key: _trackerKey),
     const SettingsScreen(),
   ];
+
+  void _onTabSelected(int index) {
+    if (_currentIndex == index) return;
+    // Re-lock any ad-unlocked picks if leaving Insights or Tracker
+    if (_currentIndex == 1) {
+      _insightsKey.currentState?.resetAdUnlockedPicks();
+    } else if (_currentIndex == 2) {
+      _trackerKey.currentState?.resetAdUnlockedPicks();
+    }
+    if (index == 2) {
+      _trackerKey.currentState?.replayEntrance();
+    }
+    setState(() {
+      _currentIndex = index;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -80,11 +98,7 @@ class _MainLayoutState extends State<MainLayout> {
 
     return Expanded(
       child: GestureDetector(
-        onTap: () {
-          setState(() {
-            _currentIndex = index;
-          });
-        },
+        onTap: () => _onTabSelected(index),
         behavior: HitTestBehavior.opaque,
         child: Center(
           child: AnimatedContainer(

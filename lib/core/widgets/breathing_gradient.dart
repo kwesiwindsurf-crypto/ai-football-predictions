@@ -3,6 +3,8 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart' show Ticker;
 
+import '../services/app_settings_service.dart';
+
 /// ═══════════════════════════════════════════════════════════════
 /// GEMINI-STYLE BREATHING
 /// One shared 9-second gradient phase (blue → violet → rose →
@@ -24,15 +26,19 @@ class BreathingColors {
 
   static const Duration cycle = Duration(seconds: 9);
 
-  /// The gradient at phase [t] (0..1). Begin/end alignments mirror
-  /// each other around the centre, so a full cycle loops seamlessly.
+  /// The gradient at phase [t] (0..1), orbiting through the active 2-tone
+  /// accent palette so live halos and brand tiles match the user's theme.
   static LinearGradient gradientOf(double t) {
     final a = t * 2 * math.pi;
+    final primary = AppSettingsService.instance.accentColor;
+    final secondary = AppSettingsService.instance.accentSecondaryColor;
+    final mid = Color.lerp(primary, secondary, 0.5)!;
+    final bright = Color.lerp(primary, Colors.white, 0.25)!;
     return LinearGradient(
       begin: Alignment(-math.cos(a), -math.sin(a)),
       end: Alignment(math.cos(a), math.sin(a)),
-      colors: stops,
-      stops: const [0.0, 0.18, 0.42, 0.62, 0.82, 1.0],
+      colors: [primary, bright, secondary, mid, primary],
+      stops: const [0.0, 0.25, 0.5, 0.75, 1.0],
     );
   }
 }

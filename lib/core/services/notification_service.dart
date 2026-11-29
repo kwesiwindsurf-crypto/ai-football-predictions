@@ -4,6 +4,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'api_service.dart';
 import 'app_settings_service.dart';
 import 'matches_provider.dart';
+import 'pro_service.dart';
 
 class NotificationService {
   static final NotificationService instance = NotificationService._internal();
@@ -70,8 +71,33 @@ class NotificationService {
 
       _isInitialized = true;
       debugPrint('NotificationService initialized successfully');
+      await syncDailyPicksReminder();
     } catch (e) {
       debugPrint('Failed to initialize NotificationService: $e');
+    }
+  }
+
+  static const int _dailyReminderId = 9001;
+
+  /// Schedules or cancels the daily "check today's picks" reminder (available
+  /// to both free and Pro users).
+  Future<void> syncDailyPicksReminder() async {
+    if (kIsWeb || !_isInitialized) return;
+    try {
+      if (AppSettingsService.instance.alertDailyDigest) {
+        await _notificationsPlugin.periodicallyShow(
+          _dailyReminderId,
+          '⚽ Today\'s AI Picks Are Ready',
+          'Don\'t forget to check today\'s top picks & predictions!',
+          RepeatInterval.daily,
+          _notificationDetails,
+          androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+        );
+      } else {
+        await _notificationsPlugin.cancel(_dailyReminderId);
+      }
+    } catch (e) {
+      debugPrint('Error syncing daily picks reminder: $e');
     }
   }
 
@@ -95,9 +121,12 @@ class NotificationService {
         ),
       );
 
-  /// Notifications are only permitted while the app is open in the foreground
-  /// and at least one match is currently LIVE.
+  /// Notifications are only permitted for Pro users while the app is open
+  /// in the foreground and at least one match is currently LIVE.
   bool get canShowActiveAlert {
+    if (!ProService.instance.isPro) {
+      return false;
+    }
     if (WidgetsBinding.instance.lifecycleState != AppLifecycleState.resumed) {
       return false;
     }

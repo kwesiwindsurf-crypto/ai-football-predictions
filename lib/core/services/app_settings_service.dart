@@ -1,16 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'pro_service.dart';
+
 class AppSettingsService extends ChangeNotifier {
   static final AppSettingsService instance = AppSettingsService._internal();
   AppSettingsService._internal();
 
   // Theme settings
   ThemeMode _themeMode = ThemeMode.dark;
-  String _accentKey = 'cyan'; // 'cyan', 'emerald', 'violet', 'amber'
+  // 'green' (free default), 'cyan', 'emerald', 'violet', 'amber'
+  String _accentKey = 'green';
   String _oddsFormat = 'Decimal'; // 'Decimal', 'Fractional', 'American'
   String _timeFormat = '24-hour'; // '24-hour', '12-hour'
-  String _cardCurveRadius = 'ultra'; // 'subtle' (14px), 'high' (28px), 'ultra' (36px)
+  String _cardCurveRadius = 'subtle'; // 'subtle' (14px), 'high' (28px), 'ultra' (36px)
 
   // Alert & Notification settings
   bool _masterAlerts = true;
@@ -18,7 +21,7 @@ class AppSettingsService extends ChangeNotifier {
   bool _alertGoals = true;
   bool _alertAiHighConfidence = true;
   bool _alertValueBets = true;
-  bool _alertDailyDigest = false;
+  bool _alertDailyDigest = true;
   bool _alertSoundHaptics = true;
 
   // AI & Content settings
@@ -27,6 +30,9 @@ class AppSettingsService extends ChangeNotifier {
   int _minConfidenceFilter = 50; // 50, 60, 70, 80
   bool _showExpectedValue = true;
   String _defaultHomeTab = 'Today';
+  bool _showDynamicLiveIsland = true;
+  bool _showLiveMatchesCarousel = true;
+  bool _showLiveFilterChip = true;
 
   // Getters
   ThemeMode get themeMode => _themeMode;
@@ -88,7 +94,7 @@ class AppSettingsService extends ChangeNotifier {
   bool get alertGoals => _masterAlerts && _alertGoals;
   bool get alertAiHighConfidence => _masterAlerts && _alertAiHighConfidence;
   bool get alertValueBets => _masterAlerts && _alertValueBets;
-  bool get alertDailyDigest => _masterAlerts && _alertDailyDigest;
+  bool get alertDailyDigest => _alertDailyDigest;
   bool get alertSoundHaptics => _alertSoundHaptics;
 
   bool get hasSeenOnboarding => _hasSeenOnboarding;
@@ -96,20 +102,95 @@ class AppSettingsService extends ChangeNotifier {
   int get minConfidenceFilter => _minConfidenceFilter;
   bool get showExpectedValue => _showExpectedValue;
   String get defaultHomeTab => _defaultHomeTab;
+  bool get showDynamicLiveIsland => _showDynamicLiveIsland;
+  bool get showLiveMatchesCarousel => _showLiveMatchesCarousel;
+  bool get showLiveFilterChip => _showLiveFilterChip;
 
+  /// Effective brand colour.
+  ///
+  /// Accent switching is a Pro feature. Free users — including lapsed
+  /// subscribers with a stale accent stored in preferences — always resolve to
+  /// the brand green, so freemium never gets a dynamic theme.
   Color get accentColor {
+    if (!ProService.instance.isPro) {
+      return const Color(0xFF00D06C); // Scorecast Green (free default)
+    }
     switch (_accentKey) {
-      case 'emerald':
-        return const Color(0xFF10B981); // FotMob Emerald Green
-      case 'violet':
-        return const Color(0xFF8B5CF6); // Royal Violet
-      case 'amber':
-        return const Color(0xFFF59E0B); // Cyber Amber
       case 'cyan':
+        return const Color(0xFF38BDF8); // Arctic Pulse
+      case 'emerald':
+        return const Color(0xFF10B981); // Emerald Gold
+      case 'violet':
+        return const Color(0xFF8B5CF6); // Neon Dusk
+      case 'amber':
+        return const Color(0xFFF59E0B); // Solar Flare
+      case 'crimson':
+        return const Color(0xFFEF4444); // Crimson Volt
+      case 'indigo':
+        return const Color(0xFF6366F1); // Cyber Indigo
+      case 'rose':
+        return const Color(0xFFF43F5E); // Rose Mint
+      case 'lime':
+        return const Color(0xFF84CC16); // Electric Lime
+      case 'cobalt':
+        return const Color(0xFF2563EB); // Cobalt Gold
+      case 'magenta':
+        return const Color(0xFFD946EF); // Hyper Magenta
+      case 'coral':
+        return const Color(0xFFFB7185); // Coral Teal
+      case 'gold':
+        return const Color(0xFFEAB308); // Royal Gold
+      case 'ocean':
+        return const Color(0xFF0EA5E9); // Deep Ocean
+      case 'green':
       default:
-        return const Color(0xFF38BDF8); // Neon Blue
+        return const Color(0xFF00D06C); // Scorecast Mint (brand default)
     }
   }
+
+  /// Bottom/secondary colour of the active dual-tone accent palette.
+  Color get accentSecondaryColor {
+    if (!ProService.instance.isPro) {
+      return const Color(0xFF00E5FF); // Electric Cyan (free default)
+    }
+    switch (_accentKey) {
+      case 'cyan':
+        return const Color(0xFF8B5CF6);
+      case 'emerald':
+        return const Color(0xFFF59E0B);
+      case 'violet':
+        return const Color(0xFFEC4899);
+      case 'amber':
+        return const Color(0xFFEF4444);
+      case 'crimson':
+        return const Color(0xFFF97316);
+      case 'indigo':
+        return const Color(0xFF06B6D4);
+      case 'rose':
+        return const Color(0xFF10B981);
+      case 'lime':
+        return const Color(0xFF14B8A6);
+      case 'cobalt':
+        return const Color(0xFFFACC15);
+      case 'magenta':
+        return const Color(0xFF38BDF8);
+      case 'coral':
+        return const Color(0xFF2DD4BF);
+      case 'gold':
+        return const Color(0xFFA855F7);
+      case 'ocean':
+        return const Color(0xFF22C55E);
+      case 'green':
+      default:
+        return const Color(0xFF00E5FF);
+    }
+  }
+
+  LinearGradient get accentGradient => LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: [accentColor, accentSecondaryColor],
+      );
 
   Future<void> loadSettings() async {
     final prefs = await SharedPreferences.getInstance();
@@ -124,17 +205,17 @@ class AppSettingsService extends ChangeNotifier {
       _themeMode = ThemeMode.dark;
     }
 
-    _accentKey = prefs.getString('app_accent_key') ?? 'cyan';
+    _accentKey = prefs.getString('app_accent_key') ?? 'green';
     _oddsFormat = prefs.getString('app_odds_format') ?? 'Decimal';
     _timeFormat = prefs.getString('app_time_format') ?? '24-hour';
-    _cardCurveRadius = prefs.getString('app_card_curve_radius') ?? 'ultra';
+    _cardCurveRadius = prefs.getString('app_card_curve_radius') ?? 'subtle';
 
     _masterAlerts = prefs.getBool('app_master_alerts') ?? true;
     _alertKickoff = prefs.getBool('app_alert_kickoff') ?? true;
     _alertGoals = prefs.getBool('app_alert_goals') ?? true;
     _alertAiHighConfidence = prefs.getBool('app_alert_ai_high_confidence') ?? true;
     _alertValueBets = prefs.getBool('app_alert_value_bets') ?? true;
-    _alertDailyDigest = prefs.getBool('app_alert_daily_digest') ?? false;
+    _alertDailyDigest = prefs.getBool('app_alert_daily_digest') ?? true;
     _alertSoundHaptics = prefs.getBool('app_alert_sound_haptics') ?? true;
 
     _hasSeenOnboarding = prefs.getBool('app_has_seen_onboarding') ?? false;
@@ -142,6 +223,10 @@ class AppSettingsService extends ChangeNotifier {
     _minConfidenceFilter = prefs.getInt('app_min_confidence_filter') ?? 50;
     _showExpectedValue = prefs.getBool('app_show_expected_value') ?? true;
     _defaultHomeTab = prefs.getString('app_default_home_tab') ?? 'Today';
+    _showDynamicLiveIsland = prefs.getBool('app_show_dynamic_live_island') ?? true;
+    _showLiveMatchesCarousel =
+        prefs.getBool('app_show_live_matches_carousel') ?? true;
+    _showLiveFilterChip = prefs.getBool('app_show_live_filter_chip') ?? true;
 
     notifyListeners();
   }
@@ -270,6 +355,27 @@ class AppSettingsService extends ChangeNotifier {
     await prefs.setString('app_card_curve_radius', preset);
   }
 
+  Future<void> setShowDynamicLiveIsland(bool value) async {
+    _showDynamicLiveIsland = value;
+    notifyListeners();
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('app_show_dynamic_live_island', value);
+  }
+
+  Future<void> setShowLiveMatchesCarousel(bool value) async {
+    _showLiveMatchesCarousel = value;
+    notifyListeners();
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('app_show_live_matches_carousel', value);
+  }
+
+  Future<void> setShowLiveFilterChip(bool value) async {
+    _showLiveFilterChip = value;
+    notifyListeners();
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('app_show_live_filter_chip', value);
+  }
+
   Future<void> resetAllSettings() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove('app_theme_mode');
@@ -288,6 +394,9 @@ class AppSettingsService extends ChangeNotifier {
     await prefs.remove('app_min_confidence_filter');
     await prefs.remove('app_show_expected_value');
     await prefs.remove('app_default_home_tab');
+    await prefs.remove('app_show_dynamic_live_island');
+    await prefs.remove('app_show_live_matches_carousel');
+    await prefs.remove('app_show_live_filter_chip');
     await loadSettings();
   }
 }

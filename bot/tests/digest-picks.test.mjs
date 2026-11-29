@@ -126,7 +126,8 @@ test('the card shows both picks, numbered, with the matching header', () => {
   assert.match(card, /84%/);
   assert.match(card, /71%/);
   assert.ok(!card.includes('PICK OF THE DAY'), 'two picks must not be labelled a single Pick of the Day');
-  assert.ok(card.trimEnd().endsWith('/'), 'dashboard link closes the message');
+  assert.ok(card.includes('View all picks on the app'), 'app CTA link closes the message');
+  assert.ok(card.includes('com.xantechs.predictions'), 'Play Store link is included');
 });
 
 test('the card degrades to PICK OF THE DAY when only one fixture qualifies', () => {

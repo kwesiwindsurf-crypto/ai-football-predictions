@@ -82,3 +82,60 @@ The system uses a smart **dual-stream architecture** so the mobile app stays lig
   * **Hourly** overnight (`00:00 - 09:00 UTC`).
   * **On every `git push`** to the `bot/` directory.
 * Automatically fetches fixtures, calculates predictions, syncs Cloudflare KV, and archives completed games to `docs/data/history.json`.
+
+---
+
+## 💰 Monetization (Android)
+
+The app has a **free tier with AdMob ads** and an optional **AI Scorecast PRO** Google Play subscription (weekly, monthly, yearly). Pro removes all ads, unlocks unlimited deep AI insights, and unlocks premium filters (Value picks, 70/80% confidence tiers, EV badges). Free users get 5 deep AI insight views per day and can watch a rewarded video ad for one extra view.
+
+### 1. Google Play Console
+
+Create three **subscriptions** (not one-time products) with these IDs (or your own — see the build flags below):
+
+| Default product ID | Suggested name |
+| --- | --- |
+| `ai_scorecast_pro_weekly` | Weekly Pro |
+| `ai_scorecast_pro_monthly` | Monthly Pro |
+| `ai_scorecast_pro_yearly` | Yearly Pro |
+
+Activate them and add at least one base plan + price for each country. The paywall reads titles/prices from Play at runtime.
+
+### 2. AdMob
+
+Create an AdMob app for `com.xantechs.predictions`, then create one **Banner**, one **Interstitial** (video), and one **Rewarded** ad unit. Link the AdMob app to Firebase/Google Play if you use mediation.
+
+Your live IDs are bundled for release/profile builds:
+
+| Slot | Ad unit ID |
+| --- | --- |
+| Banner (nav bar) | `ca-app-pub-4148651982913885/8209932895` |
+| Interstitial (AI insights) | `ca-app-pub-4148651982913885/3149177909` |
+| Rewarded (AI insights) | `ca-app-pub-4148651982913885/6828568468` |
+| App ID | `ca-app-pub-4148651982913885~1711973153` |
+
+**Debug builds always use Google's test app ID and platform-specific test unit IDs**, so local development never burns real impressions. Run `flutter run` with no AdMob flags for testing. The app ID is declared natively (Android manifest placeholder + iOS `Info.plist`/xcconfig); unit IDs live in Dart. See [docs/admob.md](docs/admob.md) for placements, test IDs, and the policy review.
+
+### 3. Production build command
+
+```bash
+flutter build apk --release \
+  --dart-define=PRO_WEEKLY_ID=ai_scorecast_pro_weekly \
+  --dart-define=PRO_MONTHLY_ID=ai_scorecast_pro_monthly \
+  --dart-define=PRO_YEARLY_ID=ai_scorecast_pro_yearly \
+  --dart-define=ADMOB_BANNER_ID=ca-app-pub-4148651982913885/8209932895 \
+  --dart-define=ADMOB_INTERSTRIAL_ID=ca-app-pub-4148651982913885/3149177909 \
+  --dart-define=ADMOB_REWARDED_ID=ca-app-pub-4148651982913885/6828568468 \
+  --dart-define=ADMOB_TEST_DEVICE_IDS=YOUR_TEST_DEVICE_ID \
+  -PadmobAppId=ca-app-pub-4148651982913885~1711973153
+```
+
+`--dart-define=ADS_ENABLED=false` disables all ad loading (useful for testing the Pro experience). The AdMob **app ID** is injected into `AndroidManifest.xml` via the Gradle property `-PadmobAppId=...`; the **unit IDs** are Dart defines. Debug forces Google's test IDs regardless of these flags.
+
+### 4. Notes
+
+* Entitlement is cached in local storage and refreshed from Google Play on every app start with `restorePurchases()`. There is still no user account system.
+* Purchase verification is client-side only. For stricter protection, add Play's server-side purchase verification / Real-time Developer Notifications before scaling.
+* Add your AdMob privacy & consent messaging (UMP) if you serve ads in EEA/UK markets; the current integration does not show a consent form.
+* `docs/privacy.html` has been updated to disclose ads and subscriptions. Publish that page before release.
+

@@ -8,6 +8,7 @@ import '../../../../core/services/app_settings_service.dart';
 import '../../../../core/services/notification_service.dart';
 import '../../../../core/services/push_notification_service.dart';
 import '../../../../core/widgets/app_bottom_nav_bar.dart';
+import '../../../onboarding/presentation/pages/onboarding_screen.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -116,10 +117,17 @@ class _SplashScreenState extends State<SplashScreen>
     await Future.wait([minDelay, initServices]);
 
     if (!mounted) return;
+
+    // First launch → feature tour; afterwards → straight to the shell.
+    final hasSeenOnboarding =
+        AppSettingsService.instance.hasSeenOnboarding;
+
     Navigator.of(context).pushReplacement(
       PageRouteBuilder(
         transitionDuration: const Duration(milliseconds: 350),
-        pageBuilder: (_, _, _) => const MainNavigationShell(),
+        pageBuilder: (_, _, _) => hasSeenOnboarding
+            ? const MainNavigationShell()
+            : const OnboardingScreen(),
         transitionsBuilder: (_, animation, _, child) =>
             FadeTransition(opacity: animation, child: child),
       ),

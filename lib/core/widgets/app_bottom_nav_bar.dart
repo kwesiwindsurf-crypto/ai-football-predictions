@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../services/update_service.dart';
 import '../theme/app_theme.dart';
+import 'ad_banner_widget.dart';
 import '../../features/matches/presentation/pages/home_screen.dart';
 import '../../features/insights/presentation/pages/insights_screen.dart';
 import '../../features/tracker/presentation/pages/tracker_screen.dart';
@@ -20,17 +21,25 @@ class MainNavigationShell extends StatefulWidget {
 
 class MainNavigationShellState extends State<MainNavigationShell> {
   late int currentIndex = widget.initialIndex;
+  final GlobalKey<TrackerScreenState> _trackerKey =
+      GlobalKey<TrackerScreenState>();
 
   // Keep all 4 tabs alive in memory so switching is 0ms with zero rebuilds
-  final List<Widget> _pages = const [
-    HomeScreen(),
-    InsightsScreen(),
-    TrackerScreen(),
-    SettingsScreen(),
+  late final List<Widget> _pages = [
+    const HomeScreen(),
+    const InsightsScreen(),
+    TrackerScreen(key: _trackerKey),
+    const SettingsScreen(),
   ];
 
   void switchTab(int index) {
     if (index == currentIndex) return;
+    if (currentIndex == 2) {
+      _trackerKey.currentState?.resetAdUnlockedPicks();
+    }
+    if (index == 2) {
+      _trackerKey.currentState?.replayEntrance();
+    }
     setState(() {
       currentIndex = index;
     });
@@ -53,7 +62,13 @@ class MainNavigationShellState extends State<MainNavigationShell> {
         index: currentIndex,
         children: _pages,
       ),
-      bottomNavigationBar: AppBottomNavBar(currentIndex: currentIndex),
+      bottomNavigationBar: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const SmartAdBanner(),
+          AppBottomNavBar(currentIndex: currentIndex),
+        ],
+      ),
     );
   }
 }
@@ -135,6 +150,7 @@ class AppBottomNavBar extends StatelessWidget {
     Color textSecondary,
   ) {
     final isSelected = currentIndex == index;
+    final secondary = Theme.of(context).colorScheme.secondary;
 
     return Expanded(
       child: GestureDetector(
@@ -145,10 +161,23 @@ class AppBottomNavBar extends StatelessWidget {
             duration: const Duration(milliseconds: 200),
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
             decoration: BoxDecoration(
-              color: isSelected
-                  ? primary.withValues(alpha: 0.16)
-                  : Colors.transparent,
+              gradient: isSelected
+                  ? LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        primary.withValues(alpha: 0.22),
+                        secondary.withValues(alpha: 0.14),
+                      ],
+                    )
+                  : null,
               borderRadius: BorderRadius.circular(16),
+              border: isSelected
+                  ? Border.all(
+                      color: primary.withValues(alpha: 0.30),
+                      width: 0.8,
+                    )
+                  : null,
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
