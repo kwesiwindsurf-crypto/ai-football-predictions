@@ -483,7 +483,7 @@
     /* Performance HUD Dashboard */
     .tracker-card {
       display: grid;
-      grid-template-columns: 260px repeat(4, 1fr);
+      grid-template-columns: 245px 245px repeat(3, 1fr);
       gap: 1rem;
       background: var(--card-bg);
       border: 1px solid var(--card-border);
@@ -1697,6 +1697,21 @@
         </div>
       </div>
 
+      <div class="radial-stat-box touch-haptic" onclick="setDateFilter('today', document.querySelector('[data-date=today]')); triggerHaptic('light');" style="cursor:pointer;" title="Today's Top 5 Win Rate">
+        <div class="radial-ring-wrap">
+          <svg viewBox="0 0 80 80">
+            <circle class="radial-bg" cx="40" cy="40" r="35" />
+            <circle class="radial-prog" id="today-radial-progress-bar" cx="40" cy="40" r="35" style="stroke: var(--win); stroke-dashoffset: 219.9;" />
+          </svg>
+          <div class="radial-text" id="tracker-today-rate">--%</div>
+        </div>
+        <div>
+          <div class="radial-info-label">Today's Top 5</div>
+          <div class="radial-info-title">Daily Rate</div>
+          <div class="radial-info-tag" id="tracker-today-sub">0W &bull; 0L &bull; 0 Pending</div>
+        </div>
+      </div>
+
       <div class="stat-tile touch-haptic" onclick="filterByResult('WON'); triggerHaptic('medium');" title="Filter to Won Matches">
         <div class="stat-tile-top">
           <span class="stat-tile-label">Wins</span>
@@ -1722,15 +1737,6 @@
         </div>
         <span class="stat-tile-val" id="tracker-streak" style="color: #38bdf8;">--</span>
         <span class="stat-tile-sub" id="tracker-streak-sub">Best: --W &bull; Max Loss: --L</span>
-      </div>
-
-      <div class="stat-tile touch-haptic" onclick="setDateFilter('today', document.querySelector('[data-date=today]')); triggerHaptic('light');" title="Today's Top 5 Win Rate">
-        <div class="stat-tile-top">
-          <span class="stat-tile-label">Today's Top 5</span>
-          <span class="stat-tile-icon">⚡</span>
-        </div>
-        <span class="stat-tile-val" id="tracker-today-rate" style="color: var(--win);">--%</span>
-        <span class="stat-tile-sub" id="tracker-today-sub">0W &bull; 0L &bull; 0 Pending</span>
       </div>
     </section>
 
@@ -2286,7 +2292,19 @@
         streakSubEl.innerText = `Best: ${bestWin}W • Max Loss: ${worstLoss}L`;
       }
 
-      // Today's Top 5 Picks Win Rate (vs All-Time)
+      document.getElementById('tracker-accuracy').innerText = `${accuracy}%`;
+      document.getElementById('tracker-wins').innerText = wins;
+      document.getElementById('tracker-losses').innerText = losses;
+
+      // Update radial SVG ring progress
+      const maxOffset = 219.9;
+      const progOffset = maxOffset - (maxOffset * (accuracy / 100));
+      const progEl = document.getElementById('radial-progress-bar');
+      if (progEl) {
+        progEl.style.strokeDashoffset = progOffset;
+      }
+
+      // Today's Top 5 Picks Radial Chart
       const { todayIso } = getReferenceDates();
       const todaysTop5 = allMatches
         .filter(m => toLocalDateStr(m.date) === todayIso)
@@ -2305,25 +2323,18 @@
         else tPending++;
       });
       const tDecided = tWins + tLosses;
+      const tAccuracy = tDecided > 0 ? Math.round((tWins / tDecided) * 100) : 0;
       const tRateEl = document.getElementById('tracker-today-rate');
       const tSubEl = document.getElementById('tracker-today-sub');
+      const tRingEl = document.getElementById('today-radial-progress-bar');
       if (tRateEl) {
-        tRateEl.innerText = tDecided > 0 ? `${Math.round((tWins / tDecided) * 100)}%` : '⏳';
+        tRateEl.innerText = tDecided > 0 ? `${tAccuracy}%` : '⏳';
       }
       if (tSubEl) {
         tSubEl.innerText = `${tWins}W • ${tLosses}L • ${tPending} Pending`;
       }
-
-      document.getElementById('tracker-accuracy').innerText = `${accuracy}%`;
-      document.getElementById('tracker-wins').innerText = wins;
-      document.getElementById('tracker-losses').innerText = losses;
-
-      // Update radial SVG ring progress
-      const maxOffset = 219.9;
-      const progOffset = maxOffset - (maxOffset * (accuracy / 100));
-      const progEl = document.getElementById('radial-progress-bar');
-      if (progEl) {
-        progEl.style.strokeDashoffset = progOffset;
+      if (tRingEl) {
+        tRingEl.style.strokeDashoffset = tDecided > 0 ? (maxOffset - (maxOffset * (tAccuracy / 100))) : maxOffset;
       }
     }
 
