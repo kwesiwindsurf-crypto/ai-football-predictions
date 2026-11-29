@@ -1761,17 +1761,6 @@
         <button class="filter-btn touch-haptic active" data-date="today" onclick="setDateFilter('today', this); triggerHaptic('light');">Today</button>
         <button class="filter-btn touch-haptic" data-date="tomorrow" onclick="setDateFilter('tomorrow', this); triggerHaptic('light');">Tomorrow</button>
       </div>
-
-      <select id="league-select" class="select-dropdown touch-haptic" onchange="handleLeagueFilter(); triggerHaptic('light');">
-        <option value="all">All Leagues</option>
-      </select>
-
-      <select id="status-select" class="select-dropdown touch-haptic" onchange="handleStatusFilter(); triggerHaptic('light');">
-        <option value="all">All Statuses</option>
-        <option value="live">🟢 Live In-Play</option>
-        <option value="finished">🏁 Finished (FT)</option>
-        <option value="upcoming">⏳ Upcoming Fixtures</option>
-      </select>
     </div>
 
     <!-- Main Matches Content Area -->
@@ -2226,6 +2215,7 @@
 
     function populateLeagueDropdown() {
       const select = document.getElementById('league-select');
+      if (!select) return;
       const leagues = [...new Set(allMatches.map(m => m.league).filter(Boolean))].sort();
       select.innerHTML = '<option value="all">All Leagues (' + leagues.length + ')</option>';
       leagues.forEach(l => {
