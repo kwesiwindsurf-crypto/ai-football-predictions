@@ -2,11 +2,10 @@ name: Scrape Football Matches
 
 on:
   schedule:
-    # Run once daily at 23:59 UTC, just before midnight, so the scrape picks
-    # up the freshest DraftKings/ESPN prices for the next day's fixtures.
-    # Predictions are locked once a match kicks off (odds are erased then),
-    # so anything still to play is refreshed with the latest odds.
-    - cron: '59 23 * * *'
+    # Run at 22:17 UTC (before midnight, avoiding 23:59 UTC GitHub queue spikes)
+    # plus a 06:17 UTC catch-up in case a scheduled run is delayed or dropped.
+    - cron: '17 22 * * *'
+    - cron: '17 6 * * *'
   push:
     branches:
       - main

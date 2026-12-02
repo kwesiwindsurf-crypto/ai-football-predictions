@@ -1894,22 +1894,44 @@ function pickConfidence(m) {
   );
 }
 
+const DEAD_OR_STARTED_STATUSES = new Set([
+  'finished', 'live', 'postponed', 'cancelled', 'canceled', 'abandoned', 'suspended', 'awarded', 'walkover'
+]);
+const DEAD_OR_STARTED_SHORT = new Set([
+  'FT', 'AET', 'PEN', 'LIVE', 'HT', '1H', '2H', 'ET', 'BT', 'P',
+  'PST', 'POSTP', 'PPD', 'CANC', 'CAN', 'ABD', 'ABAN', 'SUSP', 'AWD', 'WO'
+]);
+
+function isUpcomingPlayable(m, nowMs = null) {
+  const status = String(m.status || '').toLowerCase().trim();
+  const short = String(m.statusShort || '').toUpperCase().trim();
+  if (DEAD_OR_STARTED_STATUSES.has(status)) return false;
+  if (DEAD_OR_STARTED_SHORT.has(short) || short.includes('POSTP')) return false;
+  if (nowMs != null) {
+    const kickoffMs = Date.parse(m.date);
+    if (!Number.isFinite(kickoffMs) || kickoffMs <= nowMs) return false;
+  }
+  return true;
+}
+
 // Pure selection so the daily card can be tested without hitting Telegram.
-// A fixture only qualifies when the market has priced it: odds-less matches
-// never reach the channel.
-function selectDigestPicks(matches, digestDate = new Date().toISOString().slice(0, 10), limit = DIGEST_PICKS_PER_DAY) {
-  const todaysMatches = matches.filter(m =>
+// Only genuinely upcoming, priced, non-dead fixtures qualify; never falls back
+// to finished/live/postponed games.
+function selectDigestPicks(
+  matches,
+  digestDate = new Date().toISOString().slice(0, 10),
+  limit = DIGEST_PICKS_PER_DAY,
+  nowMs = null
+) {
+  const candidatePool = matches.filter(m =>
+    m.date &&
     m.date.startsWith(digestDate) &&
     m.prediction &&
     hasMarketOdds(m) &&
-    m.status !== 'postponed' &&
-    !m.statusShort?.toLowerCase().includes('postp'));
+    isUpcomingPlayable(m, nowMs)
+  );
 
-  if (todaysMatches.length === 0) return [];
-
-  // Prefer fixtures that have not kicked off yet so the pick is still bettable.
-  const upcomingToday = todaysMatches.filter(m => m.status !== 'finished' && m.statusShort !== 'FT');
-  const candidatePool = upcomingToday.length > 0 ? upcomingToday : todaysMatches;
+  if (candidatePool.length === 0) return [];
 
   candidatePool.sort((a, b) => {
     const probA = pickConfidence(a);
@@ -1962,7 +1984,7 @@ async function postDailyDigestToTelegram(matches, digestDate = new Date().toISOS
     return [];
   }
 
-  const topPicks = selectDigestPicks(matches, digestDate);
+  const topPicks = selectDigestPicks(matches, digestDate, DIGEST_PICKS_PER_DAY, Date.now());
 
   if (topPicks.length === 0) {
     console.log('No priced matches today to post to Telegram.');

@@ -79,14 +79,14 @@ test('finished fixtures are skipped while bettable ones remain', () => {
   assert.deepEqual(picks.map(pickConfidence), [64, 58]);
 });
 
-test('falls back to the whole day if every fixture has already finished', () => {
-  const picks = selectDigestPicks([
+test('never falls back to finished, live, cancelled, or already-kicked-off fixtures', () => {
+  const nowMs = Date.parse(`${DATE}T15:00Z`);
+  assert.deepEqual(selectDigestPicks([
     fixture({ home: 81, status: 'finished', statusShort: 'FT' }),
-    fixture({ home: 75, status: 'finished', statusShort: 'FT' }),
-    fixture({ home: 60, status: 'finished', statusShort: 'FT' })
-  ], DATE);
-
-  assert.deepEqual(picks.map(pickConfidence), [81, 75]);
+    fixture({ home: 79, status: 'live', statusShort: '1H' }),
+    fixture({ home: 77, status: 'cancelled', statusShort: 'CANC' }),
+    fixture({ home: 75, date: `${DATE}T12:00Z` }) // already kicked off
+  ], DATE, 2, nowMs), []);
 });
 
 test('postponed fixtures and other dates are ignored', () => {
