@@ -168,379 +168,43 @@ function oddsFromSummary(summaryData) {
   return null;
 }
 
+// Strict list of true elite clubs & top-tier national teams so Blockbuster
+// Clash logic (isBigGame) and isBigTeam only fire on genuine heavyweights.
 const BIG_TEAMS = [
-  'argentina',
-  'france',
-  'spain',
-  'england',
-  'brazil',
-  'belgium',
-  'netherlands',
-  'portugal',
-  'colombia',
-  'italy',
-  'uruguay',
-  'croatia',
-  'germany',
-  'morocco',
-  'switzerland',
-  'usa',
-  'mexico',
-  'japan',
-  'senegal',
-  'iran',
-  'denmark',
-  'austria',
-  'south korea',
-  'australia',
-  'ukraine',
-  'turkey',
-  'poland',
-  'sweden',
-  'wales',
-  'hungary',
-  'serbia',
-  'peru',
-  'qatar',
-  'ecuador',
-  'egypt',
-  'ivory coast',
-  'nigeria',
-  'scotland',
-  'chile',
-  'tunisia',
-  'panama',
-  'algeria',
-  'mali',
-  'norway',
-  'romania',
-  'venezuela',
-  'slovakia',
-  'canada',
-  'cameroon',
-  'manchester city',
-  'arsenal',
-  'liverpool',
-  'chelsea',
-  'manchester united',
-  'tottenham hotspur',
-  'newcastle united',
-  'aston villa',
-  'brighton & hove albion',
-  'west ham united',
-  'leeds united',
-  'leicester city',
-  'southampton',
-  'burnley',
-  'sheffield united',
-  'west bromwich albion',
-  'norwich city',
-  'middlesbrough',
-  'sunderland',
-  'coventry city',
-  'watford',
-  'hull city',
-  'birmingham city',
-  'wrexham',
-  'charlton athletic',
-  'huddersfield town',
-  'bolton wanderers',
-  'reading',
-  'peterborough united',
-  'barnsley',
-  'blackpool',
-  'wycombe wanderers',
-  'rotherham united',
-  'bradford city',
-  'chesterfield',
-  'mk dons',
-  'notts county',
-  'doncaster rovers',
-  'gillingham',
-  'port vale',
-  'carlisle united',
-  'walsall',
-  'afc wimbledon',
-  'tranmere rovers',
-  'real madrid',
-  'fc barcelona',
-  'atlético madrid',
-  'athletic club',
-  'real sociedad',
-  'villarreal',
-  'real betis',
-  'sevilla',
-  'girona',
-  'real zaragoza',
-  'sporting gijón',
-  'levante',
-  'real oviedo',
-  'deportivo la coruña',
-  'elche',
-  'granada',
-  'cádiz',
-  'racing santander',
-  'cd tenerife',
-  'sd eibar',
-  'albacete balompié',
-  'mallorca',
-  'osasuna',
-  'inter milan',
-  'juventus',
-  'ac milan',
-  'napoli',
-  'as roma',
-  'atalanta',
-  'ss lazio',
-  'fiorentina',
-  'bologna',
-  'sampdoria',
-  'palermo',
-  'sassuolo',
-  'frosinone',
-  'salernitana',
-  'cremonese',
-  'spezia',
-  'bari',
-  'brescia',
-  'modena',
-  'cesena',
-  'pisa',
-  'bayern munich',
-  'bayer leverkusen',
-  'borussia dortmund',
-  'rb leipzig',
-  'vfb stuttgart',
-  'eintracht frankfurt',
-  'vfl wolfsburg',
-  'sc freiburg',
-  'borussia mönchengladbach',
-  'hamburger sv',
-  'fc schalke 04',
-  '1. fc köln',
-  'hertha bsc',
-  'fortuna düsseldorf',
-  'hannover 96',
-  '1. fc nürnberg',
-  '1. fc kaiserslautern',
-  'karlsruher sc',
-  'sv darmstadt 98',
-  'sc paderborn',
-  'paris saint-germain',
-  'as monaco',
-  'olympique de marseille',
-  'olympique lyonnais',
-  'losc lille',
-  'ogc nice',
-  'rc lens',
-  'stade rennais',
-  'stade brestois',
-  'fc metz',
-  'fc lorient',
-  'sm caen',
-  'paris fc',
-  'ea guingamp',
-  'troyes',
-  'ac ajaccio',
-  'clermont foot',
-  'amiens sc',
-  'grenoble foot',
-  'fc nantes',
-  'toulouse fc',
-  'ajax',
-  'psv eindhoven',
-  'feyenoord',
-  'az alkmaar',
-  'fc twente',
-  'fc utrecht',
-  'sl benfica',
-  'fc porto',
-  'sporting cp',
-  'sc braga',
-  'vitória de guimarães',
-  'fc famalicão',
-  'galatasaray',
-  'fenerbahçe',
-  'beşiktaş',
-  'trabzonspor',
-  'i̇stanbul başakşehir',
-  'samsunspor',
-  'adana demirspor',
-  'antalyaspor',
-  'club brugge',
-  'rsc anderlecht',
-  'royale union saint-gilloise',
-  'krc genk',
-  'royal antwerp',
-  'kaa gent',
-  'standard liège',
-  'cercle brugge',
-  'celtic',
-  'rangers',
-  'aberdeen',
-  'heart of midlothian',
-  'hibernian',
-  'kilmarnock',
-  'olympiacos',
-  'panathinaikos',
-  'aek athens',
-  'paok thessaloniki',
-  'aris thessaloniki',
-  'atromitos',
-  'ofi crete',
-  'zenit saint petersburg',
-  'spartak moscow',
-  'cska moscow',
-  'fc krasnodar',
-  'dynamo moscow',
-  'lokomotiv moscow',
-  'fc rostov',
-  'rubin kazan',
-  'shakhtar donetsk',
-  'dynamo kyiv',
-  'kryvbas kryvyi rih',
-  'polissya zhytomyr',
-  'zorya luhansk',
-  'karpaty lviv',
-  'red bull salzburg',
-  'sk sturm graz',
-  'lask',
-  'sk rapid wien',
-  'fk austria wien',
-  'wolfsberger ac',
-  'bsc young boys',
-  'fc basel',
-  'fc zürich',
-  'servette fc',
-  'fc lugano',
-  'fc st. gallen',
-  'fc luzern',
-  'fc copenhagen',
-  'fc midtjylland',
-  'brøndby if',
-  'fc nordsjælland',
-  'agf aarhus',
-  'silkeborg if',
-  'fk bodø/glimt',
-  'molde fk',
-  'rosenborg bk',
-  'sk brann',
-  'viking fk',
-  'lillestrøm sk',
-  'malmö ff',
-  'aik',
-  'djurgårdens if',
-  'ifk göteborg',
-  'bk häcken',
-  'if elfsborg',
-  'hammarby if',
-  'ifk norrköping',
-  'legia warsaw',
-  'lech poznań',
-  'raków częstochowa',
-  'jagiellonia białystok',
-  'pogoń szczecin',
-  'górnik zabrze',
-  'śląsk wrocław',
-  'cracovia',
-  'slavia prague',
-  'sparta prague',
-  'fc viktoria plzeň',
-  'baník ostrava',
-  'fk mladá boleslav',
-  'fc slovan liberec',
-  'sigma olomouc',
-  'inter miami cf',
-  'columbus crew',
-  'los angeles fc',
-  'lafc',
-  'la galaxy',
-  'seattle sounders fc',
-  'fc cincinnati',
-  'philadelphia union',
-  'atlanta united',
-  'new york red bulls',
-  'new york city fc',
-  'houston dynamo',
-  'club américa',
-  'cruz azul',
-  'chivas guadalajara',
-  'tigres uanl',
-  'cf monterrey',
-  'deportivo toluca',
-  'cf pachuca',
-  'pumas unam',
-  'club león',
-  'santos laguna',
-  'flamengo',
-  'palmeiras',
-  'atlético mineiro',
-  'botafogo',
-  'são paulo fc',
-  'fluminense',
-  'internacional',
-  'grêmio',
-  'corinthians',
-  'cruzeiro',
-  'athletico paranaense',
-  'fortaleza',
-  'bahia',
-  'river plate',
-  'boca juniors',
-  'racing club',
-  'independiente',
-  'san lorenzo',
-  'estudiantes de la plata',
-  'vélez sarsfield',
-  'rosario central',
-  'talleres de córdoba',
-  'colo-colo',
-  'universidad de chile',
-  'universidad católica',
-  'unión española',
-  'palestino',
-  'everton de viña del mar',
-  'cobresal',
-  'cobreloa',
-  'atlético nacional',
-  'millonarios fc',
-  'américa de cali',
-  'junior fc',
-  'independiente santa fe',
-  'independiente medellín',
-  'deportivo cali',
-  'deportes tolima',
-  'al hilal',
-  'al nassr',
-  'al ittihad',
-  'al ahli',
-  'al shabab',
-  'al ettifaq',
-  'al taawoun',
-  'al fateh',
-  'mamelodi sundowns',
-  'orlando pirates',
-  'kaizer chiefs',
-  'stellenbosch fc',
-  'supersport united',
-  'sekhukhune united',
-  'cape town city fc',
-  'peñarol',
-  'nacional',
-  'independiente del valle',
-  'olimpia',
-  'cerro porteño',
-  'lanús',
-  'defensa y justicia',
-  'red bull bragantino',
-  'belgrano',
-  'ldu quito'
+  'argentina', 'france', 'spain', 'england', 'brazil', 'belgium', 'netherlands', 'portugal',
+  'colombia', 'italy', 'uruguay', 'croatia', 'germany', 'morocco', 'switzerland', 'usa',
+  'mexico', 'japan', 'senegal', 'denmark', 'austria', 'south korea', 'egypt', 'ivory coast',
+  'nigeria', 'algeria', 'cameroon', 'norway', 'turkey',
+  'manchester city', 'arsenal', 'liverpool', 'chelsea', 'manchester united',
+  'tottenham hotspur', 'newcastle united', 'aston villa',
+  'real madrid', 'fc barcelona', 'atlético madrid', 'athletic club', 'real sociedad',
+  'villarreal', 'real betis', 'sevilla',
+  'inter milan', 'juventus', 'ac milan', 'napoli', 'as roma', 'atalanta', 'ss lazio', 'fiorentina',
+  'bayern munich', 'bayer leverkusen', 'borussia dortmund', 'rb leipzig', 'vfb stuttgart', 'eintracht frankfurt',
+  'paris saint-germain', 'as monaco', 'olympique de marseille', 'olympique lyonnais', 'losc lille',
+  'sl benfica', 'fc porto', 'sporting cp', 'ajax', 'psv eindhoven', 'feyenoord', 'celtic', 'rangers',
+  'galatasaray', 'fenerbahçe', 'beşiktaş', 'al hilal', 'al nassr', 'al ittihad',
+  'flamengo', 'palmeiras', 'river plate', 'boca juniors', 'inter miami'
+];
+
+const EPL_CHALLENGER_TEAMS = [
+  'brentford', 'brighton', 'nottingham forest', 'crystal palace', 'fulham', 'everton'
 ];
 
 function isBigGame(homeTeam, awayTeam) {
   const h = (homeTeam || '').toLowerCase();
   const a = (awayTeam || '').toLowerCase();
   return BIG_TEAMS.some(t => h.includes(t)) && BIG_TEAMS.some(t => a.includes(t));
+}
+
+function isGiantVsChallenger(homeTeam, awayTeam) {
+  const h = (homeTeam || '').toLowerCase();
+  const a = (awayTeam || '').toLowerCase();
+  const hBig = BIG_TEAMS.some(t => h.includes(t));
+  const aBig = BIG_TEAMS.some(t => a.includes(t));
+  const hChal = EPL_CHALLENGER_TEAMS.some(t => h.includes(t));
+  const aChal = EPL_CHALLENGER_TEAMS.some(t => a.includes(t));
+  return (hBig && aChal) || (aBig && hChal);
 }
 
 function parseFormStr(formStr) {
@@ -867,7 +531,7 @@ function makePrediction(home, away, hOdds, dOdds, aOdds, league, homeFormStr, aw
 
 // ─── League & Tournament Strategy Engine ──────────────────────────────────────
 // Tailors predictions across 62+ world competitions including UCL, Europa, World Cups & Domestic Leagues
-function determineLeagueStrategy(league, home, away, fHp, fDp, fAp, isBig, hOdds, aOdds, h2h = null) {
+function determineLeagueStrategy(league, home, away, fHp, fDp, fAp, isBig, hOdds, aOdds, h2h = null, homeFormStr = '', awayFormStr = '') {
   const lStr = (league || '').toLowerCase();
   const prob1X = fHp + fDp;
   const probX2 = fAp + fDp;
@@ -991,29 +655,57 @@ function determineLeagueStrategy(league, home, away, fHp, fDp, fAp, isBig, hOdds
       strategyAnalysis = `No-Odds Fixture: Avoids cross-tier form guesses — Goals Market (Over 1.5).`;
     }
   } else if (isBig) {
-    if (isOddsClose || isCoinFlip) {
-      if (isDefensive || isSouthAmericanCups) {
-        recommendation = `Under 3.5 Goals`;
-        primarySafe = `Safe: Under 3.5 Goals`;
-        strategyAnalysis = `Blockbuster Derby (${league}): Heavyweight clash with close odds. Defensive buffer (Under 3.5).`;
-      } else {
-        recommendation = `Over 1.5 Goals`;
-        primarySafe = `Safe: Over 1.5 Goals`;
-        strategyAnalysis = `Blockbuster Clash (${league}): Evenly matched titans, goals market is the winning pick (Over 1.5).`;
-      }
-    } else if (isAwayOddsFav && fAp > fHp) {
+    const homeLast2 = String(homeFormStr || '').toUpperCase().replace(/[^WDL]/g, '').slice(-2);
+    const awayLast2 = String(awayFormStr || '').toUpperCase().replace(/[^WDL]/g, '').slice(-2);
+    const bothDoubleLoss = homeLast2 === 'LL' && awayLast2 === 'LL';
+    const toughLast2 = new Set(['LD', 'LL', 'LW']);
+    const isToughForm = !bothDoubleLoss && (toughLast2.has(homeLast2) || toughLast2.has(awayLast2));
+    const clearAwayGiant = !bothDoubleLoss && !isToughForm && isAwayOddsFav && fAp >= 55 && (!hasOdds || aOdds <= 1.65);
+    const clearHomeGiant = !bothDoubleLoss && !isToughForm && isHomeOddsFav && fHp >= 55 && (!hasOdds || hOdds <= 1.65);
+    if (bothDoubleLoss) {
+      recommendation = `Under 3.5 Goals`;
+      primarySafe = `Safe: Under 3.5 Goals`;
+      strategyAnalysis = `Blockbuster Slump Guard (${league}): Both clubs come off back-to-back losses (LL vs LL) — tight Under 3.5 Goals buffer.`;
+    } else if (isToughForm) {
+      recommendation = `12 (Home or Away)`;
+      primarySafe = `Safe: 12 (Home or Away)`;
+      strategyAnalysis = `Blockbuster Tough-Form Guard (${league}): Recent LD/LL/LW form makes picking one club risky — 12 (Home or Away).`;
+    } else if (clearAwayGiant && fAp > fHp) {
       recommendation = `X2 (${away} or Draw)`;
       primarySafe = `Safe: X2 (${away} or Draw)`;
-      strategyAnalysis = `Blockbuster Clash (${league}): ${away} leads for market and model (X2 Double Chance - No blind home bias).`;
-    } else if (isHomeOddsFav && fHp > fAp) {
+      strategyAnalysis = `Blockbuster Clash (${league}): Dominant away favorite (${away} ${fAp}% @ ${aOdds}) — X2 Double Chance.`;
+    } else if (clearHomeGiant && fHp > fAp) {
       recommendation = `1X (${home} or Draw)`;
       primarySafe = `Safe: 1X (${home} or Draw)`;
-      strategyAnalysis = `Blockbuster Clash (${league}): ${home} leads for market and model (1X Double Chance).`;
+      strategyAnalysis = `Blockbuster Clash (${league}): Dominant home favorite (${home} ${fHp}% @ ${hOdds}) — 1X Double Chance.`;
+    } else if (isDefensive || isSouthAmericanCups) {
+      recommendation = `Under 3.5 Goals`;
+      primarySafe = `Safe: Under 3.5 Goals`;
+      strategyAnalysis = `Blockbuster Derby (${league}): Heavyweight clash without a dominant favorite — Under 3.5 buffer instead of picking a side.`;
     } else {
-      // Market and model name different favourites - do not guess a side.
       recommendation = `Over 1.5 Goals`;
       primarySafe = `Safe: Over 1.5 Goals`;
-      strategyAnalysis = `Blockbuster Clash (${league}): Market and model disagree on the favourite - Goals Market (Over 1.5).`;
+      strategyAnalysis = `Blockbuster Clash (${league}): Two big teams without a dominant favorite — Goals Market (Over 1.5) instead of favoring one side.`;
+    }
+  } else if (isGiantVsChallenger(home, away)) {
+    const homeLast2 = String(homeFormStr || '').toUpperCase().replace(/[^WDL]/g, '').slice(-2);
+    const awayLast2 = String(awayFormStr || '').toUpperCase().replace(/[^WDL]/g, '').slice(-2);
+    const toughLast2 = new Set(['LD', 'LL', 'LW']);
+    const isToughForm = toughLast2.has(homeLast2) || toughLast2.has(awayLast2);
+    const clearAwayGiant = !isToughForm && isAwayOddsFav && fAp >= 55 && (!hasOdds || aOdds <= 1.65);
+    const clearHomeGiant = !isToughForm && isHomeOddsFav && fHp >= 55 && (!hasOdds || hOdds <= 1.65);
+    if (clearAwayGiant && fAp > fHp) {
+      recommendation = `X2 (${away} or Draw)`;
+      primarySafe = `Safe: X2 (${away} or Draw)`;
+      strategyAnalysis = `Challenging Tier-2 Trip (${league}): Shielded ${away} with X2 Double Chance (no blind direct win).`;
+    } else if (clearHomeGiant && fHp > fAp) {
+      recommendation = `1X (${home} or Draw)`;
+      primarySafe = `Safe: 1X (${home} or Draw)`;
+      strategyAnalysis = `Challenging Tier-2 Visit (${league}): Shielded ${home} with 1X Double Chance against stubborn challenger.`;
+    } else {
+      recommendation = `Under 3.5 Goals`;
+      primarySafe = `Safe: Under 3.5 Goals`;
+      strategyAnalysis = `Challenging Matchup (${league}): Stubborn challenger vs top club — Under 3.5 Goals buffer.`;
     }
   }
 
@@ -1221,7 +913,26 @@ function determineLeagueStrategy(league, home, away, fHp, fDp, fAp, isBig, hOdds
 
   // ── 8. UNIVERSAL BASELINE ──
   else {
-    if (fHp >= 65 && !isAwayFav) {
+    const cleanH = String(homeFormStr || '').toUpperCase().replace(/[^WDL]/g, '');
+    const cleanA = String(awayFormStr || '').toUpperCase().replace(/[^WDL]/g, '');
+    const hLast2 = cleanH.slice(-2);
+    const aLast2 = cleanA.slice(-2);
+    const hasWinlessStreak =
+      (cleanH.length >= 4 && !cleanH.includes('W')) ||
+      (cleanA.length >= 4 && !cleanA.includes('W'));
+    const hasToughLast2 =
+      hLast2 === 'LL' || hLast2 === 'LW' || aLast2 === 'LL' || aLast2 === 'LW';
+    const bothWW = hLast2 === 'WW' && aLast2 === 'WW';
+    const tightMarketOdds = hasOdds && hOdds >= 2.00 && aOdds >= 2.00;
+    if (tightMarketOdds && bothWW) {
+      recommendation = `Over 1.5 Goals`;
+      primarySafe = `Safe: Over 1.5 Goals`;
+      strategyAnalysis = `Tight-Odds Form Clash: Both teams enter WW (${hOdds} vs ${aOdds}) — Over 1.5 Goals.`;
+    } else if (tightMarketOdds && (hasWinlessStreak || hasToughLast2)) {
+      recommendation = `Under 3.5 Goals`;
+      primarySafe = `Safe: Under 3.5 Goals`;
+      strategyAnalysis = `Tight-Odds Upset Shield: Volatile recent form meets close pricing (${hOdds} vs ${aOdds}) — Under 3.5 Goals covers home, draw & upset.`;
+    } else if (fHp >= 65 && !isAwayFav) {
       recommendation = `${home} to Win (1)`;
       primarySafe = `Safe: 1X (${home} or Draw)`;
       strategyAnalysis = `Clear Home Favorite (${fHp}%): Direct Win.`;
@@ -1314,7 +1025,7 @@ function determineLeagueStrategy(league, home, away, fHp, fDp, fAp, isBig, hOdds
 
   // Decision logic via League-Tailored Strategy Engine
   const { recommendation, primarySafe, strategyAnalysis } = determineLeagueStrategy(
-    league, home, away, fHp, fDp, fAp, isBig, hOdds, aOdds, h2h
+    league, home, away, fHp, fDp, fAp, isBig, hOdds, aOdds, h2h, homeFormStr, awayFormStr
   );
   
   // Only quote a price when the market actually gave us one — never invent
