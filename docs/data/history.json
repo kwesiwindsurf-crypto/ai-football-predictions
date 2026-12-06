@@ -1,5 +1,231 @@
 [
   {
+    "id": "Hamarkameratene-Sandefjord-2026-12-06",
+    "espnEventId": "401843505",
+    "homeTeam": "Hamarkameratene",
+    "awayTeam": "Sandefjord",
+    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21380.png",
+    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3279.png",
+    "league": "Norway - Eliteserien",
+    "date": "2026-12-06T18:15Z",
+    "status": "finished",
+    "statusShort": "FT",
+    "homeScore": 3,
+    "awayScore": 3,
+    "homeOdds": 2.65,
+    "drawOdds": 3.2,
+    "awayOdds": 2.7,
+    "oddsRating": -5,
+    "homeRank": null,
+    "awayRank": null,
+    "homeForm": "DLDWD",
+    "awayForm": "DDDDW",
+    "homeRecord": "8-8-13",
+    "awayRecord": "7-10-12",
+    "homePoints": 32,
+    "awayPoints": 31,
+    "h2hSummary": "Hamarkameratene won 2, Sandefjord won 1, 2 Draws of last 5 meetings. Hamarkameratene 2-2 Sandefjord (2026-07-12) | Hamarkameratene 3-1 Sandefjord (2025-11-02) | Hamarkameratene 0-2 Sandefjord (2025-04-27) | Hamarkameratene 1-1 Sandefjord (2024-09-01) | Hamarkameratene 2-1 Sandefjord (2024-06-27)",
+    "matchUrl": "https://www.espn.com/soccer/match/_/gameId/401843505/sandefjord-hamarkameratene",
+    "stats": {
+      "possessionHome": 48,
+      "possessionAway": 52,
+      "shotsHome": 14,
+      "shotsAway": 12,
+      "shotsOnTargetHome": 6,
+      "shotsOnTargetAway": 4,
+      "cornersHome": 5,
+      "cornersAway": 3,
+      "foulsHome": 13,
+      "foulsAway": 16,
+      "yellowCardsHome": 0,
+      "yellowCardsAway": 0,
+      "redCardsHome": 0,
+      "redCardsAway": 0,
+      "savesHome": 0,
+      "savesAway": 0,
+      "offsidesHome": 0,
+      "offsidesAway": 0,
+      "accuratePassesHome": 0,
+      "accuratePassesAway": 0,
+      "totalPassesHome": 0,
+      "totalPassesAway": 0,
+      "passAccuracyHome": 0,
+      "passAccuracyAway": 0,
+      "tacklesHome": 0,
+      "tacklesAway": 0,
+      "interceptionsHome": 0,
+      "interceptionsAway": 0
+    },
+    "events": [
+      {
+        "type": "Goal",
+        "clock": "17'",
+        "team": "away",
+        "player": "Oscar Kapskarmo",
+        "playerIn": "Oscar Kapskarmo",
+        "playerOut": null,
+        "scoringPlay": true,
+        "redCard": false,
+        "yellowCard": false,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Goal",
+        "clock": "23'",
+        "team": "home",
+        "player": "Snorre Nilsen",
+        "playerIn": "Snorre Nilsen",
+        "playerOut": null,
+        "scoringPlay": true,
+        "redCard": false,
+        "yellowCard": false,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Goal",
+        "clock": "39'",
+        "team": "away",
+        "player": "Fredrik Pedersen",
+        "playerIn": "Fredrik Pedersen",
+        "playerOut": null,
+        "scoringPlay": true,
+        "redCard": false,
+        "yellowCard": false,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Yellow Card",
+        "clock": "45'+2'",
+        "team": "away",
+        "player": "Rasmus Holten",
+        "playerIn": "Rasmus Holten",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Goal",
+        "clock": "62'",
+        "team": "home",
+        "player": "Aksel Potur",
+        "playerIn": "Aksel Potur",
+        "playerOut": null,
+        "scoringPlay": true,
+        "redCard": false,
+        "yellowCard": false,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Goal",
+        "clock": "65'",
+        "team": "home",
+        "player": "Henrik Udahl",
+        "playerIn": "Henrik Udahl",
+        "playerOut": null,
+        "scoringPlay": true,
+        "redCard": false,
+        "yellowCard": false,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Yellow Card",
+        "clock": "70'",
+        "team": "away",
+        "player": "Martin Hellan",
+        "playerIn": "Martin Hellan",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Yellow Card",
+        "clock": "76'",
+        "team": "away",
+        "player": "Edvard Pettersen",
+        "playerIn": "Edvard Pettersen",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Yellow Card",
+        "clock": "81'",
+        "team": "home",
+        "player": "Luc Mares",
+        "playerIn": "Luc Mares",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Yellow Card",
+        "clock": "87'",
+        "team": "home",
+        "player": "João Barros",
+        "playerIn": "João Barros",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Goal",
+        "clock": "88'",
+        "team": "away",
+        "player": "Jakob Nielsen",
+        "playerIn": "Jakob Nielsen",
+        "playerOut": null,
+        "scoringPlay": true,
+        "redCard": false,
+        "yellowCard": false,
+        "penalty": false,
+        "ownGoal": false
+      }
+    ],
+    "venue": "Briskeby Stadion, Hamar",
+    "venueName": "Briskeby Stadion",
+    "venueCity": "Hamar",
+    "attendance": null,
+    "seriesSummary": null,
+    "referee": null,
+    "prediction": {
+      "homeWinProbability": 37,
+      "drawProbability": 31,
+      "awayWinProbability": 32,
+      "oddsRating": -5,
+      "h2hSummary": "Hamarkameratene won 2, Sandefjord won 1, 2 Draws of last 5 meetings. Hamarkameratene 2-2 Sandefjord (2026-07-12) | Hamarkameratene 3-1 Sandefjord (2025-11-02) | Hamarkameratene 0-2 Sandefjord (2025-04-27) | Hamarkameratene 1-1 Sandefjord (2024-09-01) | Hamarkameratene 2-1 Sandefjord (2024-06-27)",
+      "recommendation": "Over 1.5 Goals",
+      "analysis": "Goal-Fest League Strategy: Reliable Over 1.5 Goals.\nHomeForm: 33%, AwayForm: 40%, BigGame: false\nOddsSource: market",
+      "oddsSource": "market",
+      "stakingOptions": [
+        "Safe: Over 1.5 Goals",
+        "Value: Hamarkameratene Draw No Bet (2.17)",
+        "Risky: Hamarkameratene to WIN by 2+ Goals",
+        "BTTS: Both Teams To Score - Yes",
+        "Alternative: Under 2.5 Goals"
+      ]
+    }
+  },
+  {
     "id": "Estoril-Vitória-de-Guimaraes-2026-12-06",
     "espnEventId": "401885381",
     "homeTeam": "Estoril",
@@ -158,7 +384,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Getafe-Valencia-2026-12-06",
@@ -345,7 +573,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Ceuta-Albacete-2026-12-06",
@@ -506,7 +736,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Sporting-Gijón-Granada-2026-12-06",
@@ -680,7 +912,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "PAOK-Volos-NFC-2026-12-06",
@@ -893,6 +1127,156 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
+    },
+    "homeScorers": [],
+    "awayScorers": []
+  },
+  {
+    "id": "Plymouth-Parkway-Barnet-2026-12-06",
+    "espnEventId": "401933815",
+    "homeTeam": "Plymouth Parkway",
+    "awayTeam": "Barnet",
+    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/132948.png",
+    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/280.png",
+    "league": "England - FA Cup",
+    "date": "2026-12-06T17:30Z",
+    "status": "finished",
+    "statusShort": "AET",
+    "homeScore": 0,
+    "awayScore": 1,
+    "homeOdds": 7.5,
+    "drawOdds": 4.9,
+    "awayOdds": 1.42,
+    "oddsRating": 35,
+    "homeRank": null,
+    "awayRank": null,
+    "homeForm": "LWWWW",
+    "awayForm": "WWLDW",
+    "homeRecord": null,
+    "awayRecord": null,
+    "homePoints": 0,
+    "awayPoints": 0,
+    "h2hSummary": null,
+    "matchUrl": "https://www.espn.com/soccer/match/_/gameId/401933815/barnet-plymouth-parkway",
+    "stats": {
+      "possessionHome": 25.5,
+      "possessionAway": 74.5,
+      "shotsHome": 6,
+      "shotsAway": 30,
+      "shotsOnTargetHome": 0,
+      "shotsOnTargetAway": 6,
+      "cornersHome": 2,
+      "cornersAway": 20,
+      "foulsHome": 24,
+      "foulsAway": 10,
+      "yellowCardsHome": 0,
+      "yellowCardsAway": 0,
+      "redCardsHome": 0,
+      "redCardsAway": 0,
+      "savesHome": 0,
+      "savesAway": 0,
+      "offsidesHome": 0,
+      "offsidesAway": 0,
+      "accuratePassesHome": 0,
+      "accuratePassesAway": 0,
+      "totalPassesHome": 0,
+      "totalPassesAway": 0,
+      "passAccuracyHome": 0,
+      "passAccuracyAway": 0,
+      "tacklesHome": 0,
+      "tacklesAway": 0,
+      "interceptionsHome": 0,
+      "interceptionsAway": 0
+    },
+    "events": [
+      {
+        "type": "Yellow Card",
+        "clock": "46'",
+        "team": "home",
+        "player": "Michael Williams",
+        "playerIn": "Michael Williams",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Yellow Card",
+        "clock": "87'",
+        "team": "home",
+        "player": "Ed Palmer",
+        "playerIn": "Ed Palmer",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Goal",
+        "clock": "112'",
+        "team": "away",
+        "player": "Charlie Lakin",
+        "playerIn": "Charlie Lakin",
+        "playerOut": null,
+        "scoringPlay": true,
+        "redCard": false,
+        "yellowCard": false,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Yellow Card",
+        "clock": "114'",
+        "team": "home",
+        "player": "Toby Down",
+        "playerIn": "Toby Down",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Yellow Card",
+        "clock": "118'",
+        "team": "home",
+        "player": "Callum Hall",
+        "playerIn": "Callum Hall",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      }
+    ],
+    "venue": "Manadon Sports Hub, Plymouth",
+    "venueName": "Manadon Sports Hub",
+    "venueCity": "Plymouth",
+    "attendance": null,
+    "seriesSummary": null,
+    "referee": null,
+    "prediction": {
+      "homeWinProbability": 22,
+      "drawProbability": 21,
+      "awayWinProbability": 57,
+      "oddsRating": 35,
+      "h2hSummary": null,
+      "recommendation": "X2 (Barnet or Draw)",
+      "analysis": "Domestic Cup Strategy: Away Double Chance (X2 78%).\nHomeForm: 100%, AwayForm: 53%, BigGame: false\nOddsSource: market",
+      "oddsSource": "market",
+      "stakingOptions": [
+        "Safe: X2 (Barnet or Draw)",
+        "Value: Barnet Draw No Bet (1.3)",
+        "Risky: Barnet to WIN by 2+ Goals",
+        "BTTS: Both Teams To Score - Yes",
+        "Alternative: Over 2.5 Total Goals"
+      ]
     }
   },
   {
@@ -1054,7 +1438,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "AC-Horsens-F.C.-København-2026-12-06",
@@ -1267,7 +1653,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Charlotte-FC-FC-Cincinnati-2026-12-06",
@@ -1454,7 +1842,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Deportivo-Mixco-Deportivo-San-Pedro-2026-12-06",
@@ -1547,7 +1937,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Tottenham-Hotspur-Arsenal-2026-12-06",
@@ -1685,11 +2077,11 @@
       "awayWinProbability": 51,
       "oddsRating": 24,
       "h2hSummary": "Tottenham Hotspur won 1, Arsenal won 4 of last 5 meetings. Tottenham Hotspur 1-4 Arsenal (2026-02-22) | Tottenham Hotspur 1-4 Arsenal (2025-11-23) | Tottenham Hotspur 1-0 Arsenal (2025-07-31) | Tottenham Hotspur 1-2 Arsenal (2025-01-15) | Tottenham Hotspur 0-1 Arsenal (2024-09-15)",
-      "recommendation": "12 (Home or Away)",
-      "analysis": "Blockbuster Tough-Form Guard (England - Premier League): Recent LD/LL/LW form makes picking one club risky — 12 (Home or Away).\nHomeForm: 67%, AwayForm: 47%, BigGame: true\nOddsSource: market",
+      "recommendation": "X2 (Arsenal or Draw)",
+      "analysis": "Blockbuster Clash (England - Premier League): Arsenal leads for market and model (X2 Double Chance - No blind home bias).\nHomeForm: 53%, AwayForm: 33%, BigGame: true\nOddsSource: market",
       "oddsSource": "market",
       "stakingOptions": [
-        "Safe: 12 (Home or Away)",
+        "Safe: X2 (Arsenal or Draw)",
         "Value: Arsenal Draw No Bet (1.53)",
         "Goals: Over 1.5 Total Goals",
         "BTTS: Both Teams To Score - Yes",
@@ -1934,7 +2326,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Krasnodar-Rubin-Kazan-2026-12-06",
@@ -2082,7 +2476,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Hellas-Verona-Palermo-2026-12-06",
@@ -2295,7 +2691,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Stade-Rennais-Brest-2026-12-06",
@@ -2508,7 +2906,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Trabzonspor-Çorum-FK-2026-12-06",
@@ -2656,7 +3056,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "OFI-Crete-Iraklis-2026-12-06",
@@ -2791,7 +3193,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "SK-Sturm-Graz-Austria-Vienna-2026-12-06",
@@ -2884,7 +3288,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "KFUM-Oslo-Fredrikstad-2026-12-06",
@@ -3058,7 +3464,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Kristiansund-BK-Lillestrom-2026-12-06",
@@ -3245,7 +3653,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Tromso-IK-Start-2026-12-06",
@@ -3445,7 +3855,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Kongsvinger-Stabaek-2026-12-06",
@@ -3593,7 +4005,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Colombe-Sportiv-Du-Dja-Et-Lobo-Simba-SC-2026-12-06",
@@ -3728,7 +4142,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Horoya-Pyramids-FC-2026-12-06",
@@ -3876,7 +4292,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Wiliete-SC-Petro-de-Luanda-2026-12-06",
@@ -4050,7 +4468,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "ASKO-Kara-Al-Ahly-2026-12-06",
@@ -4224,7 +4644,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Réal-Bamako-Club-Sportif-Sfaxien-2026-12-06",
@@ -4424,7 +4846,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "FC-Den-Bosch-Jong-Ajax-2026-12-06",
@@ -4611,7 +5035,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "NAC-Breda-FC-Volendam-2026-12-06",
@@ -4746,7 +5172,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Estrela-Gil-Vicente-2026-12-06",
@@ -4907,7 +5335,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Rio-Ave-Casa-Pia-2026-12-06",
@@ -5120,7 +5550,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Panathinaikos-Aris-2026-12-06",
@@ -5268,7 +5700,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Crewe-Alexandra-Plymouth-Argyle-2026-12-06",
@@ -5546,7 +5980,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Athletic-Club-Real-Madrid-2026-12-06",
@@ -5785,7 +6221,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Castellón-Almería-2026-12-06",
@@ -5985,7 +6423,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Brøndby-IF-Odense-Boldklub-2026-12-06",
@@ -6185,7 +6625,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Universidad-de-Concepción-Universidad-Católica-2026-12-06",
@@ -6359,7 +6801,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "AFC-Fylde-Luton-Town-2026-12-06",
@@ -6559,7 +7003,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Schalke-04-Borussia-Dortmund-2026-12-06",
@@ -6707,7 +7153,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Everton-Fulham-2026-12-06",
@@ -6866,16 +7314,16 @@
     "seriesSummary": null,
     "referee": null,
     "prediction": {
-      "homeWinProbability": 46,
+      "homeWinProbability": 45,
       "drawProbability": 30,
-      "awayWinProbability": 24,
-      "oddsRating": -22,
+      "awayWinProbability": 25,
+      "oddsRating": -20,
       "h2hSummary": "Everton won 3, 2 Draws of last 5 meetings. Everton 2-1 Fulham (2026-02-07) | Everton 2-0 Fulham (2025-11-08) | Everton 3-1 Fulham (2025-05-10) | Everton 1-1 Fulham (2024-10-26) | Everton 0-0 Fulham (2024-01-30)",
-      "recommendation": "Under 3.5 Goals",
-      "analysis": "Tight-Odds Upset Shield: Volatile recent form meets close pricing (2.25 vs 3.35) — Under 3.5 Goals covers home, draw & upset.\nHomeForm: 47%, AwayForm: 27%, BigGame: false\nOddsSource: market",
+      "recommendation": "1X (Everton or Draw)",
+      "analysis": "Home Compound Edge (1X 75%): Covered.\nHomeForm: 33%, AwayForm: 27%, BigGame: false\nOddsSource: market",
       "oddsSource": "market",
       "stakingOptions": [
-        "Safe: Under 3.5 Goals",
+        "Safe: 1X (Everton or Draw)",
         "Value: Everton Draw No Bet (1.84)",
         "Risky: Everton to WIN by 2+ Goals",
         "BTTS: Both Teams To Score - Yes",
@@ -7055,7 +7503,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Lazio-Atalanta-2026-12-06",
@@ -7268,7 +7718,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Cremonese-Catanzaro-2026-12-06",
@@ -7442,7 +7894,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "US-Avellino-Sudtirol-2026-12-06",
@@ -7616,7 +8070,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Troyes-Lyon-2026-12-06",
@@ -7777,7 +8233,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Asteras-Tripoli-Kifisia-2026-12-06",
@@ -7977,7 +8435,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Spartak-Moscow-Dinamo-Moscow-2026-12-06",
@@ -8242,7 +8702,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "NorthEast-United-FC-Chennaiyin-FC-2026-12-06",
@@ -8442,7 +8904,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Ajax-Amsterdam-FC-Utrecht-2026-12-06",
