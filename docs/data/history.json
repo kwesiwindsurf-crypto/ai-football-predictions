@@ -1,5 +1,2113 @@
 [
   {
+    "id": "Genoa-Torino-2026-12-06",
+    "espnEventId": "401875017",
+    "homeTeam": "Genoa",
+    "awayTeam": "Torino",
+    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3263.png",
+    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/239.png",
+    "league": "Italy - Serie A",
+    "date": "2026-12-06T11:30Z",
+    "status": "finished",
+    "statusShort": "FT",
+    "homeScore": 2,
+    "awayScore": 2,
+    "homeOdds": 2.25,
+    "drawOdds": 3,
+    "awayOdds": 3.35,
+    "oddsRating": -15,
+    "homeRank": null,
+    "awayRank": null,
+    "homeForm": "DLLWL",
+    "awayForm": "DLLDL",
+    "homeRecord": "5-2-7",
+    "awayRecord": "4-3-7",
+    "homePoints": 17,
+    "awayPoints": 15,
+    "h2hSummary": "Genoa won 1, Torino won 1, 3 Draws of last 5 meetings. Genoa 3-0 Torino (2026-02-22) | Genoa 1-2 Torino (2025-10-26) | Genoa 1-1 Torino (2025-02-08) | Genoa 0-0 Torino (2024-12-07) | Genoa 0-0 Torino (2024-01-13)",
+    "matchUrl": "https://www.espn.com/soccer/match/_/gameId/401875017/torino-genoa",
+    "stats": {
+      "possessionHome": 53.2,
+      "possessionAway": 46.8,
+      "shotsHome": 12,
+      "shotsAway": 15,
+      "shotsOnTargetHome": 3,
+      "shotsOnTargetAway": 4,
+      "cornersHome": 5,
+      "cornersAway": 2,
+      "foulsHome": 13,
+      "foulsAway": 12,
+      "yellowCardsHome": 0,
+      "yellowCardsAway": 0,
+      "redCardsHome": 0,
+      "redCardsAway": 0,
+      "savesHome": 0,
+      "savesAway": 0,
+      "offsidesHome": 0,
+      "offsidesAway": 0,
+      "accuratePassesHome": 0,
+      "accuratePassesAway": 0,
+      "totalPassesHome": 0,
+      "totalPassesAway": 0,
+      "passAccuracyHome": 0,
+      "passAccuracyAway": 0,
+      "tacklesHome": 0,
+      "tacklesAway": 0,
+      "interceptionsHome": 0,
+      "interceptionsAway": 0
+    },
+    "events": [
+      {
+        "type": "Goal - Header",
+        "clock": "13'",
+        "team": "away",
+        "player": "Cesare Casadei",
+        "playerIn": "Cesare Casadei",
+        "playerOut": null,
+        "scoringPlay": true,
+        "redCard": false,
+        "yellowCard": false,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Yellow Card",
+        "clock": "18'",
+        "team": "away",
+        "player": "Rolando Mandragora",
+        "playerIn": "Rolando Mandragora",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Yellow Card",
+        "clock": "34'",
+        "team": "away",
+        "player": "Gvidas Gineitis",
+        "playerIn": "Gvidas Gineitis",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Goal - Free-kick",
+        "clock": "35'",
+        "team": "home",
+        "player": "Hamed Traoré",
+        "playerIn": "Hamed Traoré",
+        "playerOut": null,
+        "scoringPlay": true,
+        "redCard": false,
+        "yellowCard": false,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Goal",
+        "clock": "61'",
+        "team": "home",
+        "player": "Junior Messias",
+        "playerIn": "Junior Messias",
+        "playerOut": null,
+        "scoringPlay": true,
+        "redCard": false,
+        "yellowCard": false,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Yellow Card",
+        "clock": "68'",
+        "team": "away",
+        "player": "Gaetano Oristanio",
+        "playerIn": "Gaetano Oristanio",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Goal",
+        "clock": "89'",
+        "team": "away",
+        "player": "Pietro Pellegri",
+        "playerIn": "Pietro Pellegri",
+        "playerOut": null,
+        "scoringPlay": true,
+        "redCard": false,
+        "yellowCard": false,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Yellow Card",
+        "clock": "90'+1'",
+        "team": "home",
+        "player": "Lorenzo Venturino",
+        "playerIn": "Lorenzo Venturino",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      }
+    ],
+    "venue": "Stadio Luigi Ferraris, Genova",
+    "venueName": "Stadio Luigi Ferraris",
+    "venueCity": "Genova",
+    "attendance": null,
+    "seriesSummary": null,
+    "referee": null,
+    "prediction": {
+      "homeWinProbability": 41,
+      "drawProbability": 33,
+      "awayWinProbability": 26,
+      "oddsRating": -15,
+      "h2hSummary": "Genoa won 1, Torino won 1, 3 Draws of last 5 meetings. Genoa 3-0 Torino (2026-02-22) | Genoa 1-2 Torino (2025-10-26) | Genoa 1-1 Torino (2025-02-08) | Genoa 0-0 Torino (2024-12-07) | Genoa 0-0 Torino (2024-01-13)",
+      "recommendation": "1X (Genoa or Draw)",
+      "analysis": "Home Fortress League: 1X Home Shield (74% Win/Draw).\nHomeForm: 40%, AwayForm: 7%, BigGame: false\nOddsSource: market",
+      "oddsSource": "market",
+      "stakingOptions": [
+        "Safe: 1X (Genoa or Draw)",
+        "Value: Genoa Draw No Bet (1.84)",
+        "Risky: Genoa to WIN by 2+ Goals",
+        "BTTS: Both Teams To Score - Yes",
+        "Alternative: Under 2.5 Goals"
+      ]
+    }
+  },
+  {
+    "id": "Fakel-Voronezh-Rostov-2026-12-06",
+    "espnEventId": "401879784",
+    "homeTeam": "Fakel Voronezh",
+    "awayTeam": "Rostov",
+    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21539.png",
+    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3852.png",
+    "league": "Russia - Premier League",
+    "date": "2026-12-06T11:30Z",
+    "status": "finished",
+    "statusShort": "FT",
+    "homeScore": 2,
+    "awayScore": 2,
+    "homeOdds": null,
+    "drawOdds": null,
+    "awayOdds": null,
+    "oddsRating": 40,
+    "homeRank": null,
+    "awayRank": null,
+    "homeForm": "DDWLL",
+    "awayForm": "DDWDW",
+    "homeRecord": "2-5-10",
+    "awayRecord": "6-6-5",
+    "homePoints": 11,
+    "awayPoints": 24,
+    "h2hSummary": "Rostov won 5 of last 5 meetings. Fakel Voronezh 1-3 Rostov (2026-09-05) | Fakel Voronezh 0-2 Rostov (2025-04-20) | Fakel Voronezh 1-4 Rostov (2024-09-01) | Fakel Voronezh 0-1 Rostov (2024-04-14) | Fakel Voronezh 1-2 Rostov (2023-07-23)",
+    "matchUrl": "https://www.espn.com/soccer/match/_/gameId/401879784/rostov-fakel-voronezh",
+    "stats": {
+      "possessionHome": 55.1,
+      "possessionAway": 44.9,
+      "shotsHome": 15,
+      "shotsAway": 15,
+      "shotsOnTargetHome": 3,
+      "shotsOnTargetAway": 8,
+      "cornersHome": 4,
+      "cornersAway": 3,
+      "foulsHome": 15,
+      "foulsAway": 11,
+      "yellowCardsHome": 0,
+      "yellowCardsAway": 0,
+      "redCardsHome": 0,
+      "redCardsAway": 0,
+      "savesHome": 0,
+      "savesAway": 0,
+      "offsidesHome": 0,
+      "offsidesAway": 0,
+      "accuratePassesHome": 0,
+      "accuratePassesAway": 0,
+      "totalPassesHome": 0,
+      "totalPassesAway": 0,
+      "passAccuracyHome": 0,
+      "passAccuracyAway": 0,
+      "tacklesHome": 0,
+      "tacklesAway": 0,
+      "interceptionsHome": 0,
+      "interceptionsAway": 0
+    },
+    "events": [
+      {
+        "type": "Goal",
+        "clock": "4'",
+        "team": "home",
+        "player": "Nikolay Giorgobiani",
+        "playerIn": "Nikolay Giorgobiani",
+        "playerOut": null,
+        "scoringPlay": true,
+        "redCard": false,
+        "yellowCard": false,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Yellow Card",
+        "clock": "7'",
+        "team": "away",
+        "player": "Oumar Sako",
+        "playerIn": "Oumar Sako",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Red Card",
+        "clock": "16'",
+        "team": "away",
+        "player": "Oumar Sako",
+        "playerIn": "Oumar Sako",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": true,
+        "yellowCard": false,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Yellow Card",
+        "clock": "36'",
+        "team": "away",
+        "player": "Danila Prokhin",
+        "playerIn": "Danila Prokhin",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Yellow Card",
+        "clock": "36'",
+        "team": "away",
+        "player": "Unknown",
+        "playerIn": null,
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Goal",
+        "clock": "39'",
+        "team": "away",
+        "player": "Olakunle Olusegun",
+        "playerIn": "Olakunle Olusegun",
+        "playerOut": null,
+        "scoringPlay": true,
+        "redCard": false,
+        "yellowCard": false,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Yellow Card",
+        "clock": "54'",
+        "team": "home",
+        "player": "Houdaifa El Mhassani",
+        "playerIn": "Houdaifa El Mhassani",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Yellow Card",
+        "clock": "55'",
+        "team": "home",
+        "player": "Butta Magomedov",
+        "playerIn": "Butta Magomedov",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Yellow Card",
+        "clock": "61'",
+        "team": "home",
+        "player": "Albert Gabaraev",
+        "playerIn": "Albert Gabaraev",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Goal",
+        "clock": "62'",
+        "team": "away",
+        "player": "Olakunle Olusegun",
+        "playerIn": "Olakunle Olusegun",
+        "playerOut": null,
+        "scoringPlay": true,
+        "redCard": false,
+        "yellowCard": false,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Yellow Card",
+        "clock": "76'",
+        "team": "home",
+        "player": "Darko Todorovic",
+        "playerIn": "Darko Todorovic",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Yellow Card",
+        "clock": "76'",
+        "team": "away",
+        "player": "Alexey Mironov",
+        "playerIn": "Alexey Mironov",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Goal",
+        "clock": "82'",
+        "team": "home",
+        "player": "Ravil Netfullin",
+        "playerIn": "Ravil Netfullin",
+        "playerOut": null,
+        "scoringPlay": true,
+        "redCard": false,
+        "yellowCard": false,
+        "penalty": false,
+        "ownGoal": false
+      }
+    ],
+    "venue": "Stadion Fakel, Voronezh",
+    "venueName": "Stadion Fakel",
+    "venueCity": "Voronezh",
+    "attendance": null,
+    "seriesSummary": null,
+    "referee": null,
+    "prediction": {
+      "homeWinProbability": 22,
+      "drawProbability": 16,
+      "awayWinProbability": 62,
+      "oddsRating": 40,
+      "h2hSummary": "Rostov won 5 of last 5 meetings. Fakel Voronezh 1-3 Rostov (2026-09-05) | Fakel Voronezh 0-2 Rostov (2025-04-20) | Fakel Voronezh 1-4 Rostov (2024-09-01) | Fakel Voronezh 0-1 Rostov (2024-04-14) | Fakel Voronezh 1-2 Rostov (2023-07-23)",
+      "recommendation": "Rostov to Win (2)",
+      "analysis": "Defensive League: Heavy Away Dominance (62%).\nHomeForm: 27%, AwayForm: 73%, BigGame: false\nOddsSource: season-rates (record+record)",
+      "oddsSource": "season-rates (record+record)",
+      "stakingOptions": [
+        "Safe: X2 (Rostov or Draw)",
+        "Value: Rostov Draw No Bet",
+        "Risky: Rostov to WIN by 2+ Goals",
+        "BTTS: Both Teams To Score - Yes",
+        "Alternative: Over 2.5 Total Goals"
+      ]
+    }
+  },
+  {
+    "id": "Kerala-Blasters-FC-Churchill-Brothers-2026-12-06",
+    "espnEventId": "401925397",
+    "homeTeam": "Kerala Blasters FC",
+    "awayTeam": "Churchill Brothers",
+    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/17997.png",
+    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/8896.png",
+    "league": "Indian Super League",
+    "date": "2026-12-06T11:30Z",
+    "status": "finished",
+    "statusShort": "FT",
+    "homeScore": 4,
+    "awayScore": 1,
+    "homeOdds": 1.57,
+    "drawOdds": 3.9,
+    "awayOdds": 4.8,
+    "oddsRating": -35,
+    "homeRank": null,
+    "awayRank": null,
+    "homeForm": "WWDDL",
+    "awayForm": "LWLLL",
+    "homeRecord": "3-2-1",
+    "awayRecord": "2-0-5",
+    "homePoints": 11,
+    "awayPoints": 6,
+    "h2hSummary": null,
+    "matchUrl": "https://www.espn.com/soccer/match/_/gameId/401925397/churchill-brothers-kerala-blasters-fc",
+    "stats": {
+      "possessionHome": 48.3,
+      "possessionAway": 51.7,
+      "shotsHome": 16,
+      "shotsAway": 16,
+      "shotsOnTargetHome": 9,
+      "shotsOnTargetAway": 3,
+      "cornersHome": 7,
+      "cornersAway": 6,
+      "foulsHome": 13,
+      "foulsAway": 5,
+      "yellowCardsHome": 0,
+      "yellowCardsAway": 0,
+      "redCardsHome": 0,
+      "redCardsAway": 0,
+      "savesHome": 0,
+      "savesAway": 0,
+      "offsidesHome": 0,
+      "offsidesAway": 0,
+      "accuratePassesHome": 0,
+      "accuratePassesAway": 0,
+      "totalPassesHome": 0,
+      "totalPassesAway": 0,
+      "passAccuracyHome": 0,
+      "passAccuracyAway": 0,
+      "tacklesHome": 0,
+      "tacklesAway": 0,
+      "interceptionsHome": 0,
+      "interceptionsAway": 0
+    },
+    "events": [
+      {
+        "type": "Goal",
+        "clock": "10'",
+        "team": "home",
+        "player": "Nebojsa Kosovic",
+        "playerIn": "Nebojsa Kosovic",
+        "playerOut": null,
+        "scoringPlay": true,
+        "redCard": false,
+        "yellowCard": false,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Goal",
+        "clock": "24'",
+        "team": "home",
+        "player": "Mohammed Sanan K",
+        "playerIn": "Mohammed Sanan K",
+        "playerOut": null,
+        "scoringPlay": true,
+        "redCard": false,
+        "yellowCard": false,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Yellow Card",
+        "clock": "59'",
+        "team": "home",
+        "player": "Jaganath Jayan",
+        "playerIn": "Jaganath Jayan",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Goal",
+        "clock": "63'",
+        "team": "away",
+        "player": "Gaurav Bora",
+        "playerIn": "Gaurav Bora",
+        "playerOut": null,
+        "scoringPlay": true,
+        "redCard": false,
+        "yellowCard": false,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Yellow Card",
+        "clock": "65'",
+        "team": "home",
+        "player": "Freddy Lallawmawma",
+        "playerIn": "Freddy Lallawmawma",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Yellow Card",
+        "clock": "79'",
+        "team": "away",
+        "player": "Sebastián Gutiérrez",
+        "playerIn": "Sebastián Gutiérrez",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Goal",
+        "clock": "89'",
+        "team": "home",
+        "player": "Fallou Ndiaye",
+        "playerIn": "Fallou Ndiaye",
+        "playerOut": null,
+        "scoringPlay": true,
+        "redCard": false,
+        "yellowCard": false,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Goal",
+        "clock": "90'+6'",
+        "team": "home",
+        "player": "Momo Yansane",
+        "playerIn": "Momo Yansane",
+        "playerOut": null,
+        "scoringPlay": true,
+        "redCard": false,
+        "yellowCard": false,
+        "penalty": false,
+        "ownGoal": false
+      }
+    ],
+    "venue": "Jawaharlal Nehru Stadium (Kochi), Kochi",
+    "venueName": "Jawaharlal Nehru Stadium (Kochi)",
+    "venueCity": "Kochi",
+    "attendance": null,
+    "seriesSummary": null,
+    "referee": null,
+    "prediction": {
+      "homeWinProbability": 56,
+      "drawProbability": 23,
+      "awayWinProbability": 21,
+      "oddsRating": -35,
+      "h2hSummary": null,
+      "recommendation": "1X (Kerala Blasters FC or Draw)",
+      "analysis": "Home Compound Edge (1X 79%): Covered.\nHomeForm: 53%, AwayForm: 20%, BigGame: false\nOddsSource: market",
+      "oddsSource": "market",
+      "stakingOptions": [
+        "Safe: 1X (Kerala Blasters FC or Draw)",
+        "Value: Kerala Blasters FC Draw No Bet (1.3)",
+        "Risky: Kerala Blasters FC to WIN by 2+ Goals",
+        "BTTS: Both Teams To Score - Yes",
+        "Alternative: Over 2.5 Total Goals"
+      ]
+    }
+  },
+  {
+    "id": "Heerenveen-SC-Cambuur-2026-12-06",
+    "espnEventId": "401875524",
+    "homeTeam": "Heerenveen",
+    "awayTeam": "SC Cambuur",
+    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/146.png",
+    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3736.png",
+    "league": "Netherlands - Eredivisie",
+    "date": "2026-12-06T11:15Z",
+    "status": "finished",
+    "statusShort": "FT",
+    "homeScore": 2,
+    "awayScore": 1,
+    "homeOdds": 1.59,
+    "drawOdds": 4.5,
+    "awayOdds": 4.8,
+    "oddsRating": -42,
+    "homeRank": null,
+    "awayRank": null,
+    "homeForm": "WWWWW",
+    "awayForm": "LWDWL",
+    "homeRecord": "9-3-3",
+    "awayRecord": "5-4-6",
+    "homePoints": 30,
+    "awayPoints": 19,
+    "h2hSummary": "Heerenveen won 4, 1 Draw of last 5 meetings. Heerenveen 2-1 SC Cambuur (2023-02-19) | Heerenveen 2-1 SC Cambuur (2022-11-13) | Heerenveen 3-3 SC Cambuur (2022-05-01) | Heerenveen 2-1 SC Cambuur (2021-12-19) | Heerenveen 1-0 SC Cambuur (2016-01-31)",
+    "matchUrl": "https://www.espn.com/soccer/match/_/gameId/401875524/sc-cambuur-heerenveen",
+    "stats": {
+      "possessionHome": 54.2,
+      "possessionAway": 45.8,
+      "shotsHome": 19,
+      "shotsAway": 16,
+      "shotsOnTargetHome": 8,
+      "shotsOnTargetAway": 4,
+      "cornersHome": 8,
+      "cornersAway": 9,
+      "foulsHome": 13,
+      "foulsAway": 12,
+      "yellowCardsHome": 0,
+      "yellowCardsAway": 0,
+      "redCardsHome": 0,
+      "redCardsAway": 0,
+      "savesHome": 0,
+      "savesAway": 0,
+      "offsidesHome": 0,
+      "offsidesAway": 0,
+      "accuratePassesHome": 0,
+      "accuratePassesAway": 0,
+      "totalPassesHome": 0,
+      "totalPassesAway": 0,
+      "passAccuracyHome": 0,
+      "passAccuracyAway": 0,
+      "tacklesHome": 0,
+      "tacklesAway": 0,
+      "interceptionsHome": 0,
+      "interceptionsAway": 0
+    },
+    "events": [
+      {
+        "type": "Yellow Card",
+        "clock": "13'",
+        "team": "away",
+        "player": "Mathieu Maertens",
+        "playerIn": "Mathieu Maertens",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Yellow Card",
+        "clock": "35'",
+        "team": "home",
+        "player": "Vasilios Zagaritis",
+        "playerIn": "Vasilios Zagaritis",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Goal",
+        "clock": "54'",
+        "team": "away",
+        "player": "Rafik El Arguioui",
+        "playerIn": "Rafik El Arguioui",
+        "playerOut": null,
+        "scoringPlay": true,
+        "redCard": false,
+        "yellowCard": false,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Yellow Card",
+        "clock": "78'",
+        "team": "away",
+        "player": "Jason Ceka",
+        "playerIn": "Jason Ceka",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Yellow Card",
+        "clock": "79'",
+        "team": "away",
+        "player": "Devid Eugene Bouah",
+        "playerIn": "Devid Eugene Bouah",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Goal",
+        "clock": "79'",
+        "team": "home",
+        "player": "Dylan Vente",
+        "playerIn": "Dylan Vente",
+        "playerOut": null,
+        "scoringPlay": true,
+        "redCard": false,
+        "yellowCard": false,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Goal",
+        "clock": "82'",
+        "team": "home",
+        "player": "Maxence Rivera",
+        "playerIn": "Maxence Rivera",
+        "playerOut": null,
+        "scoringPlay": true,
+        "redCard": false,
+        "yellowCard": false,
+        "penalty": false,
+        "ownGoal": false
+      }
+    ],
+    "venue": "Abe Lenstra Stadion, Heerenveen",
+    "venueName": "Abe Lenstra Stadion",
+    "venueCity": "Heerenveen",
+    "attendance": null,
+    "seriesSummary": null,
+    "referee": null,
+    "prediction": {
+      "homeWinProbability": 60,
+      "drawProbability": 22,
+      "awayWinProbability": 18,
+      "oddsRating": -42,
+      "h2hSummary": "Heerenveen won 4, 1 Draw of last 5 meetings. Heerenveen 2-1 SC Cambuur (2023-02-19) | Heerenveen 2-1 SC Cambuur (2022-11-13) | Heerenveen 3-3 SC Cambuur (2022-05-01) | Heerenveen 2-1 SC Cambuur (2021-12-19) | Heerenveen 1-0 SC Cambuur (2016-01-31)",
+      "recommendation": "Over 1.5 Goals",
+      "analysis": "Goal-Fest League Strategy: Reliable Over 1.5 Goals.\nHomeForm: 100%, AwayForm: 67%, BigGame: false\nOddsSource: market",
+      "oddsSource": "market",
+      "stakingOptions": [
+        "Safe: Over 1.5 Goals",
+        "Value: Heerenveen Draw No Bet (1.3)",
+        "Risky: Heerenveen to WIN by 2+ Goals",
+        "BTTS: Both Teams To Score - Yes",
+        "Alternative: Over 2.5 Total Goals"
+      ]
+    }
+  },
+  {
+    "id": "Erzurum-BB-Kocaelispor-2026-12-06",
+    "espnEventId": "401888229",
+    "homeTeam": "Erzurum BB",
+    "awayTeam": "Kocaelispor",
+    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/19267.png",
+    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/995.png",
+    "league": "Turkey - Süper Lig",
+    "date": "2026-12-06T10:30Z",
+    "status": "finished",
+    "statusShort": "FT",
+    "homeScore": 2,
+    "awayScore": 2,
+    "homeOdds": 2.75,
+    "drawOdds": 3.1,
+    "awayOdds": 2.7,
+    "oddsRating": 4,
+    "homeRank": null,
+    "awayRank": null,
+    "homeForm": "DLLLL",
+    "awayForm": "DWDWD",
+    "homeRecord": "4-3-7",
+    "awayRecord": "7-3-4",
+    "homePoints": 15,
+    "awayPoints": 24,
+    "h2hSummary": null,
+    "matchUrl": "https://www.espn.com/soccer/match/_/gameId/401888229/kocaelispor-erzurum-bb",
+    "stats": {
+      "possessionHome": 58.2,
+      "possessionAway": 41.8,
+      "shotsHome": 10,
+      "shotsAway": 15,
+      "shotsOnTargetHome": 6,
+      "shotsOnTargetAway": 8,
+      "cornersHome": 5,
+      "cornersAway": 6,
+      "foulsHome": 15,
+      "foulsAway": 11,
+      "yellowCardsHome": 0,
+      "yellowCardsAway": 0,
+      "redCardsHome": 0,
+      "redCardsAway": 0,
+      "savesHome": 0,
+      "savesAway": 0,
+      "offsidesHome": 0,
+      "offsidesAway": 0,
+      "accuratePassesHome": 0,
+      "accuratePassesAway": 0,
+      "totalPassesHome": 0,
+      "totalPassesAway": 0,
+      "passAccuracyHome": 0,
+      "passAccuracyAway": 0,
+      "tacklesHome": 0,
+      "tacklesAway": 0,
+      "interceptionsHome": 0,
+      "interceptionsAway": 0
+    },
+    "events": [
+      {
+        "type": "Yellow Card",
+        "clock": "38'",
+        "team": "away",
+        "player": "Tayfur Bingöl",
+        "playerIn": "Tayfur Bingöl",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Yellow Card",
+        "clock": "45'+1'",
+        "team": "away",
+        "player": "Rigoberto Rivas",
+        "playerIn": "Rigoberto Rivas",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Goal",
+        "clock": "53'",
+        "team": "away",
+        "player": "Florian Ayé",
+        "playerIn": "Florian Ayé",
+        "playerOut": null,
+        "scoringPlay": true,
+        "redCard": false,
+        "yellowCard": false,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Yellow Card",
+        "clock": "72'",
+        "team": "home",
+        "player": "Amar Gerxhaliu",
+        "playerIn": "Amar Gerxhaliu",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Penalty - Scored",
+        "clock": "79'",
+        "team": "home",
+        "player": "Eren Tozlu",
+        "playerIn": "Eren Tozlu",
+        "playerOut": null,
+        "scoringPlay": true,
+        "redCard": false,
+        "yellowCard": false,
+        "penalty": true,
+        "ownGoal": false
+      },
+      {
+        "type": "Goal",
+        "clock": "83'",
+        "team": "home",
+        "player": "Amar Gerxhaliu",
+        "playerIn": "Amar Gerxhaliu",
+        "playerOut": null,
+        "scoringPlay": true,
+        "redCard": false,
+        "yellowCard": false,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Yellow Card",
+        "clock": "86'",
+        "team": "home",
+        "player": "Mustafa Fettahoglu",
+        "playerIn": "Mustafa Fettahoglu",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Goal",
+        "clock": "90'+2'",
+        "team": "away",
+        "player": "Metehan Altunbas",
+        "playerIn": "Metehan Altunbas",
+        "playerOut": null,
+        "scoringPlay": true,
+        "redCard": false,
+        "yellowCard": false,
+        "penalty": false,
+        "ownGoal": false
+      }
+    ],
+    "venue": "Erzurum Kazim Karabekir, Erzurum",
+    "venueName": "Erzurum Kazim Karabekir",
+    "venueCity": "Erzurum",
+    "attendance": null,
+    "seriesSummary": null,
+    "referee": null,
+    "prediction": {
+      "homeWinProbability": 34,
+      "drawProbability": 28,
+      "awayWinProbability": 38,
+      "oddsRating": 4,
+      "h2hSummary": null,
+      "recommendation": "Over 1.5 Goals",
+      "analysis": "Home Fortress League: Competitive tie goals market.\nHomeForm: 20%, AwayForm: 73%, BigGame: false\nOddsSource: market",
+      "oddsSource": "market",
+      "stakingOptions": [
+        "Safe: Over 1.5 Goals",
+        "Value: Kocaelispor Draw No Bet (2.21)",
+        "Risky: Kocaelispor to WIN by 2+ Goals",
+        "BTTS: Both Teams To Score - Yes",
+        "Alternative: Under 2.5 Goals"
+      ]
+    }
+  },
+  {
+    "id": "Kashiwa-Reysol-Avispa-Fukuoka-2026-12-06",
+    "espnEventId": "401877521",
+    "homeTeam": "Kashiwa Reysol",
+    "awayTeam": "Avispa Fukuoka",
+    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/7476.png",
+    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/7107.png",
+    "league": "Japanese J.League",
+    "date": "2026-12-06T07:00Z",
+    "status": "finished",
+    "statusShort": "FT",
+    "homeScore": 1,
+    "awayScore": 0,
+    "homeOdds": 1.5,
+    "drawOdds": 4.2,
+    "awayOdds": 6.5,
+    "oddsRating": -47,
+    "homeRank": null,
+    "awayRank": null,
+    "homeForm": "WWWWL",
+    "awayForm": "LLLLD",
+    "homeRecord": "12-1-4",
+    "awayRecord": "2-2-14",
+    "homePoints": 37,
+    "awayPoints": 8,
+    "h2hSummary": "Kashiwa Reysol won 2, Avispa Fukuoka won 3 of last 5 meetings. Kashiwa Reysol 2-1 Avispa Fukuoka (2025-08-31) | Kashiwa Reysol 1-0 Avispa Fukuoka (2025-02-15) | Kashiwa Reysol 1-2 Avispa Fukuoka (2024-11-03) | Kashiwa Reysol 0-2 Avispa Fukuoka (2024-06-02) | Kashiwa Reysol 1-3 Avispa Fukuoka (2023-09-23)",
+    "matchUrl": "https://www.espn.com/soccer/match/_/gameId/401877521/avispa-fukuoka-kashiwa-reysol",
+    "stats": {
+      "possessionHome": 58.1,
+      "possessionAway": 41.9,
+      "shotsHome": 28,
+      "shotsAway": 5,
+      "shotsOnTargetHome": 7,
+      "shotsOnTargetAway": 3,
+      "cornersHome": 5,
+      "cornersAway": 3,
+      "foulsHome": 5,
+      "foulsAway": 10,
+      "yellowCardsHome": 0,
+      "yellowCardsAway": 0,
+      "redCardsHome": 0,
+      "redCardsAway": 0,
+      "savesHome": 0,
+      "savesAway": 0,
+      "offsidesHome": 0,
+      "offsidesAway": 0,
+      "accuratePassesHome": 0,
+      "accuratePassesAway": 0,
+      "totalPassesHome": 0,
+      "totalPassesAway": 0,
+      "passAccuracyHome": 0,
+      "passAccuracyAway": 0,
+      "tacklesHome": 0,
+      "tacklesAway": 0,
+      "interceptionsHome": 0,
+      "interceptionsAway": 0
+    },
+    "events": [
+      {
+        "type": "Goal",
+        "clock": "33'",
+        "team": "home",
+        "player": "Keita Endo",
+        "playerIn": "Keita Endo",
+        "playerOut": null,
+        "scoringPlay": true,
+        "redCard": false,
+        "yellowCard": false,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Yellow Card",
+        "clock": "43'",
+        "team": "away",
+        "player": "Teppei Oka",
+        "playerIn": "Teppei Oka",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Yellow Card",
+        "clock": "71'",
+        "team": "away",
+        "player": "Takumi Kamijma",
+        "playerIn": "Takumi Kamijma",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      }
+    ],
+    "venue": "Sankyo Frontier Kashiwa Stadium, Kashiwa",
+    "venueName": "Sankyo Frontier Kashiwa Stadium",
+    "venueCity": "Kashiwa",
+    "attendance": null,
+    "seriesSummary": null,
+    "referee": null,
+    "prediction": {
+      "homeWinProbability": 60,
+      "drawProbability": 18,
+      "awayWinProbability": 22,
+      "oddsRating": -38,
+      "h2hSummary": "Kashiwa Reysol won 2, Avispa Fukuoka won 3 of last 5 meetings. Kashiwa Reysol 2-1 Avispa Fukuoka (2025-08-31) | Kashiwa Reysol 1-0 Avispa Fukuoka (2025-02-15) | Kashiwa Reysol 1-2 Avispa Fukuoka (2024-11-03) | Kashiwa Reysol 0-2 Avispa Fukuoka (2024-06-02) | Kashiwa Reysol 1-3 Avispa Fukuoka (2023-09-23)",
+      "recommendation": "1X (Kashiwa Reysol or Draw)",
+      "analysis": "Home Compound Edge (1X 78%): Covered.\nHomeForm: 80%, AwayForm: 7%, BigGame: false\nOddsSource: market",
+      "oddsSource": "market",
+      "stakingOptions": [
+        "Safe: 1X (Kashiwa Reysol or Draw)",
+        "Value: Kashiwa Reysol Draw No Bet (1.3)",
+        "Risky: Kashiwa Reysol to WIN by 2+ Goals",
+        "BTTS: Both Teams To Score - Yes",
+        "Alternative: Over 2.5 Total Goals"
+      ]
+    }
+  },
+  {
+    "id": "Machida-Zelvia-Fagiano-Okayama-2026-12-06",
+    "espnEventId": "401877512",
+    "homeTeam": "Machida Zelvia",
+    "awayTeam": "Fagiano Okayama",
+    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/22167.png",
+    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/22522.png",
+    "league": "Japanese J.League",
+    "date": "2026-12-06T07:00Z",
+    "status": "finished",
+    "statusShort": "FT",
+    "homeScore": 1,
+    "awayScore": 1,
+    "homeOdds": 1.67,
+    "drawOdds": 3.75,
+    "awayOdds": 5.25,
+    "oddsRating": -32,
+    "homeRank": null,
+    "awayRank": null,
+    "homeForm": "DWWLD",
+    "awayForm": "DDWWD",
+    "homeRecord": "9-7-1",
+    "awayRecord": "7-4-7",
+    "homePoints": 34,
+    "awayPoints": 25,
+    "h2hSummary": "Machida Zelvia won 1, 1 Draw of last 2 meetings. Machida Zelvia 1-0 Fagiano Okayama (2025-09-27) | Machida Zelvia 2-2 Fagiano Okayama (2025-05-25)",
+    "matchUrl": "https://www.espn.com/soccer/match/_/gameId/401877512/fagiano-okayama-machida-zelvia",
+    "stats": {
+      "possessionHome": 71.6,
+      "possessionAway": 28.4,
+      "shotsHome": 19,
+      "shotsAway": 5,
+      "shotsOnTargetHome": 7,
+      "shotsOnTargetAway": 4,
+      "cornersHome": 9,
+      "cornersAway": 4,
+      "foulsHome": 6,
+      "foulsAway": 11,
+      "yellowCardsHome": 0,
+      "yellowCardsAway": 0,
+      "redCardsHome": 0,
+      "redCardsAway": 0,
+      "savesHome": 0,
+      "savesAway": 0,
+      "offsidesHome": 0,
+      "offsidesAway": 0,
+      "accuratePassesHome": 0,
+      "accuratePassesAway": 0,
+      "totalPassesHome": 0,
+      "totalPassesAway": 0,
+      "passAccuracyHome": 0,
+      "passAccuracyAway": 0,
+      "tacklesHome": 0,
+      "tacklesAway": 0,
+      "interceptionsHome": 0,
+      "interceptionsAway": 0
+    },
+    "events": [
+      {
+        "type": "Yellow Card",
+        "clock": "20'",
+        "team": "away",
+        "player": "Yugo Tatsuta",
+        "playerIn": "Yugo Tatsuta",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Goal",
+        "clock": "88'",
+        "team": "away",
+        "player": "Kota Kawano",
+        "playerIn": "Kota Kawano",
+        "playerOut": null,
+        "scoringPlay": true,
+        "redCard": false,
+        "yellowCard": false,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Goal",
+        "clock": "90'+2'",
+        "team": "home",
+        "player": "Kosei Tani",
+        "playerIn": "Kosei Tani",
+        "playerOut": null,
+        "scoringPlay": true,
+        "redCard": false,
+        "yellowCard": false,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Yellow Card",
+        "clock": "90'+4'",
+        "team": "home",
+        "player": "Tete Yengi",
+        "playerIn": "Tete Yengi",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      }
+    ],
+    "venue": "Machida Gion Stadium, Tokyo",
+    "venueName": "Machida Gion Stadium",
+    "venueCity": "Tokyo",
+    "attendance": null,
+    "seriesSummary": null,
+    "referee": null,
+    "prediction": {
+      "homeWinProbability": 53,
+      "drawProbability": 29,
+      "awayWinProbability": 18,
+      "oddsRating": -35,
+      "h2hSummary": "Machida Zelvia won 1, 1 Draw of last 2 meetings. Machida Zelvia 1-0 Fagiano Okayama (2025-09-27) | Machida Zelvia 2-2 Fagiano Okayama (2025-05-25)",
+      "recommendation": "1X (Machida Zelvia or Draw)",
+      "analysis": "Home Compound Edge (1X 82%): Covered.\nHomeForm: 53%, AwayForm: 53%, BigGame: false\nOddsSource: market",
+      "oddsSource": "market",
+      "stakingOptions": [
+        "Safe: 1X (Machida Zelvia or Draw)",
+        "Value: Machida Zelvia Draw No Bet (1.37)",
+        "Risky: Machida Zelvia to WIN by 2+ Goals",
+        "BTTS: Both Teams To Score - Yes",
+        "Alternative: Over 2.5 Total Goals"
+      ]
+    }
+  },
+  {
+    "id": "Sydney-FC-Melbourne-Victory-2026-12-06",
+    "espnEventId": "401892129",
+    "homeTeam": "Sydney FC",
+    "awayTeam": "Melbourne Victory",
+    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/5327.png",
+    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/5328.png",
+    "league": "Australia - A-League",
+    "date": "2026-12-06T06:00Z",
+    "status": "finished",
+    "statusShort": "FT",
+    "homeScore": 2,
+    "awayScore": 2,
+    "homeOdds": 2.35,
+    "drawOdds": 3.45,
+    "awayOdds": 2.9,
+    "oddsRating": -9,
+    "homeRank": null,
+    "awayRank": null,
+    "homeForm": "DDWLW",
+    "awayForm": "DDDDD",
+    "homeRecord": "2-3-1",
+    "awayRecord": "0-5-1",
+    "homePoints": 9,
+    "awayPoints": 5,
+    "h2hSummary": "Sydney FC won 2, Melbourne Victory won 2, 1 Draw of last 5 meetings. Sydney FC 1-0 Melbourne Victory (2026-05-02) | Sydney FC 2-2 Melbourne Victory (2026-03-07) | Sydney FC 0-4 Melbourne Victory (2026-01-26) | Sydney FC 3-0 Melbourne Victory (2025-11-22) | Sydney FC 0-2 Melbourne Victory (2025-01-24)",
+    "matchUrl": "https://www.espn.com/soccer/match/_/gameId/401892129/melbourne-victory-sydney-fc",
+    "stats": {
+      "possessionHome": 68.6,
+      "possessionAway": 31.4,
+      "shotsHome": 17,
+      "shotsAway": 9,
+      "shotsOnTargetHome": 4,
+      "shotsOnTargetAway": 3,
+      "cornersHome": 5,
+      "cornersAway": 1,
+      "foulsHome": 14,
+      "foulsAway": 11,
+      "yellowCardsHome": 0,
+      "yellowCardsAway": 0,
+      "redCardsHome": 0,
+      "redCardsAway": 0,
+      "savesHome": 0,
+      "savesAway": 0,
+      "offsidesHome": 0,
+      "offsidesAway": 0,
+      "accuratePassesHome": 0,
+      "accuratePassesAway": 0,
+      "totalPassesHome": 0,
+      "totalPassesAway": 0,
+      "passAccuracyHome": 0,
+      "passAccuracyAway": 0,
+      "tacklesHome": 0,
+      "tacklesAway": 0,
+      "interceptionsHome": 0,
+      "interceptionsAway": 0
+    },
+    "events": [
+      {
+        "type": "Yellow Card",
+        "clock": "18'",
+        "team": "home",
+        "player": "Wataru Kamijo",
+        "playerIn": "Wataru Kamijo",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Goal",
+        "clock": "34'",
+        "team": "away",
+        "player": "Clarismario Rodrigues",
+        "playerIn": "Clarismario Rodrigues",
+        "playerOut": null,
+        "scoringPlay": true,
+        "redCard": false,
+        "yellowCard": false,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Goal",
+        "clock": "39'",
+        "team": "away",
+        "player": "Guillermo May",
+        "playerIn": "Guillermo May",
+        "playerOut": null,
+        "scoringPlay": true,
+        "redCard": false,
+        "yellowCard": false,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Yellow Card",
+        "clock": "45'",
+        "team": "away",
+        "player": "Jordi Valadon",
+        "playerIn": "Jordi Valadon",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Yellow Card",
+        "clock": "56'",
+        "team": "home",
+        "player": "Jordan Courtney-Perkins",
+        "playerIn": "Jordan Courtney-Perkins",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Yellow Card",
+        "clock": "58'",
+        "team": "away",
+        "player": "Clarismario Rodrigues",
+        "playerIn": "Clarismario Rodrigues",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Yellow Card",
+        "clock": "64'",
+        "team": "away",
+        "player": "Unknown",
+        "playerIn": null,
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Yellow Card",
+        "clock": "67'",
+        "team": "away",
+        "player": "Matthew Grimaldi",
+        "playerIn": "Matthew Grimaldi",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Yellow Card",
+        "clock": "82'",
+        "team": "home",
+        "player": "Al Hassan Toure",
+        "playerIn": "Al Hassan Toure",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Goal - Header",
+        "clock": "90'+1'",
+        "team": "home",
+        "player": "Gabriel Popovic",
+        "playerIn": "Gabriel Popovic",
+        "playerOut": null,
+        "scoringPlay": true,
+        "redCard": false,
+        "yellowCard": false,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Goal - Header",
+        "clock": "90'+4'",
+        "team": "home",
+        "player": "Alexandar Popovic",
+        "playerIn": "Alexandar Popovic",
+        "playerOut": null,
+        "scoringPlay": true,
+        "redCard": false,
+        "yellowCard": false,
+        "penalty": false,
+        "ownGoal": false
+      }
+    ],
+    "venue": "Allianz Stadium, Sydney",
+    "venueName": "Allianz Stadium",
+    "venueCity": "Sydney",
+    "attendance": null,
+    "seriesSummary": null,
+    "referee": null,
+    "prediction": {
+      "homeWinProbability": 42,
+      "drawProbability": 25,
+      "awayWinProbability": 33,
+      "oddsRating": -9,
+      "h2hSummary": "Sydney FC won 2, Melbourne Victory won 2, 1 Draw of last 5 meetings. Sydney FC 1-0 Melbourne Victory (2026-05-02) | Sydney FC 2-2 Melbourne Victory (2026-03-07) | Sydney FC 0-4 Melbourne Victory (2026-01-26) | Sydney FC 3-0 Melbourne Victory (2025-11-22) | Sydney FC 0-2 Melbourne Victory (2025-01-24)",
+      "recommendation": "1X (Sydney FC or Draw)",
+      "analysis": "Home Compound Edge (1X 67%): Covered.\nHomeForm: 53%, AwayForm: 27%, BigGame: false\nOddsSource: market",
+      "oddsSource": "market",
+      "stakingOptions": [
+        "Safe: 1X (Sydney FC or Draw)",
+        "Value: Sydney FC Draw No Bet (1.93)",
+        "Risky: Sydney FC to WIN by 2+ Goals",
+        "BTTS: Both Teams To Score - Yes",
+        "Alternative: Under 2.5 Goals"
+      ]
+    }
+  },
+  {
+    "id": "Gamba-Osaka-Yokohama-F.-Marinos-2026-12-06",
+    "espnEventId": "401877511",
+    "homeTeam": "Gamba Osaka",
+    "awayTeam": "Yokohama F. Marinos",
+    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/7102.png",
+    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/7116.png",
+    "league": "Japanese J.League",
+    "date": "2026-12-06T06:00Z",
+    "status": "finished",
+    "statusShort": "FT",
+    "homeScore": 0,
+    "awayScore": 0,
+    "homeOdds": 2.3,
+    "drawOdds": 3.6,
+    "awayOdds": 2.95,
+    "oddsRating": -6,
+    "homeRank": null,
+    "awayRank": null,
+    "homeForm": "DLWWL",
+    "awayForm": "DDWDD",
+    "homeRecord": "3-7-7",
+    "awayRecord": "6-10-2",
+    "homePoints": 16,
+    "awayPoints": 28,
+    "h2hSummary": "Gamba Osaka won 2, Yokohama F. Marinos won 3 of last 5 meetings. Gamba Osaka 3-1 Yokohama F. Marinos (2025-09-23) | Gamba Osaka 0-2 Yokohama F. Marinos (2025-03-16) | Gamba Osaka 4-0 Yokohama F. Marinos (2024-07-06) | Gamba Osaka 0-2 Yokohama F. Marinos (2024-04-10) | Gamba Osaka 1-2 Yokohama F. Marinos (2023-08-12)",
+    "matchUrl": "https://www.espn.com/soccer/match/_/gameId/401877511/yokohama-f-marinos-gamba-osaka",
+    "stats": {
+      "possessionHome": 55.7,
+      "possessionAway": 44.3,
+      "shotsHome": 15,
+      "shotsAway": 13,
+      "shotsOnTargetHome": 4,
+      "shotsOnTargetAway": 3,
+      "cornersHome": 5,
+      "cornersAway": 6,
+      "foulsHome": 11,
+      "foulsAway": 19,
+      "yellowCardsHome": 0,
+      "yellowCardsAway": 0,
+      "redCardsHome": 0,
+      "redCardsAway": 0,
+      "savesHome": 0,
+      "savesAway": 0,
+      "offsidesHome": 0,
+      "offsidesAway": 0,
+      "accuratePassesHome": 0,
+      "accuratePassesAway": 0,
+      "totalPassesHome": 0,
+      "totalPassesAway": 0,
+      "passAccuracyHome": 0,
+      "passAccuracyAway": 0,
+      "tacklesHome": 0,
+      "tacklesAway": 0,
+      "interceptionsHome": 0,
+      "interceptionsAway": 0
+    },
+    "events": [
+      {
+        "type": "Yellow Card",
+        "clock": "25'",
+        "team": "away",
+        "player": "Takuya Kida",
+        "playerIn": "Takuya Kida",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Yellow Card",
+        "clock": "33'",
+        "team": "away",
+        "player": "Ryo Miyaichi",
+        "playerIn": "Ryo Miyaichi",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Yellow Card",
+        "clock": "43'",
+        "team": "away",
+        "player": "Kosei Suwama",
+        "playerIn": "Kosei Suwama",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Yellow Card",
+        "clock": "90'+4'",
+        "team": "away",
+        "player": "Shota Fujii",
+        "playerIn": "Shota Fujii",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Yellow Card",
+        "clock": "90'+6'",
+        "team": "away",
+        "player": "Yuri Araújo",
+        "playerIn": "Yuri Araújo",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      }
+    ],
+    "venue": "Suita City Football Stadium, Osaka",
+    "venueName": "Suita City Football Stadium",
+    "venueCity": "Osaka",
+    "attendance": 26837,
+    "seriesSummary": null,
+    "referee": null,
+    "prediction": {
+      "homeWinProbability": 41,
+      "drawProbability": 22,
+      "awayWinProbability": 37,
+      "oddsRating": -4,
+      "h2hSummary": "Gamba Osaka won 2, Yokohama F. Marinos won 3 of last 5 meetings. Gamba Osaka 3-1 Yokohama F. Marinos (2025-09-23) | Gamba Osaka 0-2 Yokohama F. Marinos (2025-03-16) | Gamba Osaka 4-0 Yokohama F. Marinos (2024-07-06) | Gamba Osaka 0-2 Yokohama F. Marinos (2024-04-10) | Gamba Osaka 1-2 Yokohama F. Marinos (2023-08-12)",
+      "recommendation": "Under 3.5 Goals",
+      "analysis": "Balanced Contest: Low-risk Under 3.5 Goals.\nHomeForm: 40%, AwayForm: 60%, BigGame: false\nOddsSource: market",
+      "oddsSource": "market",
+      "stakingOptions": [
+        "Safe: Under 3.5 Goals",
+        "Value: Gamba Osaka Draw No Bet (1.89)",
+        "Risky: Gamba Osaka to WIN by 2+ Goals",
+        "BTTS: Both Teams To Score - Yes",
+        "Alternative: Under 2.5 Goals"
+      ]
+    }
+  },
+  {
+    "id": "Sanfrecce-Hiroshima-Vissel-Kobe-2026-12-06",
+    "espnEventId": "401877510",
+    "homeTeam": "Sanfrecce Hiroshima",
+    "awayTeam": "Vissel Kobe",
+    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/7114.png",
+    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/7477.png",
+    "league": "Japanese J.League",
+    "date": "2026-12-06T05:00Z",
+    "status": "finished",
+    "statusShort": "FT",
+    "homeScore": 0,
+    "awayScore": 1,
+    "homeOdds": 1.95,
+    "drawOdds": 3.9,
+    "awayOdds": 3.4,
+    "oddsRating": -17,
+    "homeRank": null,
+    "awayRank": null,
+    "homeForm": "LLDDD",
+    "awayForm": "WWWLL",
+    "homeRecord": "9-5-4",
+    "awayRecord": "10-3-4",
+    "homePoints": 32,
+    "awayPoints": 33,
+    "h2hSummary": "Vissel Kobe won 4, 1 Draw of last 5 meetings. Sanfrecce Hiroshima 1-1 Vissel Kobe (2026-05-06) | Sanfrecce Hiroshima 1-2 Vissel Kobe (2026-03-27) | Sanfrecce Hiroshima 0-1 Vissel Kobe (2025-08-20) | Sanfrecce Hiroshima 0-1 Vissel Kobe (2025-07-02) | Sanfrecce Hiroshima 1-3 Vissel Kobe (2024-07-05)",
+    "matchUrl": "https://www.espn.com/soccer/match/_/gameId/401877510/vissel-kobe-sanfrecce-hiroshima",
+    "stats": {
+      "possessionHome": 60.1,
+      "possessionAway": 39.9,
+      "shotsHome": 20,
+      "shotsAway": 8,
+      "shotsOnTargetHome": 6,
+      "shotsOnTargetAway": 4,
+      "cornersHome": 14,
+      "cornersAway": 1,
+      "foulsHome": 8,
+      "foulsAway": 8,
+      "yellowCardsHome": 0,
+      "yellowCardsAway": 0,
+      "redCardsHome": 0,
+      "redCardsAway": 0,
+      "savesHome": 0,
+      "savesAway": 0,
+      "offsidesHome": 0,
+      "offsidesAway": 0,
+      "accuratePassesHome": 0,
+      "accuratePassesAway": 0,
+      "totalPassesHome": 0,
+      "totalPassesAway": 0,
+      "passAccuracyHome": 0,
+      "passAccuracyAway": 0,
+      "tacklesHome": 0,
+      "tacklesAway": 0,
+      "interceptionsHome": 0,
+      "interceptionsAway": 0
+    },
+    "events": [
+      {
+        "type": "Yellow Card",
+        "clock": "12'",
+        "team": "away",
+        "player": "Yuya Kuwasaki",
+        "playerIn": "Yuya Kuwasaki",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Yellow Card",
+        "clock": "15'",
+        "team": "away",
+        "player": "Jean Patric",
+        "playerIn": "Jean Patric",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Goal",
+        "clock": "53'",
+        "team": "away",
+        "player": "Yuya Osako",
+        "playerIn": "Yuya Osako",
+        "playerOut": null,
+        "scoringPlay": true,
+        "redCard": false,
+        "yellowCard": false,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Yellow Card",
+        "clock": "67'",
+        "team": "home",
+        "player": "Kim Ju-Sung",
+        "playerIn": "Kim Ju-Sung",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Red Card",
+        "clock": "90'+5'",
+        "team": "home",
+        "player": "Daiki Suga",
+        "playerIn": "Daiki Suga",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": true,
+        "yellowCard": false,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Yellow Card",
+        "clock": "90'+8'",
+        "team": "home",
+        "player": "Issei Ouchi",
+        "playerIn": "Issei Ouchi",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      }
+    ],
+    "venue": "Edion Peace Wing Hiroshima, Hiroshima",
+    "venueName": "Edion Peace Wing Hiroshima",
+    "venueCity": "Hiroshima",
+    "attendance": null,
+    "seriesSummary": null,
+    "referee": null,
+    "prediction": {
+      "homeWinProbability": 39,
+      "drawProbability": 24,
+      "awayWinProbability": 37,
+      "oddsRating": -2,
+      "h2hSummary": "Vissel Kobe won 4, 1 Draw of last 5 meetings. Sanfrecce Hiroshima 1-1 Vissel Kobe (2026-05-06) | Sanfrecce Hiroshima 1-2 Vissel Kobe (2026-03-27) | Sanfrecce Hiroshima 0-1 Vissel Kobe (2025-08-20) | Sanfrecce Hiroshima 0-1 Vissel Kobe (2025-07-02) | Sanfrecce Hiroshima 1-3 Vissel Kobe (2024-07-05)",
+      "recommendation": "Under 3.5 Goals",
+      "analysis": "Balanced Contest: Low-risk Under 3.5 Goals.\nHomeForm: 40%, AwayForm: 47%, BigGame: false\nOddsSource: market",
+      "oddsSource": "market",
+      "stakingOptions": [
+        "Safe: Under 3.5 Goals",
+        "Value: Sanfrecce Hiroshima Draw No Bet (1.6)",
+        "Risky: Sanfrecce Hiroshima to WIN by 2+ Goals",
+        "BTTS: Both Teams To Score - Yes",
+        "Alternative: Under 2.5 Goals"
+      ]
+    }
+  },
+  {
+    "id": "Cruz-Azul-Toluca-2026-12-06",
+    "espnEventId": "401931985",
+    "homeTeam": "Cruz Azul",
+    "awayTeam": "Toluca",
+    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/218.png",
+    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/223.png",
+    "league": "Mexico - Liga MX",
+    "date": "2026-12-06T03:00Z",
+    "status": "finished",
+    "statusShort": "FT",
+    "homeScore": 2,
+    "awayScore": 0,
+    "homeOdds": 1.61,
+    "drawOdds": 4.3,
+    "awayOdds": 5,
+    "oddsRating": -29,
+    "homeRank": null,
+    "awayRank": null,
+    "homeForm": "WLDWL",
+    "awayForm": "LWDWL",
+    "homeRecord": null,
+    "awayRecord": null,
+    "homePoints": 0,
+    "awayPoints": 0,
+    "h2hSummary": "Cruz Azul won 2, Toluca won 1, 2 Draws of last 5 meetings. Cruz Azul 1-2 Toluca (2026-12-03) | Cruz Azul 3-3 Toluca (2026-09-26) | Cruz Azul 3-1 Toluca (2026-07-26) | Cruz Azul 1-1 Toluca (2026-02-07) | Cruz Azul 1-0 Toluca (2025-08-24)",
+    "matchUrl": "https://www.espn.com/soccer/match/_/gameId/401931985/toluca-cruz-azul",
+    "stats": {
+      "possessionHome": 52.3,
+      "possessionAway": 47.7,
+      "shotsHome": 13,
+      "shotsAway": 11,
+      "shotsOnTargetHome": 9,
+      "shotsOnTargetAway": 6,
+      "cornersHome": 1,
+      "cornersAway": 2,
+      "foulsHome": 16,
+      "foulsAway": 13,
+      "yellowCardsHome": 0,
+      "yellowCardsAway": 0,
+      "redCardsHome": 0,
+      "redCardsAway": 0,
+      "savesHome": 0,
+      "savesAway": 0,
+      "offsidesHome": 0,
+      "offsidesAway": 0,
+      "accuratePassesHome": 0,
+      "accuratePassesAway": 0,
+      "totalPassesHome": 0,
+      "totalPassesAway": 0,
+      "passAccuracyHome": 0,
+      "passAccuracyAway": 0,
+      "tacklesHome": 0,
+      "tacklesAway": 0,
+      "interceptionsHome": 0,
+      "interceptionsAway": 0
+    },
+    "events": [
+      {
+        "type": "Yellow Card",
+        "clock": "35'",
+        "team": "home",
+        "player": "Gabriel Fernandez",
+        "playerIn": "Gabriel Fernandez",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Yellow Card",
+        "clock": "38'",
+        "team": "away",
+        "player": "Víctor Guzmán",
+        "playerIn": "Víctor Guzmán",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Goal",
+        "clock": "56'",
+        "team": "home",
+        "player": "Gabriel Fernandez",
+        "playerIn": "Gabriel Fernandez",
+        "playerOut": null,
+        "scoringPlay": true,
+        "redCard": false,
+        "yellowCard": false,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Goal",
+        "clock": "68'",
+        "team": "home",
+        "player": "José Paradela",
+        "playerIn": "José Paradela",
+        "playerOut": null,
+        "scoringPlay": true,
+        "redCard": false,
+        "yellowCard": false,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Yellow Card",
+        "clock": "71'",
+        "team": "home",
+        "player": "Willer Ditta",
+        "playerIn": "Willer Ditta",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Yellow Card",
+        "clock": "83'",
+        "team": "home",
+        "player": "Érik Lira",
+        "playerIn": "Érik Lira",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Yellow Card",
+        "clock": "90'+1'",
+        "team": "away",
+        "player": "Bruno Méndez",
+        "playerIn": "Bruno Méndez",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      }
+    ],
+    "venue": "Estadio Banorte, Mexico City",
+    "venueName": "Estadio Banorte",
+    "venueCity": "Mexico City",
+    "attendance": null,
+    "seriesSummary": null,
+    "referee": null,
+    "prediction": {
+      "homeWinProbability": 52,
+      "drawProbability": 25,
+      "awayWinProbability": 23,
+      "recommendation": "1X (Cruz Azul or Draw)",
+      "analysis": "High-Draw League: Home Compound Shield (1X covers draw 25%).\nHomeForm: 47%, AwayForm: 67%, BigGame: false\nOddsSource: market",
+      "stakingOptions": [
+        "Safe: 1X (Cruz Azul or Draw)",
+        "Value: Cruz Azul Draw No Bet (1.32)",
+        "Risky: Cruz Azul to WIN by 2+ Goals",
+        "BTTS: Both Teams To Score - Yes",
+        "Alternative: Over 2.5 Total Goals"
+      ]
+    }
+  },
+  {
+    "id": "Wellington-Phoenix-Adelaide-United-FC-2026-12-06",
+    "espnEventId": "401892131",
+    "homeTeam": "Wellington Phoenix",
+    "awayTeam": "Adelaide United FC",
+    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/8352.png",
+    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/5321.png",
+    "league": "Australia - A-League",
+    "date": "2026-12-06T02:00Z",
+    "status": "finished",
+    "statusShort": "FT",
+    "homeScore": 2,
+    "awayScore": 1,
+    "homeOdds": 1.91,
+    "drawOdds": 4,
+    "awayOdds": 3.45,
+    "oddsRating": -16,
+    "homeRank": null,
+    "awayRank": null,
+    "homeForm": "WLDWW",
+    "awayForm": "LLWLD",
+    "homeRecord": "4-1-1",
+    "awayRecord": "0-1-4",
+    "homePoints": 13,
+    "awayPoints": 1,
+    "h2hSummary": "Wellington Phoenix won 1, Adelaide United FC won 2, 2 Draws of last 5 meetings. Wellington Phoenix 1-1 Adelaide United FC (2026-03-06) | Wellington Phoenix 2-2 Adelaide United FC (2026-01-11) | Wellington Phoenix 2-1 Adelaide United FC (2025-11-29) | Wellington Phoenix 2-3 Adelaide United FC (2025-04-18) | Wellington Phoenix 1-2 Adelaide United FC (2025-01-11)",
+    "matchUrl": "https://www.espn.com/soccer/match/_/gameId/401892131/adelaide-united-fc-wellington-phoenix",
+    "stats": {
+      "possessionHome": 39.2,
+      "possessionAway": 60.8,
+      "shotsHome": 13,
+      "shotsAway": 9,
+      "shotsOnTargetHome": 5,
+      "shotsOnTargetAway": 3,
+      "cornersHome": 5,
+      "cornersAway": 2,
+      "foulsHome": 15,
+      "foulsAway": 6,
+      "yellowCardsHome": 0,
+      "yellowCardsAway": 0,
+      "redCardsHome": 0,
+      "redCardsAway": 0,
+      "savesHome": 0,
+      "savesAway": 0,
+      "offsidesHome": 0,
+      "offsidesAway": 0,
+      "accuratePassesHome": 0,
+      "accuratePassesAway": 0,
+      "totalPassesHome": 0,
+      "totalPassesAway": 0,
+      "passAccuracyHome": 0,
+      "passAccuracyAway": 0,
+      "tacklesHome": 0,
+      "tacklesAway": 0,
+      "interceptionsHome": 0,
+      "interceptionsAway": 0
+    },
+    "events": [
+      {
+        "type": "Goal",
+        "clock": "6'",
+        "team": "away",
+        "player": "Juan Muñiz",
+        "playerIn": "Juan Muñiz",
+        "playerOut": null,
+        "scoringPlay": true,
+        "redCard": false,
+        "yellowCard": false,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Goal",
+        "clock": "11'",
+        "team": "home",
+        "player": "Corban Piper",
+        "playerIn": "Corban Piper",
+        "playerOut": null,
+        "scoringPlay": true,
+        "redCard": false,
+        "yellowCard": false,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Yellow Card",
+        "clock": "17'",
+        "team": "away",
+        "player": "Juan Muñiz",
+        "playerIn": "Juan Muñiz",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Yellow Card",
+        "clock": "32'",
+        "team": "home",
+        "player": "Max Anderson",
+        "playerIn": "Max Anderson",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Goal",
+        "clock": "48'",
+        "team": "home",
+        "player": "Rafael Durán",
+        "playerIn": "Rafael Durán",
+        "playerOut": null,
+        "scoringPlay": true,
+        "redCard": false,
+        "yellowCard": false,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Yellow Card",
+        "clock": "62'",
+        "team": "home",
+        "player": "Kazuki Nagasawa",
+        "playerIn": "Kazuki Nagasawa",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      }
+    ],
+    "venue": "Sky Stadium, Wellington",
+    "venueName": "Sky Stadium",
+    "venueCity": "Wellington",
+    "attendance": null,
+    "seriesSummary": null,
+    "referee": null,
+    "prediction": {
+      "homeWinProbability": 45,
+      "drawProbability": 26,
+      "awayWinProbability": 29,
+      "recommendation": "1X (Wellington Phoenix or Draw)",
+      "analysis": "Home Compound Edge (1X 71%): Covered.\nHomeForm: 67%, AwayForm: 27%, BigGame: false\nOddsSource: market",
+      "stakingOptions": [
+        "Safe: 1X (Wellington Phoenix or Draw)",
+        "Value: Wellington Phoenix Draw No Bet (1.57)",
+        "Risky: Wellington Phoenix to WIN by 2+ Goals",
+        "BTTS: Both Teams To Score - Yes",
+        "Alternative: Over 2.5 Total Goals"
+      ]
+    }
+  },
+  {
     "id": "FC-Motagua-UPNFM-2026-12-06",
     "espnEventId": "401937452",
     "homeTeam": "FC Motagua",
@@ -87,7 +2195,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "New-England-Revolution-Columbus-Crew-2026-12-06",
@@ -284,7 +2394,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Atlético-Bucaramanga-Millonarios-2026-12-06",
@@ -481,7 +2593,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Internacional-Santa-Tecla-Luis-Ángel-Firpo-2026-12-06",
@@ -568,6 +2682,205 @@
         "Safe: Over 1.5 Goals",
         "Value: Internacional Santa Tecla Draw No Bet",
         "Risky: Internacional Santa Tecla to WIN by 2+ Goals",
+        "BTTS: Both Teams To Score - Yes",
+        "Alternative: Under 2.5 Goals"
+      ]
+    },
+    "homeScorers": [],
+    "awayScorers": []
+  },
+  {
+    "id": "Deportivo-Cali-América-de-Cali-2026-12-06",
+    "espnEventId": "401937615",
+    "homeTeam": "Deportivo Cali",
+    "awayTeam": "América de Cali",
+    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2672.png",
+    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/8109.png",
+    "league": "Colombia - Primera A",
+    "date": "2026-12-06T00:00Z",
+    "status": "finished",
+    "statusShort": "FT",
+    "homeScore": 2,
+    "awayScore": 2,
+    "homeOdds": 2.3,
+    "drawOdds": 2.95,
+    "awayOdds": 3.2,
+    "oddsRating": -5,
+    "homeRank": null,
+    "awayRank": null,
+    "homeForm": "DLDLD",
+    "awayForm": "DLDWD",
+    "homeRecord": "0-3-2",
+    "awayRecord": "1-3-1",
+    "homePoints": 3,
+    "awayPoints": 6,
+    "h2hSummary": "Deportivo Cali won 1, América de Cali won 2, 2 Draws of last 5 meetings. Deportivo Cali 1-2 América de Cali (2026-11-25) | Deportivo Cali 0-0 América de Cali (2026-11-09) | Deportivo Cali 1-0 América de Cali (2026-04-25) | Deportivo Cali 0-2 América de Cali (2025-10-19) | Deportivo Cali 0-0 América de Cali (2025-09-07)",
+    "matchUrl": "https://www.espn.com/soccer/match/_/gameId/401937615/america-de-cali-deportivo-cali",
+    "stats": {
+      "possessionHome": 64.5,
+      "possessionAway": 35.5,
+      "shotsHome": 19,
+      "shotsAway": 7,
+      "shotsOnTargetHome": 7,
+      "shotsOnTargetAway": 4,
+      "cornersHome": 10,
+      "cornersAway": 1,
+      "foulsHome": 13,
+      "foulsAway": 9,
+      "yellowCardsHome": 0,
+      "yellowCardsAway": 0,
+      "redCardsHome": 0,
+      "redCardsAway": 0,
+      "savesHome": 0,
+      "savesAway": 0,
+      "offsidesHome": 0,
+      "offsidesAway": 0,
+      "accuratePassesHome": 0,
+      "accuratePassesAway": 0,
+      "totalPassesHome": 0,
+      "totalPassesAway": 0,
+      "passAccuracyHome": 0,
+      "passAccuracyAway": 0,
+      "tacklesHome": 0,
+      "tacklesAway": 0,
+      "interceptionsHome": 0,
+      "interceptionsAway": 0
+    },
+    "events": [
+      {
+        "type": "Penalty - Scored",
+        "clock": "8'",
+        "team": "away",
+        "player": "Yeison Guzmán",
+        "playerIn": "Yeison Guzmán",
+        "playerOut": null,
+        "scoringPlay": true,
+        "redCard": false,
+        "yellowCard": false,
+        "penalty": true,
+        "ownGoal": false
+      },
+      {
+        "type": "Goal",
+        "clock": "12'",
+        "team": "home",
+        "player": "Leyser Chaverra",
+        "playerIn": "Leyser Chaverra",
+        "playerOut": null,
+        "scoringPlay": true,
+        "redCard": false,
+        "yellowCard": false,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Yellow Card",
+        "clock": "20'",
+        "team": "away",
+        "player": "Rafael Carrascal",
+        "playerIn": "Rafael Carrascal",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Yellow Card",
+        "clock": "31'",
+        "team": "away",
+        "player": "Dany Rosero",
+        "playerIn": "Dany Rosero",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Goal - Header",
+        "clock": "39'",
+        "team": "home",
+        "player": "Juan Dinenno",
+        "playerIn": "Juan Dinenno",
+        "playerOut": null,
+        "scoringPlay": true,
+        "redCard": false,
+        "yellowCard": false,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Red Card",
+        "clock": "43'",
+        "team": "away",
+        "player": "Rafael Carrascal",
+        "playerIn": "Rafael Carrascal",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": true,
+        "yellowCard": false,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Yellow Card",
+        "clock": "45'+4'",
+        "team": "away",
+        "player": "Jan Lucumí",
+        "playerIn": "Jan Lucumí",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Goal",
+        "clock": "54'",
+        "team": "away",
+        "player": "Adrián Ramos",
+        "playerIn": "Adrián Ramos",
+        "playerOut": null,
+        "scoringPlay": true,
+        "redCard": false,
+        "yellowCard": false,
+        "penalty": false,
+        "ownGoal": false
+      },
+      {
+        "type": "Yellow Card",
+        "clock": "73'",
+        "team": "home",
+        "player": "Edwin Velasco",
+        "playerIn": "Edwin Velasco",
+        "playerOut": null,
+        "scoringPlay": false,
+        "redCard": false,
+        "yellowCard": true,
+        "penalty": false,
+        "ownGoal": false
+      }
+    ],
+    "venue": "Deportivo Cali, Cali",
+    "venueName": "Deportivo Cali",
+    "venueCity": "Cali",
+    "attendance": null,
+    "seriesSummary": null,
+    "referee": null,
+    "prediction": {
+      "homeWinProbability": 37,
+      "drawProbability": 31,
+      "awayWinProbability": 32,
+      "recommendation": "Under 3.5 Goals",
+      "analysis": "Blockbuster Derby (Colombia - Primera A): Heavyweight clash with close odds. Defensive buffer (Under 3.5).\nHomeForm: 20%, AwayForm: 40%, BigGame: true\nOddsSource: market",
+      "stakingOptions": [
+        "Safe: Under 3.5 Goals",
+        "Value: Deportivo Cali Draw No Bet (1.89)",
+        "Goals: Over 1.5 Total Goals",
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
@@ -732,7 +3045,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Deportivo-Táchira-Carabobo-2026-12-05",
@@ -880,7 +3195,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Aucas-Universidad-Católica-(Quito)-2026-12-05",
@@ -1015,7 +3332,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Liga-de-Quito-Independiente-del-Valle-2026-12-05",
@@ -1280,7 +3599,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Deportes-Limache-Deportes-Concepcion-2026-12-05",
@@ -1480,7 +3801,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Huachipato-Ñublense-2026-12-05",
@@ -1625,7 +3948,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "La-Serena-Audax-Italiano-2026-12-05",
@@ -1773,7 +4098,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Palestino-Everton-CD-2026-12-05",
@@ -2012,7 +4339,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "2-de-Mayo-Nacional-Asunción-2026-12-05",
@@ -2160,7 +4489,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Sportivo-Ameliano-Libertad-2026-12-05",
@@ -2347,7 +4678,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Xelajú-MC-CD-Guastatoya-2026-12-05",
@@ -2414,7 +4747,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Braga-Arouca-2026-12-05",
@@ -2627,7 +4962,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Brentford-Manchester-City-2026-12-05",
@@ -2762,7 +5099,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Barrow-Kidderminster-Harriers-2026-12-05",
@@ -3118,7 +5457,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Barcelona-Celta-Vigo-2026-12-05",
@@ -3344,7 +5685,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Tenerife-Eldense-2026-12-05",
@@ -3570,7 +5913,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Fortuna-Sittard-PEC-Zwolle-2026-12-05",
@@ -3731,7 +6076,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "United-States-Mexico-2026-12-05",
@@ -3892,7 +6239,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Talleres-de-Remedios-Camioneros-2026-12-05",
@@ -3972,7 +6321,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Napoli-Lecce-2026-12-05",
@@ -4081,7 +6432,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "AS-Monaco-Angers-2026-12-05",
@@ -4242,7 +6595,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Lens-Le-Havre-AC-2026-12-05",
@@ -4390,7 +6745,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Paris-FC-Le-Mans-2026-12-05",
@@ -4564,7 +6921,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Strasbourg-Lorient-2026-12-05",
@@ -4686,7 +7045,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Saint-Étienne-AS-Nancy-Lorraine-2026-12-05",
@@ -4860,7 +7221,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Hannover-96-Hertha-Berlin-2026-12-05",
@@ -5138,7 +7501,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Real-Oruro-Real-Tomayapo-2026-12-05",
@@ -5299,7 +7664,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Universitario-de-Vinto-Oriente-Petrolero-2026-12-05",
@@ -5447,7 +7814,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "AZ-Alkmaar-PSV-Eindhoven-2026-12-05",
@@ -5725,7 +8094,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Manta-F.C.-Mushuc-Runa-2026-12-05",
@@ -5951,7 +8322,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Maghreb-As-De-Fès-Al-Hilal-Omdurman-2026-12-05",
@@ -6164,7 +8537,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Al-Ahli-Tripoli-AS-FAR-2026-12-05",
@@ -6312,7 +8687,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Juve-Stabia-Benevento-2026-12-05",
@@ -6486,7 +8863,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Rapid-Vienna-LASK-Linz-2026-12-05",
@@ -6605,7 +8984,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Santa-Clara-FC-Porto-2026-12-05",
@@ -6831,7 +9212,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Sparta-Rotterdam-NEC-Nijmegen-2026-12-05",
@@ -6992,7 +9375,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Nottingham-Forest-Brighton-&-Hove-Albion-2026-12-05",
@@ -7114,7 +9499,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Villarreal-Real-Sociedad-2026-12-05",
@@ -7275,7 +9662,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "FC-Andorra-Real-Oviedo-2026-12-05",
@@ -7436,7 +9825,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Eintracht-Frankfurt-Werder-Bremen-2026-12-05",
@@ -7610,7 +10001,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "St-Mirren-Heart-of-Midlothian-2026-12-05",
@@ -7836,7 +10229,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Dover-Athletic-Leicester-City-2026-12-05",
@@ -8036,7 +10431,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Frosinone-Internazionale-2026-12-05",
@@ -8262,7 +10659,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Vålerenga-Rosenborg-2026-12-05",
@@ -8488,7 +10887,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Akhmat-Grozny-Lokomotiv-Moscow-2026-12-05",
@@ -8688,7 +11089,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Manchester-United-Coventry-City-2026-12-05",
@@ -8875,7 +11278,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Padova-Vicenza-2026-12-05",
@@ -9036,7 +11441,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Lille-AJ-Auxerre-2026-12-05",
@@ -9236,7 +11643,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Istanbul-Basaksehir-Fenerbahce-2026-12-05",
@@ -9423,7 +11832,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "TSV-Hartberg-Grazer-AK-2026-12-05",
@@ -9581,7 +11992,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "AGF-Randers-FC-2026-12-05",
@@ -9768,7 +12181,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Club-Africain-Young-Africans-2026-12-05",
@@ -9942,7 +12357,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "CD-Primeiro-de-Agosto-Raja-Casablanca-2026-12-05",
@@ -10090,7 +12507,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Mamelodi-Sundowns-Polokwane-City-FC-2026-12-05",
@@ -10251,7 +12670,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Sekhukhune-United-FC-AmaZulu-2026-12-05",
@@ -10412,7 +12833,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Willem-II-Feyenoord-Rotterdam-2026-12-05",
@@ -10534,7 +12957,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "C.D.-Nacional-Benfica-2026-12-05",
@@ -10773,7 +13198,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Rayo-Vallecano-Levante-2026-12-05",
@@ -10921,7 +13348,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "CD-Sabadell-Eibar-2026-12-05",
@@ -11030,7 +13459,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "AFC-Bournemouth-Hull-City-2026-12-05",
@@ -11178,7 +13609,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Aston-Villa-Crystal-Palace-2026-12-05",
@@ -11417,7 +13850,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Leeds-United-Ipswich-Town-2026-12-05",
@@ -11604,7 +14039,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Cardiff-City-Lincoln-City-2026-12-05",
@@ -11843,7 +14280,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Charlton-Athletic-Birmingham-City-2026-12-05",
@@ -12004,7 +14443,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Norwich-City-Wrexham-2026-12-05",
@@ -12139,7 +14580,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Portsmouth-West-Bromwich-Albion-2026-12-05",
@@ -12313,7 +14756,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Stoke-City-Queens-Park-Rangers-2026-12-05",
@@ -12448,7 +14893,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Wolverhampton-Wanderers-Southampton-2026-12-05",
@@ -12635,7 +15082,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Peterborough-United-Oxford-United-2026-12-05",
@@ -12809,7 +15258,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Tranmere-Rovers-Salford-City-2026-12-05",
@@ -12983,7 +15434,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Walsall-Crawley-Town-2026-12-05",
@@ -13105,7 +15558,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Chesterfield-Cheltenham-Town-2026-12-05",
@@ -13253,7 +15708,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Colchester-United-Mansfield-Town-2026-12-05",
@@ -13414,7 +15871,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Exeter-City-Stevenage-2026-12-05",
@@ -13614,7 +16073,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Grimsby-Town-Oldham-Athletic-2026-12-05",
@@ -13814,7 +16275,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Port-Vale-Leyton-Orient-2026-12-05",
@@ -14157,7 +16620,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Reading-Stockport-County-2026-12-05",
@@ -14318,7 +16783,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Rochdale-Newport-County-2026-12-05",
@@ -14518,7 +16985,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Rotherham-United-Bristol-Rovers-2026-12-05",
@@ -14653,7 +17122,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Shrewsbury-Town-Burton-Albion-2026-12-05",
@@ -14866,7 +17337,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Wigan-Athletic-Barnsley-2026-12-05",
@@ -15014,7 +17487,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "York-City-Carlisle-United-2026-12-05",
@@ -15214,7 +17689,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Aberdeen-Dundee-United-2026-12-05",
@@ -15362,7 +17839,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Celtic-St-Johnstone-2026-12-05",
@@ -15523,7 +18002,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Dundee-Falkirk-2026-12-05",
@@ -15645,7 +18126,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Motherwell-Kilmarnock-2026-12-05",
@@ -15806,7 +18289,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Aalesund-Bodo/Glimt-2026-12-05",
@@ -15980,7 +18465,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Aldershot-Town-Forest-Green-Rovers-2026-12-05",
@@ -16203,7 +18690,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Solihull-Moors-Eastleigh-2026-12-05",
@@ -16335,7 +18824,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Southend-United-Harrogate-Town-2026-12-05",
@@ -16480,7 +18971,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Tamworth-Altrincham-2026-12-05",
@@ -16651,7 +19144,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Worthing-Boston-United-2026-12-05",
@@ -16861,7 +19356,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Yeovil-Town-Hartlepool-United-2026-12-05",
@@ -16993,7 +19490,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Greenock-Morton-Inverness-Caledonian-Thistle-2026-12-05",
@@ -17180,7 +19679,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Partick-Thistle-Dunfermline-Athletic-2026-12-05",
@@ -17367,7 +19868,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Queen's-Park-Arbroath-2026-12-05",
@@ -17541,7 +20044,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Stenhousemuir-Ayr-United-2026-12-05",
@@ -17754,7 +20259,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Al-Riyadh-Al-Hazem-2026-12-05",
@@ -17980,7 +20487,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "1.-FC-Union-Berlin-Hamburg-SV-2026-12-05",
@@ -18141,7 +20650,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Bayer-Leverkusen-Borussia-Mönchengladbach-2026-12-05",
@@ -18302,7 +20813,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "FC-Augsburg-FC-Cologne-2026-12-05",
@@ -18476,7 +20989,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "RB-Leipzig-Mainz-2026-12-05",
@@ -18637,7 +21152,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "SC-Freiburg-TSG-Hoffenheim-2026-12-05",
@@ -18798,7 +21315,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Zenit-St-Petersburg-FC-Baltika-Kaliningrad-2026-12-05",
@@ -18985,7 +21504,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "FC-Haka-Vantaan-Jalkapalloseura-2026-12-05",
@@ -19038,7 +21559,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Monza-Como-2026-12-05",
@@ -19160,7 +21683,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Cesena-Carrarese-2026-12-05",
@@ -19321,7 +21846,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Mantova-Ascoli-2026-12-05",
@@ -19482,7 +22009,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Modena-Arezzo-2026-12-05",
@@ -19695,7 +22224,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Inter-Kashi-Mohun-Bagan-Super-Giant-2026-12-05",
@@ -19869,7 +22400,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Golden-Arrows-Kruger-United-2026-12-05",
