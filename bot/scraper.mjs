@@ -655,37 +655,28 @@ function determineLeagueStrategy(league, home, away, fHp, fDp, fAp, isBig, hOdds
       strategyAnalysis = `No-Odds Fixture: Avoids cross-tier form guesses — Goals Market (Over 1.5).`;
     }
   } else if (isBig) {
-    const homeLast2 = String(homeFormStr || '').toUpperCase().replace(/[^WDL]/g, '').slice(-2);
-    const awayLast2 = String(awayFormStr || '').toUpperCase().replace(/[^WDL]/g, '').slice(-2);
-    const bothDoubleLoss = homeLast2 === 'LL' && awayLast2 === 'LL';
-    const toughLast2 = new Set(['LD', 'LL', 'LW']);
-    const isToughForm = !bothDoubleLoss && (toughLast2.has(homeLast2) || toughLast2.has(awayLast2));
-    const clearAwayGiant = !bothDoubleLoss && !isToughForm && isAwayOddsFav && fAp >= 55 && (!hasOdds || aOdds <= 1.65);
-    const clearHomeGiant = !bothDoubleLoss && !isToughForm && isHomeOddsFav && fHp >= 55 && (!hasOdds || hOdds <= 1.65);
-    if (bothDoubleLoss) {
-      recommendation = `Under 3.5 Goals`;
-      primarySafe = `Safe: Under 3.5 Goals`;
-      strategyAnalysis = `Blockbuster Slump Guard (${league}): Both clubs come off back-to-back losses (LL vs LL) — tight Under 3.5 Goals buffer.`;
-    } else if (isToughForm) {
-      recommendation = `12 (Home or Away)`;
-      primarySafe = `Safe: 12 (Home or Away)`;
-      strategyAnalysis = `Blockbuster Tough-Form Guard (${league}): Recent LD/LL/LW form makes picking one club risky — 12 (Home or Away).`;
-    } else if (clearAwayGiant && fAp > fHp) {
+    if (isOddsClose || isCoinFlip) {
+      if (isDefensive || isSouthAmericanCups) {
+        recommendation = `Under 3.5 Goals`;
+        primarySafe = `Safe: Under 3.5 Goals`;
+        strategyAnalysis = `Blockbuster Derby (${league}): Heavyweight clash with close odds. Defensive buffer (Under 3.5).`;
+      } else {
+        recommendation = `Over 1.5 Goals`;
+        primarySafe = `Safe: Over 1.5 Goals`;
+        strategyAnalysis = `Blockbuster Clash (${league}): Evenly matched titans, goals market is the winning pick (Over 1.5).`;
+      }
+    } else if (isAwayOddsFav && fAp > fHp) {
       recommendation = `X2 (${away} or Draw)`;
       primarySafe = `Safe: X2 (${away} or Draw)`;
-      strategyAnalysis = `Blockbuster Clash (${league}): Dominant away favorite (${away} ${fAp}% @ ${aOdds}) — X2 Double Chance.`;
-    } else if (clearHomeGiant && fHp > fAp) {
+      strategyAnalysis = `Blockbuster Clash (${league}): ${away} leads for market and model (X2 Double Chance - No blind home bias).`;
+    } else if (isHomeOddsFav && fHp > fAp) {
       recommendation = `1X (${home} or Draw)`;
       primarySafe = `Safe: 1X (${home} or Draw)`;
-      strategyAnalysis = `Blockbuster Clash (${league}): Dominant home favorite (${home} ${fHp}% @ ${hOdds}) — 1X Double Chance.`;
-    } else if (isDefensive || isSouthAmericanCups) {
-      recommendation = `Under 3.5 Goals`;
-      primarySafe = `Safe: Under 3.5 Goals`;
-      strategyAnalysis = `Blockbuster Derby (${league}): Heavyweight clash without a dominant favorite — Under 3.5 buffer instead of picking a side.`;
+      strategyAnalysis = `Blockbuster Clash (${league}): ${home} leads for market and model (1X Double Chance).`;
     } else {
       recommendation = `Over 1.5 Goals`;
       primarySafe = `Safe: Over 1.5 Goals`;
-      strategyAnalysis = `Blockbuster Clash (${league}): Two big teams without a dominant favorite — Goals Market (Over 1.5) instead of favoring one side.`;
+      strategyAnalysis = `Blockbuster Clash (${league}): Market and model disagree on the favourite - Goals Market (Over 1.5).`;
     }
   } else if (isGiantVsChallenger(home, away)) {
     const homeLast2 = String(homeFormStr || '').toUpperCase().replace(/[^WDL]/g, '').slice(-2);
@@ -913,26 +904,7 @@ function determineLeagueStrategy(league, home, away, fHp, fDp, fAp, isBig, hOdds
 
   // ── 8. UNIVERSAL BASELINE ──
   else {
-    const cleanH = String(homeFormStr || '').toUpperCase().replace(/[^WDL]/g, '');
-    const cleanA = String(awayFormStr || '').toUpperCase().replace(/[^WDL]/g, '');
-    const hLast2 = cleanH.slice(-2);
-    const aLast2 = cleanA.slice(-2);
-    const hasWinlessStreak =
-      (cleanH.length >= 4 && !cleanH.includes('W')) ||
-      (cleanA.length >= 4 && !cleanA.includes('W'));
-    const hasToughLast2 =
-      hLast2 === 'LL' || hLast2 === 'LW' || aLast2 === 'LL' || aLast2 === 'LW';
-    const bothWW = hLast2 === 'WW' && aLast2 === 'WW';
-    const tightMarketOdds = hasOdds && hOdds >= 2.00 && aOdds >= 2.00;
-    if (tightMarketOdds && bothWW) {
-      recommendation = `Over 1.5 Goals`;
-      primarySafe = `Safe: Over 1.5 Goals`;
-      strategyAnalysis = `Tight-Odds Form Clash: Both teams enter WW (${hOdds} vs ${aOdds}) — Over 1.5 Goals.`;
-    } else if (tightMarketOdds && (hasWinlessStreak || hasToughLast2)) {
-      recommendation = `Under 3.5 Goals`;
-      primarySafe = `Safe: Under 3.5 Goals`;
-      strategyAnalysis = `Tight-Odds Upset Shield: Volatile recent form meets close pricing (${hOdds} vs ${aOdds}) — Under 3.5 Goals covers home, draw & upset.`;
-    } else if (fHp >= 65 && !isAwayFav) {
+    if (fHp >= 65 && !isAwayFav) {
       recommendation = `${home} to Win (1)`;
       primarySafe = `Safe: 1X (${home} or Draw)`;
       strategyAnalysis = `Clear Home Favorite (${fHp}%): Direct Win.`;
