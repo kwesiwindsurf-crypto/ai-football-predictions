@@ -2088,43 +2088,29 @@
       try {
         // Add cache-busting timestamp to prevent browser HTTP caching of live scores
         const cacheBuster = `?_t=${Date.now()}`;
-        let json = null;
 
-        // Resilient Dual-Stream Fetch:
-        // Try Render live server first with a 3.2s timeout; fallback to Cloudflare Edge CDN (<30ms) if Render is cold or slow
-        try {
-          const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), 3200);
-          const res = await fetch(`${RENDER_API_URL}${cacheBuster}`, { signal: controller.signal });
-          clearTimeout(timer);
-          if (res.ok) json = await res.json();
-        } catch (_) {}
+        // 1. Instant Edge Load: Fetch Cloudflare Edge (<30ms) + lightweight alltime_stats.json (<4KB)
+        //    in parallel so today's predictions & the all-time scorecard paint immediately.
+        let json = null;
+        let quickStats = null;
+        const [cfResult, statsResult] = await Promise.allSettled([
+          fetch(`${CF_API_URL}${cacheBuster}`).then(r => r.ok ? r.json() : null),
+          fetch(`./data/alltime_stats.json${cacheBuster}`).then(r => r.ok ? r.json() : null),
+        ]);
+        if (cfResult.status === 'fulfilled') json = cfResult.value;
+        if (statsResult.status === 'fulfilled') quickStats = statsResult.value;
 
         if (!json || (!json.matchesData && !json.matches)) {
           try {
-            const cfRes = await fetch(`${CF_API_URL}${cacheBuster}`);
-            if (cfRes.ok) json = await cfRes.json();
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 4500);
+            const res = await fetch(`${RENDER_API_URL}${cacheBuster}`, { signal: controller.signal });
+            clearTimeout(timer);
+            if (res.ok) json = await res.json();
           } catch (_) {}
         }
 
         if (!json) throw new Error('Unable to reach data servers');
-
-        const rollingMatches = json.matchesData?.matches || json.matches || [];
-        datasetLastUpdated = json.matchesData?.lastUpdated || null;
-        const historicalMatches = Array.isArray(json.historicalMatches) ? json.historicalMatches : [];
-
-        // Also fetch static history archive if available
-        let staticHistory = [];
-        try {
-          const sRes = await fetch('./data/history.json');
-          if (sRes.ok) staticHistory = await sRes.json();
-        } catch (_) {}
-
-        // Merge all matches (static history + Cloudflare historical + live rolling).
-        // Merging is field-level: a fresher record must never blank out a value it
-        // does not have. ESPN erases prices at kickoff, so a later snapshot can
-        // legitimately arrive with null odds — the archived one keeps the price.
-        const matchMap = new Map();
 
         // >>> match-merge (kept self-contained: tests extract this block)
         const isBlank = (v) => v === null || v === undefined || v === '';
@@ -2159,22 +2145,6 @@
         };
         // <<< match-merge
 
-        const putMatch = (m) => {
-          if (!m || !m.id) return;
-          matchMap.set(m.id, mergeMatch(matchMap.get(m.id), m));
-        };
-
-        // 1. Add historical records
-        [...staticHistory, ...historicalMatches].forEach(putMatch);
-
-        // 2. Overlay live rolling records (fresher status/score, without data loss)
-        rollingMatches.forEach(putMatch);
-
-        const rawMatches = Array.from(matchMap.values());
-
-        // Older runs let women's / youth competitions through. Hide them here so
-        // the scorecard, vault and history stay men's-only without touching the
-        // archived JSON.
         const EXCLUDED_LEAGUE_WORDS = [
           'women', 'woman', 'femenina', 'femenil', 'feminine', 'femminile',
           'féminine', 'feminin', 'frauen', 'dames', 'femmes', 'ladies',
@@ -2189,25 +2159,67 @@
           return EXCLUDED_LEAGUE_WORDS.some(w => s.includes(w)) ||
                  EXCLUDED_LEAGUE_PATTERNS.some(re => re.test(s));
         };
-        const cleanMatches = rawMatches.filter(m => !isExcludedLeagueName(m.league));
 
-        allMatches = cleanMatches.map(m => {
-          const rec = m.prediction?.recommendation || '';
-          const evalRes = (m.status === 'finished' || m.statusShort === 'FT')
-            ? evaluatePrediction(rec, m.homeScore, m.awayScore, m.homeTeam, m.awayTeam)
-            : { result: 'PENDING', isDraw: false };
-          return {
-            ...m,
-            evalResult: evalRes.result,
-            isDraw: evalRes.isDraw
+        const applyDataset = (staticHistory, liveJson) => {
+          const rolling = liveJson.matchesData?.matches || liveJson.matches || [];
+          datasetLastUpdated = liveJson.matchesData?.lastUpdated || datasetLastUpdated;
+          const hist = Array.isArray(liveJson.historicalMatches) ? liveJson.historicalMatches : [];
+          const matchMap = new Map();
+          const putMatch = (m) => {
+            if (!m || !m.id) return;
+            matchMap.set(m.id, mergeMatch(matchMap.get(m.id), m));
           };
-        });
+          [...staticHistory, ...hist].forEach(putMatch);
+          rolling.forEach(putMatch);
 
-        populateLeagueDropdown();
-        updateScorecard();
-        updateDateFilterCounts();
-        renderFeaturedBankers();
-        renderMatches();
+          const cleanMatches = Array.from(matchMap.values()).filter(m => !isExcludedLeagueName(m.league));
+          allMatches = cleanMatches.map(m => {
+            const rec = m.prediction?.recommendation || '';
+            const evalRes = (m.status === 'finished' || m.statusShort === 'FT')
+              ? evaluatePrediction(rec, m.homeScore, m.awayScore, m.homeTeam, m.awayTeam)
+              : { result: 'PENDING', isDraw: false };
+            return { ...m, evalResult: evalRes.result, isDraw: evalRes.isDraw };
+          });
+
+          populateLeagueDropdown();
+          updateScorecard();
+          if (staticHistory.length === 0 && quickStats && quickStats.settledBets > 0) {
+            const acc = Math.round(quickStats.winRate || 0);
+            const accEl = document.getElementById('tracker-accuracy');
+            const winEl = document.getElementById('tracker-wins');
+            const lossEl = document.getElementById('tracker-losses');
+            const ringEl = document.getElementById('radial-progress-bar');
+            if (accEl) accEl.innerText = `${acc}%`;
+            if (winEl) winEl.innerText = quickStats.wins ?? 0;
+            if (lossEl) lossEl.innerText = quickStats.losses ?? 0;
+            if (ringEl) ringEl.style.strokeDashoffset = 219.9 - (219.9 * (acc / 100));
+          }
+          updateDateFilterCounts();
+          renderFeaturedBankers();
+          renderMatches();
+        };
+
+        // Paint predictions immediately from Cloudflare Edge (<100ms)
+        applyDataset([], json);
+        if (loading) loading.style.display = 'none';
+
+        // 2. Background Upgrade: fetch Render live deltas + full 23MB history.json
+        //    without blocking initial predictions render.
+        Promise.allSettled([
+          fetch(`${RENDER_API_URL}${cacheBuster}`).then(r => r.ok ? r.json() : null),
+          fetch('./data/history.json').then(r => r.ok ? r.json() : []),
+        ]).then(([renderRes, histRes]) => {
+          const liveJson = (renderRes.status === 'fulfilled' && renderRes.value && (renderRes.value.matchesData || renderRes.value.matches))
+            ? renderRes.value
+            : json;
+          const staticHist = (histRes.status === 'fulfilled' && Array.isArray(histRes.value))
+            ? histRes.value
+            : [];
+          if (liveJson !== json || staticHist.length > 0) {
+            applyDataset(staticHist, liveJson);
+          }
+        }).catch(() => {});
+
         if (force) {
           triggerHaptic('success');
           showToast('Data synchronized successfully!');
