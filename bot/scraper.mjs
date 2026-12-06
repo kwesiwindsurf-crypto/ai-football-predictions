@@ -2254,6 +2254,14 @@ function buildAllTimeStats(historicalMatches) {
       if (imp > 0) odds = Number(Math.min(5, Math.max(1.05, 1 / imp)).toFixed(2));
     }
     decided.push({
+      id: m.id,
+      homeTeam: m.homeTeam,
+      awayTeam: m.awayTeam,
+      homeScore: m.homeScore,
+      awayScore: m.awayScore,
+      pick: rec,
+      conf: pickConfidence(m),
+      hasOdds: (m.homeOdds || 0) > 0 && (m.awayOdds || 0) > 0,
       date: m.date,
       league: m.league || '',
       won: ev.result === 'WON',
@@ -2330,6 +2338,36 @@ function buildAllTimeStats(historicalMatches) {
     }
   }
 
+  // Top 2 free picks per day for the last 20 days so All-Time -> Your Picks
+  // shows the full recent free pick track record (~40 picks, ~6 KB).
+  const byDay = new Map();
+  for (const d of decided) {
+    if (!d.hasOdds || !d.date) continue;
+    const day = String(d.date).slice(0, 10);
+    if (!byDay.has(day)) byDay.set(day, []);
+    byDay.get(day).push(d);
+  }
+  const recentFreePicks = [];
+  const sortedDays = Array.from(byDay.keys()).sort((a, b) => b.localeCompare(a)).slice(0, 20);
+  for (const day of sortedDays) {
+    const dayPicks = byDay.get(day).sort((a, b) => b.conf - a.conf).slice(0, 2);
+    for (const p of dayPicks) {
+      recentFreePicks.push({
+        id: p.id,
+        homeTeam: p.homeTeam,
+        awayTeam: p.awayTeam,
+        league: p.league,
+        date: p.date,
+        pick: p.pick,
+        odds: p.odds,
+        homeScore: p.homeScore,
+        awayScore: p.awayScore,
+        status: p.won ? 'won' : 'lost',
+        profit: p.profit,
+      });
+    }
+  }
+
   return {
     updatedAt: new Date().toISOString(),
     settledBets,
@@ -2344,6 +2382,7 @@ function buildAllTimeStats(historicalMatches) {
     recentForm,
     topWinningLeagues,
     progression,
+    recentFreePicks,
   };
 }
 
