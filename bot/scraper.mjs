@@ -1327,10 +1327,21 @@ function parseEspnEvent(ev, leagueLabel, leagueSlug) {
   };
 }
 
+function hasRolledBackGuard(prediction) {
+  const analysis = String(prediction?.analysis || '');
+  return (
+    analysis.includes('Blockbuster Tough-Form Guard') ||
+    analysis.includes('Blockbuster Slump Guard') ||
+    analysis.includes('Tight-Odds Upset Shield') ||
+    analysis.includes('Tight-Odds Form Clash')
+  );
+}
+
 function freezeFinishedMatches(matches, persistedMatches) {
   const finishedById = new Map();
   for (const m of persistedMatches) {
     if (!m || (m.status !== 'finished' && m.statusShort !== 'FT')) continue;
+    if (hasRolledBackGuard(m.prediction)) continue;
     finishedById.set(m.id, m);
   }
 
@@ -1871,13 +1882,29 @@ function preservePredictionLock(m, existing, isPosted, nowMs = Date.now()) {
   if (kickedOff || oddsErased || isPosted) {
     // Prediction and prices must come from the same pre-match snapshot. In
     // particular, late prices cannot repair a prediction made without odds.
-    m.prediction = existing.prediction;
     m.homeOdds = existing.homeOdds ?? null;
     m.drawOdds = existing.drawOdds ?? null;
     m.awayOdds = existing.awayOdds ?? null;
     m.oddsRating = existing.oddsRating ?? null;
     if (existing.h2hSummary != null) {
       m.h2hSummary = existing.h2hSummary;
+    }
+    if (hasRolledBackGuard(existing.prediction)) {
+      m.prediction = makePrediction(
+        m.homeTeam,
+        m.awayTeam,
+        m.homeOdds,
+        m.drawOdds,
+        m.awayOdds,
+        m.league,
+        m.homeForm,
+        m.awayForm,
+        m.h2hSummary,
+        m.homeRecord,
+        m.awayRecord
+      );
+    } else {
+      m.prediction = existing.prediction;
     }
   }
   if (!m.matchUrl && existing.matchUrl) m.matchUrl = existing.matchUrl;
