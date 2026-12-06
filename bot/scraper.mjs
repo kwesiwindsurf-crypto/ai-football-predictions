@@ -2522,6 +2522,120 @@ async function main() {
   historicalMatches.sort((a, b) => new Date(b.date) - new Date(a.date));
   console.log(`\n  Permanent historical archive: ${historicalMatches.length} total matches preserved for the website.`);
 
+function buildAllTimeStats(historicalMatches) {
+  const decided = [];
+  for (const m of historicalMatches) {
+    if (!m || (m.status !== 'finished' && m.statusShort !== 'FT')) continue;
+    const rec = m.prediction?.recommendation;
+    if (!rec) continue;
+    const ev = evaluatePrediction(rec, m.homeScore, m.awayScore, m.homeTeam, m.awayTeam);
+    if (ev.result !== 'WON' && ev.result !== 'LOST') continue;
+    let odds = 1.85;
+    const rl = rec.toLowerCase();
+    if (rl.includes('to win (1)') && m.homeOdds > 1) odds = m.homeOdds;
+    else if (rl.includes('to win (2)') && m.awayOdds > 1) odds = m.awayOdds;
+    else if (rl.includes('draw') && !rl.includes('or draw') && m.drawOdds > 1) odds = m.drawOdds;
+    else if (rl.startsWith('1x') && m.homeOdds > 1 && m.drawOdds > 1) {
+      const imp = 1 / m.homeOdds + 1 / m.drawOdds;
+      if (imp > 0) odds = Number(Math.min(5, Math.max(1.05, 1 / imp)).toFixed(2));
+    } else if (rl.startsWith('x2') && m.awayOdds > 1 && m.drawOdds > 1) {
+      const imp = 1 / m.awayOdds + 1 / m.drawOdds;
+      if (imp > 0) odds = Number(Math.min(5, Math.max(1.05, 1 / imp)).toFixed(2));
+    }
+    decided.push({
+      date: m.date,
+      league: m.league || '',
+      won: ev.result === 'WON',
+      odds,
+      profit: ev.result === 'WON' ? Number((odds - 1).toFixed(2)) : -1.0,
+    });
+  }
+
+  decided.sort((a, b) => new Date(a.date) - new Date(b.date));
+
+  let wins = 0;
+  let losses = 0;
+  let netProfit = 0;
+  let oddsSum = 0;
+  const leagueMap = new Map();
+  const allPoints = [];
+
+  for (let i = 0; i < decided.length; i++) {
+    const d = decided[i];
+    if (d.won) wins++;
+    else losses++;
+    netProfit += d.profit;
+    oddsSum += d.odds;
+    if (d.league) {
+      const cur = leagueMap.get(d.league) || { wins: 0, losses: 0 };
+      if (d.won) cur.wins++;
+      else cur.losses++;
+      leagueMap.set(d.league, cur);
+    }
+    const total = i + 1;
+    allPoints.push({
+      date: d.date,
+      cumulativeUnits: Number(netProfit.toFixed(2)),
+      runningWinRate: Number(((wins / total) * 100).toFixed(1)),
+      totalBets: total,
+    });
+  }
+
+  const settledBets = wins + losses;
+  const winRate = settledBets > 0 ? Number(((wins / settledBets) * 100).toFixed(1)) : 0;
+  const roi = settledBets > 0 ? Number(((netProfit / settledBets) * 100).toFixed(1)) : 0;
+  const averageOdds = settledBets > 0 ? Number((oddsSum / settledBets).toFixed(2)) : 0;
+
+  let currentStreak = 0;
+  if (decided.length > 0) {
+    const lastWon = decided[decided.length - 1].won;
+    for (let i = decided.length - 1; i >= 0; i--) {
+      if (decided[i].won === lastWon) currentStreak++;
+      else break;
+    }
+    if (!lastWon) currentStreak = -currentStreak;
+  }
+
+  const recentForm = decided.slice(-5).reverse().map(d => (d.won ? 'W' : 'L'));
+
+  const topWinningLeagues = Array.from(leagueMap.entries())
+    .filter(([, v]) => v.wins > 0)
+    .map(([league, v]) => ({
+      league,
+      wins: v.wins,
+      losses: v.losses,
+      winRate: Number(((v.wins / (v.wins + v.losses)) * 100).toFixed(1)),
+    }))
+    .sort((a, b) => (b.wins - a.wins) || (b.winRate - a.winRate))
+    .slice(0, 7);
+
+  // Sample up to 40 progression points evenly so the file stays < 4 KB
+  let progression = allPoints;
+  if (allPoints.length > 40) {
+    progression = [];
+    const step = (allPoints.length - 1) / 39;
+    for (let i = 0; i < 40; i++) {
+      progression.push(allPoints[Math.round(i * step)]);
+    }
+  }
+
+  return {
+    updatedAt: new Date().toISOString(),
+    settledBets,
+    wins,
+    losses,
+    voids: 0,
+    winRate,
+    netProfit: Number(netProfit.toFixed(2)),
+    roi,
+    averageOdds,
+    currentStreak,
+    recentForm,
+    topWinningLeagues,
+    progression,
+  };
+}
+
   // Write history to docs/data/history.json for persistent Git storage
   try {
     const docsDataDir = path.join(__dirname, '..', 'docs', 'data');
@@ -2529,6 +2643,9 @@ async function main() {
     const historyFilePath = path.join(docsDataDir, 'history.json');
     fs.writeFileSync(historyFilePath, JSON.stringify(historicalMatches, null, 2));
     console.log(`  Updated ${historyFilePath}`);
+    const statsFilePath = path.join(docsDataDir, 'alltime_stats.json');
+    fs.writeFileSync(statsFilePath, JSON.stringify(buildAllTimeStats(historicalMatches)));
+    console.log(`  Updated ${statsFilePath}`);
   } catch (err) {
     console.warn('  Could not write docs/data/history.json:', err.message);
   }
