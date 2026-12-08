@@ -69,7 +69,7 @@ let previousScoresMap = new Map(); // id -> { homeScore, awayScore }
 let isPolling = false;
 let lastPollAttemptMs = 0;
 
-const FT_MEMORY_GRACE_MS = 15 * 60 * 1000; // Keep FT in RAM 15m so clients catch FT, then evict
+const FT_MEMORY_GRACE_MS = 12 * 60 * 60 * 1000; // Keep today's FT in RAM 12h so every user sees FT, then evict
 
 // Keep only live games (including yesterday's spillover) and upcoming matches
 // kicking off soon (-4h..+6h). Already-FT/postponed/cancelled games stay on
@@ -450,6 +450,11 @@ function extractTeamLogo(compObj) {
     // ── Update In-Memory Match Records for Flutter ──
     const existingMatches = soccerData.matchesData?.matches || [];
     for (const m of existingMatches) {
+      if (m.status === 'finished' || m.statusShort === 'FT' ||
+          m.status === 'postponed' || m.status === 'cancelled') {
+        if (!m._ftAt) m._ftAt = nowMs;
+        continue;
+      }
       const slugKey = `${m.homeTeam}-${m.awayTeam}`.replace(/\s+/g, '-').toLowerCase();
       const normKey = `${(m.homeTeam || '').toLowerCase().replace(/[^a-z0-9]/g, '')}-${(m.awayTeam || '').toLowerCase().replace(/[^a-z0-9]/g, '')}`;
       const mDateKey = (m.date || '').slice(0, 10);
