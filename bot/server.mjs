@@ -10,7 +10,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 // ─── Environment & Config ────────────────────────────────────────────────────
 const PORT = process.env.PORT || 3000;
 const CLOUDFLARE_SEED_URL = process.env.CLOUDFLARE_SEED_URL || 'https://ai-football-bot.xantechs00.workers.dev';
-const POLL_INTERVAL_MS = 45 * 1000; // Poll ESPN every 45 seconds when live (0 quota!)
+const POLL_INTERVAL_MS = 30 * 1000; // Poll ESPN every 30 seconds in memory (0 quota!)
 // A record still flagged live this long after kickoff, and absent from ESPN's board, is over.
 const MAX_LIVE_DURATION_MS = 3 * 60 * 60 * 1000;
 
@@ -68,6 +68,8 @@ let soccerData = {
 let previousScoresMap = new Map(); // id -> { homeScore, awayScore }
 let isPolling = false;
 let lastPollAttemptMs = 0;
+let lastKvSyncMs = Date.now();
+const KV_RESEED_INTERVAL_MS = 30 * 60 * 1000; // Check Cloudflare KV every 30m for newly scraped fixtures
 
 const FT_MEMORY_GRACE_MS = 12 * 60 * 60 * 1000; // Keep FT in RAM 12h so new users always catch FT, then evict
 
@@ -82,7 +84,7 @@ function filterLiveWindowMatches(matches, nowMs = Date.now()) {
     if (!m) return false;
     if (m.status === 'live') return true;
     if (m.status === 'finished' || m.statusShort === 'FT' ||
-        m.status === 'postponed' || m.status === 'cancelled') {
+      m.status === 'postponed' || m.status === 'cancelled') {
       return false;
     }
     const ms = m.date ? Date.parse(m.date) : NaN;
@@ -165,7 +167,26 @@ function initScoresMap() {
   }
 }
 
-// ─── Live Poller Engine (Runs in RAM every 30 seconds) ─────────────────────────
+async function syncNewFixturesFromKv(nowMs = Date.now()) {
+  try {
+    const data = await safeFetchJson(CLOUDFLARE_SEED_URL, 12000);
+    const incoming = data?.matchesData?.matches;
+    if (!Array.isArray(incoming) || incoming.length === 0) return;
+
+    const current = soccerData.matchesData?.matches || [];
+    const existingIds = new Set(current.map(m => String(m.id)));
+    const fresh = filterLiveWindowMatches(incoming, nowMs).filter(m => !existingIds.has(String(m.id)));
+    if (fresh.length > 0) {
+      soccerData.matchesData.matches = [...current, ...fresh];
+      for (const m of fresh) {
+        if (m.id) previousScoresMap.set(String(m.id), { homeScore: m.homeScore || 0, awayScore: m.awayScore || 0 });
+      }
+      console.log(`🔄 Merged ${fresh.length} new fixture(s) from Cloudflare KV into Render RAM.`);
+    }
+  } catch (_) {}
+}
+
+// ─── Live Poller Engine (Runs in RAM every 45s when active, 5m when idle) ─────
 async function pollLiveScores() {
   if (isPolling) return;
   isPolling = true;
@@ -175,6 +196,10 @@ async function pollLiveScores() {
     if (!soccerData.matchesData?.matches || soccerData.matchesData.matches.length === 0) {
       console.log('⚠️ RAM empty before poll, seeding from Cloudflare KV...');
       await seedInitialData(2);
+      lastKvSyncMs = Date.now();
+    } else if (Date.now() - lastKvSyncMs >= KV_RESEED_INTERVAL_MS) {
+      lastKvSyncMs = Date.now();
+      await syncNewFixturesFromKv(lastKvSyncMs);
     }
 
     const now = new Date();
@@ -252,46 +277,46 @@ async function pollLiveScores() {
       const slugKey = `${homeTeam}-${awayTeam}`.replace(/\s+/g, '-').toLowerCase();
       const normKey = `${homeTeam.toLowerCase().replace(/[^a-z0-9]/g, '')}-${awayTeam.toLowerCase().replace(/[^a-z0-9]/g, '')}`;
 
-// ─── Extract Team Telemetry Statistics Helper ──────────────────────────────
-function extractTeamStats(statistics) {
-  if (!Array.isArray(statistics)) return {};
-  const map = {};
-  for (const s of statistics) {
-    if (s.name && s.displayValue !== undefined) {
-      map[s.name] = s.displayValue;
-    }
-  }
-  return {
-    possession: parseFloat(map.possessionPct || '0') || 0,
-    shots: parseInt(map.totalShots || '0', 10) || 0,
-    shotsOnTarget: parseInt(map.shotsOnTarget || '0', 10) || 0,
-    corners: parseInt(map.wonCorners || '0', 10) || 0,
-    fouls: parseInt(map.foulsCommitted || '0', 10) || 0,
-    yellowCards: parseInt(map.yellowCards || '0', 10) || 0,
-    redCards: parseInt(map.redCards || '0', 10) || 0,
-    saves: parseInt(map.saves || '0', 10) || 0,
-    offsides: parseInt(map.offsides || '0', 10) || 0,
-    accuratePasses: parseInt(map.accuratePasses || '0', 10) || 0,
-    totalPasses: parseInt(map.totalPasses || '0', 10) || 0,
-    passAccuracy: parseFloat(map.passPct || '0') ? Math.round(parseFloat(map.passPct) * (parseFloat(map.passPct) <= 1 ? 100 : 1)) : 0,
-    tackles: parseInt(map.effectiveTackles || map.totalTackles || '0', 10) || 0,
-    interceptions: parseInt(map.interceptions || '0', 10) || 0,
-  };
-}
+      // ─── Extract Team Telemetry Statistics Helper ──────────────────────────────
+      function extractTeamStats(statistics) {
+        if (!Array.isArray(statistics)) return {};
+        const map = {};
+        for (const s of statistics) {
+          if (s.name && s.displayValue !== undefined) {
+            map[s.name] = s.displayValue;
+          }
+        }
+        return {
+          possession: parseFloat(map.possessionPct || '0') || 0,
+          shots: parseInt(map.totalShots || '0', 10) || 0,
+          shotsOnTarget: parseInt(map.shotsOnTarget || '0', 10) || 0,
+          corners: parseInt(map.wonCorners || '0', 10) || 0,
+          fouls: parseInt(map.foulsCommitted || '0', 10) || 0,
+          yellowCards: parseInt(map.yellowCards || '0', 10) || 0,
+          redCards: parseInt(map.redCards || '0', 10) || 0,
+          saves: parseInt(map.saves || '0', 10) || 0,
+          offsides: parseInt(map.offsides || '0', 10) || 0,
+          accuratePasses: parseInt(map.accuratePasses || '0', 10) || 0,
+          totalPasses: parseInt(map.totalPasses || '0', 10) || 0,
+          passAccuracy: parseFloat(map.passPct || '0') ? Math.round(parseFloat(map.passPct) * (parseFloat(map.passPct) <= 1 ? 100 : 1)) : 0,
+          tackles: parseInt(map.effectiveTackles || map.totalTackles || '0', 10) || 0,
+          interceptions: parseInt(map.interceptions || '0', 10) || 0,
+        };
+      }
 
-function extractTeamLogo(compObj) {
-  if (!compObj || !compObj.team) return '';
-  const t = compObj.team;
-  if (t.logo && typeof t.logo === 'string' && t.logo.startsWith('http')) return t.logo;
-  if (Array.isArray(t.logos) && t.logos.length > 0) {
-    const href = t.logos[0]?.href;
-    if (href && typeof href === 'string' && href.startsWith('http')) return href;
-  }
-  if (t.id) {
-    return `https://a.espncdn.com/i/teamlogos/soccer/500/${t.id}.png`;
-  }
-  return '';
-}
+      function extractTeamLogo(compObj) {
+        if (!compObj || !compObj.team) return '';
+        const t = compObj.team;
+        if (t.logo && typeof t.logo === 'string' && t.logo.startsWith('http')) return t.logo;
+        if (Array.isArray(t.logos) && t.logos.length > 0) {
+          const href = t.logos[0]?.href;
+          if (href && typeof href === 'string' && href.startsWith('http')) return href;
+        }
+        if (t.id) {
+          return `https://a.espncdn.com/i/teamlogos/soccer/500/${t.id}.png`;
+        }
+        return '';
+      }
 
       const homeId = String(home?.id || '');
       const details = comp.details || [];
@@ -456,14 +481,14 @@ function extractTeamLogo(compObj) {
       const mDateKey = (m.date || '').slice(0, 10);
       const mDateMs = m.date ? Date.parse(m.date) : NaN;
       const live = (m.espnEventId && liveSnapshot.get(String(m.espnEventId))) ||
-                   liveSnapshot.get(String(m.id)) ||
-                   (mDateKey && liveSnapshot.get(`${slugKey}-${mDateKey}`)) ||
-                   (!Number.isNaN(mDateMs)
-                     ? (liveByTeams.get(normKey) || []).find(cand => {
-                         const cMs = cand.date ? Date.parse(cand.date) : NaN;
-                         return !Number.isNaN(cMs) && Math.abs(mDateMs - cMs) <= 18 * 3600 * 1000;
-                       })
-                     : null);
+        liveSnapshot.get(String(m.id)) ||
+        (mDateKey && liveSnapshot.get(`${slugKey}-${mDateKey}`)) ||
+        (!Number.isNaN(mDateMs)
+          ? (liveByTeams.get(normKey) || []).find(cand => {
+            const cMs = cand.date ? Date.parse(cand.date) : NaN;
+            return !Number.isNaN(cMs) && Math.abs(mDateMs - cMs) <= 18 * 3600 * 1000;
+          })
+          : null);
 
       if (live) {
         m.homeScore = live.homeScore;
@@ -508,7 +533,7 @@ function extractTeamLogo(compObj) {
       }
 
       if (m.status === 'finished' || m.statusShort === 'FT' ||
-          m.status === 'postponed' || m.status === 'cancelled') {
+        m.status === 'postponed' || m.status === 'cancelled') {
         if (!m._ftAt) m._ftAt = nowMs;
       }
     }
