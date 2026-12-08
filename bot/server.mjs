@@ -10,7 +10,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 // ─── Environment & Config ────────────────────────────────────────────────────
 const PORT = process.env.PORT || 3000;
 const CLOUDFLARE_SEED_URL = process.env.CLOUDFLARE_SEED_URL || 'https://ai-football-bot.xantechs00.workers.dev';
-const POLL_INTERVAL_MS = 30 * 1000; // Poll ESPN every 30 seconds in memory (0 quota!)
+const POLL_INTERVAL_MS = 45 * 1000; // Poll ESPN every 45 seconds when live (0 quota!)
 // A record still flagged live this long after kickoff, and absent from ESPN's board, is over.
 const MAX_LIVE_DURATION_MS = 3 * 60 * 60 * 1000;
 
