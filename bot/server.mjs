@@ -69,15 +69,22 @@ let previousScoresMap = new Map(); // id -> { homeScore, awayScore }
 let isPolling = false;
 let lastPollAttemptMs = 0;
 
-// Keep only live games, yesterday-spillover games (last 30h), and matches
-// kicking off within the next 6h — drops multi-day future slates from RAM.
+const FT_MEMORY_GRACE_MS = 15 * 60 * 1000; // Keep FT in RAM 15m so clients catch FT, then evict
+
+// Keep only live games (including yesterday's spillover) and upcoming matches
+// kicking off soon (-4h..+6h). Already-FT/postponed/cancelled games stay on
+// Cloudflare KV and are excluded from Render's live RAM.
 function filterLiveWindowMatches(matches, nowMs = Date.now()) {
   if (!Array.isArray(matches)) return [];
-  const minMs = nowMs - 30 * 60 * 60 * 1000;
+  const minMs = nowMs - 4 * 60 * 60 * 1000;
   const maxMs = nowMs + 6 * 60 * 60 * 1000;
   return matches.filter(m => {
     if (!m) return false;
     if (m.status === 'live') return true;
+    if (m.status === 'finished' || m.statusShort === 'FT' ||
+        m.status === 'postponed' || m.status === 'cancelled') {
+      return false;
+    }
     const ms = m.date ? Date.parse(m.date) : NaN;
     if (Number.isNaN(ms)) return false;
     return ms >= minMs && ms <= maxMs;
@@ -498,6 +505,24 @@ function extractTeamLogo(compObj) {
           staleLiveDemoted++;
         }
       }
+
+      if (m.status === 'finished' || m.statusShort === 'FT' ||
+          m.status === 'postponed' || m.status === 'cancelled') {
+        if (!m._ftAt) m._ftAt = nowMs;
+      }
+    }
+
+    // Evict FT/postponed matches from RAM once the 15m grace window expires
+    const beforeCount = existingMatches.length;
+    soccerData.matchesData.matches = existingMatches.filter(m => {
+      if (!m._ftAt) return true;
+      const keep = (nowMs - m._ftAt) < FT_MEMORY_GRACE_MS;
+      if (!keep && m.id) previousScoresMap.delete(String(m.id));
+      return keep;
+    });
+    const evictedFt = beforeCount - soccerData.matchesData.matches.length;
+    if (evictedFt > 0) {
+      console.log(`🗑️ Evicted ${evictedFt} finished match(es) from Render RAM (active in RAM: ${soccerData.matchesData.matches.length}).`);
     }
 
     if (staleLiveDemoted > 0) {
