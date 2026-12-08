@@ -67,6 +67,22 @@ let soccerData = {
 
 let previousScoresMap = new Map(); // id -> { homeScore, awayScore }
 let isPolling = false;
+let lastPollAttemptMs = 0;
+
+// Keep only live games, yesterday-spillover games (last 30h), and matches
+// kicking off within the next 6h — drops multi-day future slates from RAM.
+function filterLiveWindowMatches(matches, nowMs = Date.now()) {
+  if (!Array.isArray(matches)) return [];
+  const minMs = nowMs - 30 * 60 * 60 * 1000;
+  const maxMs = nowMs + 6 * 60 * 60 * 1000;
+  return matches.filter(m => {
+    if (!m) return false;
+    if (m.status === 'live') return true;
+    const ms = m.date ? Date.parse(m.date) : NaN;
+    if (Number.isNaN(ms)) return false;
+    return ms >= minMs && ms <= maxMs;
+  });
+}
 
 // ─── Safe Network Fetch Helper ────────────────────────────────────────────────
 async function safeFetchJson(url, timeoutMs = 25000) {
@@ -97,8 +113,10 @@ async function seedInitialData(retries = 3) {
     try {
       const data = await safeFetchJson(CLOUDFLARE_SEED_URL, 12000);
       if (data && data.matchesData && Array.isArray(data.matchesData.matches) && data.matchesData.matches.length > 0) {
+        const total = data.matchesData.matches.length;
+        data.matchesData.matches = filterLiveWindowMatches(data.matchesData.matches);
         soccerData = data;
-        console.log(`✅ Seeded ${soccerData.matchesData.matches.length} matches from Cloudflare KV (attempt ${attempt}).`);
+        console.log(`✅ Seeded ${soccerData.matchesData.matches.length}/${total} active-window matches from Cloudflare KV (attempt ${attempt}).`);
         initScoresMap();
         return true;
       }
@@ -153,6 +171,21 @@ async function pollLiveScores() {
     }
 
     const now = new Date();
+    const nowMs = now.getTime();
+    const activeWindow = soccerData.matchesData?.matches || [];
+    const hasActiveOrSoon = activeWindow.some(m => {
+      if (m.status === 'live') return true;
+      if (m.status === 'notStarted' && m.date) {
+        const ms = Date.parse(m.date);
+        return !Number.isNaN(ms) && ms <= nowMs + 15 * 60 * 1000 && ms >= nowMs - 4 * 60 * 60 * 1000;
+      }
+      return false;
+    });
+    // Quiet-hours throttle: only poll every 5 min when nothing is live or <15m to kickoff
+    if (!hasActiveOrSoon && nowMs - lastPollAttemptMs < 5 * 60 * 1000) {
+      return;
+    }
+    lastPollAttemptMs = nowMs;
 
     // No `dates=` param: ESPN picks the board from its own day boundary (US Eastern).
     // Pinning dates=<UTC day> hid every match that kicks off after 00:00 UTC, which froze
@@ -627,6 +660,9 @@ const server = http.createServer(async (req, res) => {
       try {
         const payload = JSON.parse(body);
         if (payload.matchesData) {
+          if (Array.isArray(payload.matchesData.matches)) {
+            payload.matchesData.matches = filterLiveWindowMatches(payload.matchesData.matches);
+          }
           soccerData = payload;
           initScoresMap();
           res.writeHead(200, headers);
