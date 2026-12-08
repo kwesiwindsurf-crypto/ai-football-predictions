@@ -69,7 +69,7 @@ let previousScoresMap = new Map(); // id -> { homeScore, awayScore }
 let isPolling = false;
 
 // ─── Safe Network Fetch Helper ────────────────────────────────────────────────
-async function safeFetchJson(url, timeoutMs = 8000) {
+async function safeFetchJson(url, timeoutMs = 25000) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -168,8 +168,7 @@ async function pollLiveScores() {
     const allEvents = results.flat();
 
     if (allEvents.length === 0) {
-      soccerData.matchesData.hasLiveGame = false;
-      return;
+      console.warn('⚠️ ESPN returned 0 events across watched leagues (running stale-live check only).');
     }
 
     let hasLiveGame = false;
