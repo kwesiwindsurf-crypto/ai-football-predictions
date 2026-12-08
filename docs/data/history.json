@@ -236,7 +236,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "West-Ham-United-Middlesbrough-2026-12-08",
@@ -371,7 +373,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "AEK-Athens-Galatasaray-2026-12-08",
@@ -649,7 +653,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "AS-Roma-Sporting-CP-2026-12-08",
@@ -849,7 +855,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Aston-Villa-Paris-Saint-Germain-2026-12-08",
@@ -1010,7 +1018,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Barcelona-Manchester-City-2026-12-08",
@@ -1158,7 +1168,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Bayern-Munich-Slavia-Prague-2026-12-08",
@@ -1345,7 +1357,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Manchester-United-RB-Leipzig-2026-12-08",
@@ -1519,7 +1533,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Napoli-Club-Brugge-2026-12-08",
@@ -1719,7 +1735,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Blackburn-Rovers-Norwich-City-2026-12-08",
@@ -1932,7 +1950,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Millwall-Sheffield-United-2026-12-08",
@@ -2145,7 +2165,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Queens-Park-Rangers-Wolverhampton-Wanderers-2026-12-08",
@@ -2254,7 +2276,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Swansea-City-Bolton-Wanderers-2026-12-08",
@@ -2415,7 +2439,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "West-Bromwich-Albion-Cardiff-City-2026-12-08",
@@ -2550,7 +2576,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Wrexham-Charlton-Athletic-2026-12-08",
@@ -2685,7 +2713,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Aldershot-Town-Altrincham-2026-12-08",
@@ -2765,7 +2795,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Eastleigh-AFC-Hornchurch-2026-12-08",
@@ -2923,7 +2955,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Harrogate-Town-Woking-2026-12-08",
@@ -3068,7 +3102,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Hartlepool-United-Forest-Green-Rovers-2026-12-08",
@@ -3239,7 +3275,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Kidderminster-Harriers-Carlisle-United-2026-12-08",
@@ -3423,7 +3461,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Solihull-Moors-Worthing-2026-12-08",
@@ -3607,7 +3647,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Southend-United-Boston-United-2026-12-08",
@@ -3778,7 +3820,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Accrington-Stanley-Tranmere-Rovers-2026-12-08",
@@ -3952,7 +3996,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Cambridge-United-Exeter-City-2026-12-08",
@@ -4061,7 +4107,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Chesterfield-Oldham-Athletic-2026-12-08",
@@ -4183,7 +4231,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Stevenage-Gillingham-2026-12-08",
@@ -4435,7 +4485,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Stockport-County-Port-Vale-2026-12-08",
@@ -4596,7 +4648,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Wigan-Athletic-Doncaster-Rovers-2026-12-08",
@@ -4718,7 +4772,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Boreham-Wood-Sutton-United-2026-12-08",
@@ -4889,7 +4945,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Sampdoria-Modena-2026-12-08",
@@ -5037,7 +5095,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Al-Ahli-Shabab-Al-Ahli-2026-12-08",
@@ -5250,7 +5310,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Viking-FK-Feyenoord-Rotterdam-2026-12-08",
@@ -5450,7 +5512,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Villarreal-Sabah-FK-2026-12-08",
@@ -5676,7 +5740,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "VVV-Venlo-RKC-Waalwijk-2026-12-08",
@@ -5863,7 +5929,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Siwelele-Durban-City-2026-12-08",
@@ -5972,7 +6040,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Ascoli-Juve-Stabia-2026-12-08",
