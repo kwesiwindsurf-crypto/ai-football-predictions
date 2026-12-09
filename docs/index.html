@@ -1838,6 +1838,23 @@
     let allMatches = [];
     let officialTopPickRank = new Map();
     let datasetLastUpdated = null;
+
+    const compareTopPicks = (a, b) => {
+      const rankA = officialTopPickRank.get(a.id) ?? 999;
+      const rankB = officialTopPickRank.get(b.id) ?? 999;
+      if (rankA !== rankB) return rankA - rankB;
+      const hasOddsA = (Number(a.homeOdds) > 0 && Number(a.awayOdds) > 0) ? 1 : 0;
+      const hasOddsB = (Number(b.homeOdds) > 0 && Number(b.awayOdds) > 0) ? 1 : 0;
+      if (hasOddsB !== hasOddsA) return hasOddsB - hasOddsA;
+      const probA = Math.max(a.prediction?.homeWinProbability || 0, a.prediction?.awayWinProbability || 0, a.prediction?.drawProbability || 0);
+      const probB = Math.max(b.prediction?.homeWinProbability || 0, b.prediction?.awayWinProbability || 0, b.prediction?.drawProbability || 0);
+      if (probB !== probA) return probB - probA;
+      const edgeDiff = Math.abs(b.oddsRating || 0) - Math.abs(a.oddsRating || 0);
+      if (edgeDiff !== 0) return edgeDiff;
+      const dateDiff = String(a.date || '').localeCompare(String(b.date || ''));
+      if (dateDiff !== 0) return dateDiff;
+      return String(a.id || '').localeCompare(String(b.id || ''));
+    };
     let currentDateFilter = 'today'; // Default to Today's matches
     let currentStatusFilter = 'all';
     let currentLeagueFilter = 'all';
@@ -2327,12 +2344,7 @@
       const { todayIso } = getReferenceDates();
       const todaysTop5 = allMatches
         .filter(m => toLocalDateStr(m.date) === todayIso)
-        .sort((a, b) => {
-          const probA = Math.max(a.prediction?.homeWinProbability || 0, a.prediction?.awayWinProbability || 0, a.prediction?.drawProbability || 0);
-          const probB = Math.max(b.prediction?.homeWinProbability || 0, b.prediction?.awayWinProbability || 0, b.prediction?.drawProbability || 0);
-          if (probB !== probA) return probB - probA;
-          return Math.abs(b.oddsRating || 0) - Math.abs(a.oddsRating || 0);
-        })
+        .sort(compareTopPicks)
         .slice(0, 5);
 
       let tWins = 0, tLosses = 0, tPending = 0;
@@ -2621,24 +2633,9 @@
         return;
       }
 
-      // Sort by highest AI confidence & edge, and show ONLY the Top 5 picks per day
+      // Sort by official app Top 2 first, then market odds + confidence & edge
       const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.xantechs.predictions&pcampaignid=web_share';
-      const byConfidence = (a, b) => {
-        const rankA = officialTopPickRank.get(a.id) ?? 999;
-        const rankB = officialTopPickRank.get(b.id) ?? 999;
-        if (rankA !== rankB) return rankA - rankB;
-        const hasOddsA = (Number(a.homeOdds) > 0 && Number(a.awayOdds) > 0) ? 1 : 0;
-        const hasOddsB = (Number(b.homeOdds) > 0 && Number(b.awayOdds) > 0) ? 1 : 0;
-        if (hasOddsB !== hasOddsA) return hasOddsB - hasOddsA;
-        const probA = Math.max(a.prediction?.homeWinProbability || 0, a.prediction?.awayWinProbability || 0, a.prediction?.drawProbability || 0);
-        const probB = Math.max(b.prediction?.homeWinProbability || 0, b.prediction?.awayWinProbability || 0, b.prediction?.drawProbability || 0);
-        if (probB !== probA) return probB - probA;
-        const edgeDiff = Math.abs(b.oddsRating || 0) - Math.abs(a.oddsRating || 0);
-        if (edgeDiff !== 0) return edgeDiff;
-        const dateDiff = String(a.date || '').localeCompare(String(b.date || ''));
-        if (dateDiff !== 0) return dateDiff;
-        return String(a.id || '').localeCompare(String(b.id || ''));
-      };
+      const byConfidence = compareTopPicks;
 
       const byLeague = {};
       let shownCount = 0;
