@@ -8,11 +8,11 @@ import { fileURLToPath, pathToFileURL } from 'url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const CF_ACCOUNT_ID = process.env.CF_ACCOUNT_ID;
-const CF_API_TOKEN  = process.env.CF_API_TOKEN;
-const CF_KV_NS_ID   = process.env.CF_KV_NAMESPACE_ID;
+const CF_API_TOKEN = process.env.CF_API_TOKEN;
+const CF_KV_NS_ID = process.env.CF_KV_NAMESPACE_ID;
 const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
 const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID;
-const KV_KEY        = 'latest_soccer_data';
+const KV_KEY = 'latest_soccer_data';
 
 // ─── Keywords used to filter out women's / youth / irrelevant matches ─────────
 const EXCLUDED_LEAGUE_KEYWORDS = [
@@ -38,60 +38,60 @@ const EXCLUDED_LEAGUE_PATTERNS = [
 // ─── ESPN league slugs to fetch fixtures for (covers major leagues + cups) ────
 // Format: { slug, label }  — slug is used in ESPN API URL
 const ESPN_LEAGUES = [
-  { slug: 'eng.1',  label: 'England - Premier League' },
-  { slug: 'eng.2',  label: 'England - Championship' },
-  { slug: 'eng.3',  label: 'England - League One' },
-  { slug: 'eng.4',  label: 'England - League Two' },
+  { slug: 'eng.1', label: 'England - Premier League' },
+  { slug: 'eng.2', label: 'England - Championship' },
+  { slug: 'eng.3', label: 'England - League One' },
+  { slug: 'eng.4', label: 'England - League Two' },
   { slug: 'eng.fa', label: 'England - FA Cup' },
   { slug: 'eng.league_cup', label: 'England - EFL Cup' },
-  { slug: 'esp.1',  label: 'Spain - La Liga' },
-  { slug: 'esp.2',  label: 'Spain - Segunda División' },
+  { slug: 'esp.1', label: 'Spain - La Liga' },
+  { slug: 'esp.2', label: 'Spain - Segunda División' },
   { slug: 'esp.copa_del_rey', label: 'Spain - Copa del Rey' },
-  { slug: 'ita.1',  label: 'Italy - Serie A' },
-  { slug: 'ita.2',  label: 'Italy - Serie B' },
+  { slug: 'ita.1', label: 'Italy - Serie A' },
+  { slug: 'ita.2', label: 'Italy - Serie B' },
   { slug: 'ita.coppa_italia', label: 'Italy - Coppa Italia' },
-  { slug: 'ger.1',  label: 'Germany - Bundesliga' },
-  { slug: 'ger.2',  label: 'Germany - 2. Bundesliga' },
+  { slug: 'ger.1', label: 'Germany - Bundesliga' },
+  { slug: 'ger.2', label: 'Germany - 2. Bundesliga' },
   { slug: 'ger.dfb_pokal', label: 'Germany - DFB Pokal' },
-  { slug: 'fra.1',  label: 'France - Ligue 1' },
-  { slug: 'fra.2',  label: 'France - Ligue 2' },
+  { slug: 'fra.1', label: 'France - Ligue 1' },
+  { slug: 'fra.2', label: 'France - Ligue 2' },
   { slug: 'fra.coupe_de_france', label: 'France - Coupe de France' },
-  { slug: 'ned.1',  label: 'Netherlands - Eredivisie' },
-  { slug: 'por.1',  label: 'Portugal - Primeira Liga' },
-  { slug: 'tur.1',  label: 'Turkey - Süper Lig' },
-  { slug: 'bel.1',  label: 'Belgium - Pro League' },
-  { slug: 'sco.1',  label: 'Scotland - Premiership' },
-  { slug: 'gre.1',  label: 'Greece - Super League' },
-  { slug: 'rus.1',  label: 'Russia - Premier League' },
-  { slug: 'ukr.1',  label: 'Ukraine - Premier League' },
-  { slug: 'aut.1',  label: 'Austria - Bundesliga' },
-  { slug: 'sui.1',  label: 'Switzerland - Super League' },
-  { slug: 'den.1',  label: 'Denmark - Superliga' },
-  { slug: 'nor.1',  label: 'Norway - Eliteserien' },
-  { slug: 'swe.1',  label: 'Sweden - Allsvenskan' },
-  { slug: 'pol.1',  label: 'Poland - Ekstraklasa' },
-  { slug: 'cze.1',  label: 'Czech Republic - First League' },
-  { slug: 'mex.1',  label: 'Mexico - Liga MX' },
-  { slug: 'usa.1',  label: 'USA - MLS' },
-  { slug: 'bra.1',  label: 'Brazil - Série A' },
-  { slug: 'arg.1',  label: 'Argentina - Liga Profesional' },
-  { slug: 'chi.1',  label: 'Chile - Primera División' },
-  { slug: 'col.1',  label: 'Colombia - Primera A' },
-  { slug: 'sau.1',  label: 'Saudi Arabia - Pro League' },
-  { slug: 'zaf.1',  label: 'South Africa - Premier League' },
-  { slug: 'aus.1',  label: 'Australia - A-League' },
-  { slug: 'uefa.champions',        label: 'UEFA - Champions League' },
-  { slug: 'uefa.europa',           label: 'UEFA - Europa League' },
-  { slug: 'uefa.europa.conf',      label: 'UEFA - Conference League' },
+  { slug: 'ned.1', label: 'Netherlands - Eredivisie' },
+  { slug: 'por.1', label: 'Portugal - Primeira Liga' },
+  { slug: 'tur.1', label: 'Turkey - Süper Lig' },
+  { slug: 'bel.1', label: 'Belgium - Pro League' },
+  { slug: 'sco.1', label: 'Scotland - Premiership' },
+  { slug: 'gre.1', label: 'Greece - Super League' },
+  { slug: 'rus.1', label: 'Russia - Premier League' },
+  { slug: 'ukr.1', label: 'Ukraine - Premier League' },
+  { slug: 'aut.1', label: 'Austria - Bundesliga' },
+  { slug: 'sui.1', label: 'Switzerland - Super League' },
+  { slug: 'den.1', label: 'Denmark - Superliga' },
+  { slug: 'nor.1', label: 'Norway - Eliteserien' },
+  { slug: 'swe.1', label: 'Sweden - Allsvenskan' },
+  { slug: 'pol.1', label: 'Poland - Ekstraklasa' },
+  { slug: 'cze.1', label: 'Czech Republic - First League' },
+  { slug: 'mex.1', label: 'Mexico - Liga MX' },
+  { slug: 'usa.1', label: 'USA - MLS' },
+  { slug: 'bra.1', label: 'Brazil - Série A' },
+  { slug: 'arg.1', label: 'Argentina - Liga Profesional' },
+  { slug: 'chi.1', label: 'Chile - Primera División' },
+  { slug: 'col.1', label: 'Colombia - Primera A' },
+  { slug: 'sau.1', label: 'Saudi Arabia - Pro League' },
+  { slug: 'zaf.1', label: 'South Africa - Premier League' },
+  { slug: 'aus.1', label: 'Australia - A-League' },
+  { slug: 'uefa.champions', label: 'UEFA - Champions League' },
+  { slug: 'uefa.europa', label: 'UEFA - Europa League' },
+  { slug: 'uefa.europa.conf', label: 'UEFA - Conference League' },
   { slug: 'conmebol.libertadores', label: 'Copa Libertadores' },
   { slug: 'conmebol.sudamericana', label: 'Copa Sudamericana' },
-  { slug: 'fifa.world',            label: 'FIFA - World Cup' },
-  { slug: 'uefa.euro',             label: 'UEFA - Euro' },
-  { slug: 'uefa.nations',          label: 'UEFA - Nations League' },
-  { slug: 'caf.nations',           label: 'CAF - Africa Cup of Nations' },
-  { slug: 'conmebol.america',      label: 'CONMEBOL - Copa America' },
-  { slug: 'concacaf.gold',         label: 'CONCACAF - Gold Cup' },
-  { slug: 'afc.asian',             label: 'AFC - Asian Cup' },
+  { slug: 'fifa.world', label: 'FIFA - World Cup' },
+  { slug: 'uefa.euro', label: 'UEFA - Euro' },
+  { slug: 'uefa.nations', label: 'UEFA - Nations League' },
+  { slug: 'caf.nations', label: 'CAF - Africa Cup of Nations' },
+  { slug: 'conmebol.america', label: 'CONMEBOL - Copa America' },
+  { slug: 'concacaf.gold', label: 'CONCACAF - Gold Cup' },
+  { slug: 'afc.asian', label: 'AFC - Asian Cup' },
 ];
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -139,9 +139,9 @@ function amToDec(am) {
 function readSideMoneyline(src, legacyKey, sideKey) {
   return amToDec(
     src?.[legacyKey]?.moneyLine ??
-      src?.moneyline?.[sideKey]?.close?.odds ??
-      src?.moneyline?.[sideKey]?.current?.odds ??
-      src?.moneyline?.[sideKey]?.open?.odds
+    src?.moneyline?.[sideKey]?.close?.odds ??
+    src?.moneyline?.[sideKey]?.current?.odds ??
+    src?.moneyline?.[sideKey]?.open?.odds
   );
 }
 
@@ -177,33 +177,201 @@ const BIG_TEAMS = [
   'nigeria', 'algeria', 'cameroon', 'norway', 'turkey',
   'manchester city', 'arsenal', 'liverpool', 'chelsea', 'manchester united',
   'tottenham hotspur', 'newcastle united', 'aston villa',
-  'real madrid', 'fc barcelona', 'atlético madrid', 'athletic club', 'real sociedad',
+  'real madrid', 'barcelona', 'atlético madrid', 'athletic club', 'real sociedad',
   'villarreal', 'real betis', 'sevilla',
-  'inter milan', 'juventus', 'ac milan', 'napoli', 'as roma', 'atalanta', 'ss lazio', 'fiorentina',
+  'inter milan', 'juventus', 'ac milan', 'napoli', 'roma', 'atalanta', 'lazio', 'fiorentina',
   'bayern munich', 'bayer leverkusen', 'borussia dortmund', 'rb leipzig', 'vfb stuttgart', 'eintracht frankfurt',
-  'paris saint-germain', 'as monaco', 'olympique de marseille', 'olympique lyonnais', 'losc lille',
-  'sl benfica', 'fc porto', 'sporting cp', 'ajax', 'psv eindhoven', 'feyenoord', 'celtic', 'rangers',
-  'galatasaray', 'fenerbahçe', 'beşiktaş', 'al hilal', 'al nassr', 'al ittihad',
-  'flamengo', 'palmeiras', 'river plate', 'boca juniors', 'inter miami'
+  'paris saint-germain', 'monaco', 'marseille', 'olympique lyonnais', 'lyon', 'lille',
+  'benfica', 'porto', 'sporting cp', 'ajax', 'psv eindhoven', 'psv', 'feyenoord', 'celtic', 'rangers',
+  'galatasaray', 'fenerbahce', 'besiktas', 'al hilal', 'al nassr', 'al ittihad',
+  // Greece, Russia, Ukraine, Austria, Switzerland
+  'panathinaikos', 'olympiacos', 'aek athens', 'paok',
+  'dynamo moscow', 'zenit', 'spartak moscow', 'cska moscow', 'lokomotiv moscow',
+  'shakhtar donetsk', 'dynamo kyiv',
+  'rapid wien', 'red bull salzburg', 'sturm graz', 'austria wien',
+  'young boys', 'fc basel', 'fc zurich',
+  // Denmark, Norway, Sweden, Poland, Czech Republic
+  'midtjylland', 'fc copenhagen', 'brondby',
+  'bodo/glimt', 'molde', 'rosenborg',
+  'malmo ff', 'djurgarden', 'aik', 'ifk goteborg',
+  'lech poznan', 'legia warsaw',
+  'slavia prague', 'sparta prague', 'viktoria plzen',
+  // Americas, Africa & Asia-Pacific
+  'flamengo', 'palmeiras', 'river plate', 'boca juniors', 'inter miami',
+  'colo-colo', 'colo colo', 'universidad de chile', 'universidad catolica',
+  'atletico nacional', 'america de cali', 'millonarios', 'independiente santa fe', 'santa fe', 'junior fc', 'atletico junior', 'deportivo cali',
+  'mamelodi sundowns', 'orlando pirates', 'kaizer chiefs',
+  'sydney fc', 'melbourne city', 'melbourne victory',
+  // Second & Lower Divisions
+  'leicester city', 'luton town', 'huddersfield town', 'sheffield wednesday',
+  'salford city', 'chesterfield', 'tranmere rovers', 'port vale', 'rotherham united',
+  'almeria', 'granada', 'girona', 'mallorca', 'las palmas', 'real valladolid',
+  'palermo', 'hellas verona', 'cremonese', 'sampdoria', 'empoli',
+  'hertha bsc', 'hertha berlin', 'wolfsburg', 'kaiserslautern', 'nurnberg', 'bochum', 'hannover 96', 'st. pauli',
+  'saint-etienne', 'montpellier', 'reims', 'metz', 'nantes'
 ];
 
-const EPL_CHALLENGER_TEAMS = [
-  'brentford', 'brighton', 'nottingham forest', 'crystal palace', 'fulham', 'everton'
+const CHALLENGER_TEAMS = [
+  // England
+  'brentford', 'brighton', 'nottingham forest', 'crystal palace', 'fulham', 'everton',
+  // Greece
+  'ofi crete', 'aris',
+  // Russia
+  'krasnodar', 'rubin kazan', 'baltika', 'rostov',
+  // Ukraine
+  'polissya zhytomyr', 'karpaty lviv', 'metalist 1925 kharkiv', 'lnz cherkasy', 'zorya luhansk',
+  // Austria
+  'lask', 'sv ried', 'tsv hartberg',
+  // Switzerland
+  'lugano', 'fc sion', 'st. gallen', 'servette',
+  // Denmark
+  'viborg', 'nordsjaelland', 'odense boldklub', 'agf aarhus',
+  // Norway
+  'viking', 'lillestrom', 'tromso', 'brann',
+  // Sweden
+  'ik sirius', 'hammarby', 'bk hacken', 'vasteras sk', 'if elfsborg',
+  // Poland
+  'gornik zabrze', 'zaglebie lubin', 'piast gliwice', 'pogon szczecin', 'jagiellonia bialystok', 'rakow czestochowa',
+  // Czech Republic
+  'slovan liberec', 'mlada boleslav', 'sigma olomouc', 'jablonec',
+  // Chile, Colombia, South Africa, Australia
+  'everton de vina del mar', 'coquimbo unido', 'deportes limache', 'palestino',
+  'independiente medellin', 'atletico bucaramanga', 'deportes tolima', 'once caldas',
+  'amazulu', 'milford fc', 'sekhukhune united', 'stellenbosch',
+  'wellington phoenix', 'western sydney wanderers', 'macarthur fc', 'auckland fc', 'brisbane roar',
+  // Lower & Second Divisions
+  'stockport county', 'oxford united', 'bradford city', 'cambridge united', 'leyton orient', 'reading',
+  'barnet', 'grimsby town', 'walsall', 'york city', 'crewe alexandra', 'gillingham',
+  'castellon', 'burgos', 'cordoba', 'eibar', 'sporting gijon', 'sporting de gijon',
+  'modena', 'mantova', 'ascoli', 'carrarese', 'avellino', 'pisa',
+  'magdeburg', 'arminia bielefeld', 'heidenheim', 'dynamo dresden',
+  'nancy', 'dunkerque', 'pau fc', 'annecy', 'red star'
 ];
+
+function normalizeTeamStr(str) {
+  return (str || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/ø/g, 'o')
+    .replace(/ł/g, 'l')
+    .replace(/æ/g, 'ae');
+}
+
+function matchesTeamToken(teamName, token) {
+  const name = normalizeTeamStr(teamName);
+  const tok = normalizeTeamStr(token);
+  if (!name.includes(tok)) return false;
+  const escaped = tok.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(^|[^a-z0-9])${escaped}([^a-z0-9]|$)`, 'i').test(name);
+}
+
+const RIVALRY_PAIRS = [
+  ['liverpool', 'everton'],
+  ['arsenal', 'tottenham hotspur'],
+  ['manchester city', 'manchester united'],
+  ['crystal palace', 'brighton'],
+  ['chelsea', 'fulham'],
+  ['chelsea', 'brentford'],
+  ['inter milan', 'ac milan'],
+  ['roma', 'lazio'],
+  ['inter milan', 'juventus'],
+  ['juventus', 'torino'],
+  ['fiorentina', 'juventus'],
+  ['barcelona', 'real madrid'],
+  ['real madrid', 'atletico madrid'],
+  ['real betis', 'sevilla'],
+  ['real sociedad', 'athletic club'],
+  ['barcelona', 'espanyol'],
+  ['bayern munich', 'borussia dortmund'],
+  ['bayern munich', 'bayer leverkusen'],
+  ['bayern munich', 'rb leipzig'],
+  ['freiburg', 'stuttgart'],
+  ['paris saint-germain', 'marseille'],
+  ['paris saint-germain', 'paris fc'],
+  ['lyon', 'marseille'],
+  ['monaco', 'nice'],
+  ['lille', 'lens'],
+  ['ajax', 'feyenoord'],
+  ['psv', 'ajax'],
+  ['psv', 'feyenoord'],
+  ['benfica', 'porto'],
+  ['sporting cp', 'benfica'],
+  ['porto', 'sporting cp'],
+  ['galatasaray', 'fenerbahce'],
+  ['galatasaray', 'besiktas'],
+  ['fenerbahce', 'besiktas'],
+  ['trabzonspor', 'fenerbahce'],
+  ['trabzonspor', 'galatasaray'],
+  ['celtic', 'rangers'],
+  ['hearts', 'hibernian'],
+  ['club brugge', 'anderlecht'],
+  ['union saint-gilloise', 'anderlecht'],
+  ['standard liege', 'anderlecht'],
+  ['olympiacos', 'panathinaikos'],
+  ['aek athens', 'paok'],
+  ['paok', 'aris'],
+  ['spartak moscow', 'cska moscow'],
+  ['zenit', 'spartak moscow'],
+  ['shakhtar donetsk', 'dynamo kyiv'],
+  ['rapid wien', 'austria wien'],
+  ['red bull salzburg', 'sturm graz'],
+  ['fc basel', 'fc zurich'],
+  ['young boys', 'fc basel'],
+  ['fc copenhagen', 'brondby'],
+  ['fc copenhagen', 'midtjylland'],
+  ['rosenborg', 'molde'],
+  ['bodo/glimt', 'molde'],
+  ['aik', 'djurgarden'],
+  ['malmo ff', 'ifk goteborg'],
+  ['legia warsaw', 'lech poznan'],
+  ['slavia prague', 'sparta prague'],
+  ['al hilal', 'al nassr'],
+  ['al hilal', 'al ittihad'],
+  ['al ahli', 'al ittihad'],
+  ['flamengo', 'fluminense'],
+  ['flamengo', 'vasco da gama'],
+  ['palmeiras', 'corinthians'],
+  ['sao paulo', 'corinthians'],
+  ['cruzeiro', 'atletico mineiro'],
+  ['boca juniors', 'river plate'],
+  ['independiente', 'racing club'],
+  ['club america', 'guadalajara'],
+  ['club america', 'cruz azul'],
+  ['club america', 'pumas unam'],
+  ['monterrey', 'tigres uanl'],
+  ['los angeles fc', 'la galaxy'],
+  ['seattle sounders', 'portland timbers'],
+  ['inter miami', 'orlando city'],
+  ['colo-colo', 'universidad de chile'],
+  ['colo-colo', 'universidad catolica'],
+  ['atletico nacional', 'millonarios'],
+  ['america de cali', 'deportivo cali'],
+  ['atletico nacional', 'independiente medellin'],
+  ['kaizer chiefs', 'orlando pirates'],
+  ['mamelodi sundowns', 'orlando pirates'],
+  ['melbourne victory', 'melbourne city'],
+  ['sydney fc', 'western sydney wanderers']
+];
+
+function isRivalryMatch(homeTeam, awayTeam) {
+  return RIVALRY_PAIRS.some(
+    ([a, b]) =>
+      (matchesTeamToken(homeTeam, a) && matchesTeamToken(awayTeam, b)) ||
+      (matchesTeamToken(homeTeam, b) && matchesTeamToken(awayTeam, a))
+  );
+}
 
 function isBigGame(homeTeam, awayTeam) {
-  const h = (homeTeam || '').toLowerCase();
-  const a = (awayTeam || '').toLowerCase();
-  return BIG_TEAMS.some(t => h.includes(t)) && BIG_TEAMS.some(t => a.includes(t));
+  return BIG_TEAMS.some(t => matchesTeamToken(homeTeam, t)) &&
+         BIG_TEAMS.some(t => matchesTeamToken(awayTeam, t));
 }
 
 function isGiantVsChallenger(homeTeam, awayTeam) {
-  const h = (homeTeam || '').toLowerCase();
-  const a = (awayTeam || '').toLowerCase();
-  const hBig = BIG_TEAMS.some(t => h.includes(t));
-  const aBig = BIG_TEAMS.some(t => a.includes(t));
-  const hChal = EPL_CHALLENGER_TEAMS.some(t => h.includes(t));
-  const aChal = EPL_CHALLENGER_TEAMS.some(t => a.includes(t));
+  const hBig = BIG_TEAMS.some(t => matchesTeamToken(homeTeam, t));
+  const aBig = BIG_TEAMS.some(t => matchesTeamToken(awayTeam, t));
+  const hChal = CHALLENGER_TEAMS.some(t => matchesTeamToken(homeTeam, t));
+  const aChal = CHALLENGER_TEAMS.some(t => matchesTeamToken(awayTeam, t));
   return (hBig && aChal) || (aBig && hChal);
 }
 
@@ -449,7 +617,7 @@ function roundPercentsTo100(h, d, a) {
 // ─── Prediction engine ────────────────────────────────────────────────────────
 function makePrediction(home, away, hOdds, dOdds, aOdds, league, homeFormStr, awayFormStr, summaryData, homeRecord, awayRecord) {
   const hasOdds = hOdds > 0 && aOdds > 0;
-  
+
   // 1. Odds (40% or 50%)
   // Real market price when published. Otherwise a proxy built from the
   // season W-D-L rates and big-team standing — never a fixed 45/25/30 guess.
@@ -474,7 +642,7 @@ function makePrediction(home, away, hOdds, dOdds, aOdds, league, homeFormStr, aw
     oddsAp = proxy.a;
     oddsSource = `season-rates (${proxy.source})`;
   }
-  
+
   // 2. Form (Laplace-smoothed so 0% recent form never triggers a 100% vs 0% spike)
   const hForm = parseFormStr(homeFormStr);
   const aForm = parseFormStr(awayFormStr);
@@ -500,11 +668,11 @@ function makePrediction(home, away, hOdds, dOdds, aOdds, league, homeFormStr, aw
   if (hasOdds) {
     wOdds = hasH2H ? 0.65 : 0.75;
     wForm = hasH2H ? 0.15 : 0.20;
-    wH2H  = hasH2H ? 0.15 : 0.00;
+    wH2H = hasH2H ? 0.15 : 0.00;
   } else {
     wOdds = hasH2H ? 0.45 : 0.60;
     wForm = hasH2H ? 0.25 : 0.35;
-    wH2H  = hasH2H ? 0.25 : 0.00;
+    wH2H = hasH2H ? 0.25 : 0.00;
   }
 
   // Home Adv (5%)
@@ -529,494 +697,527 @@ function makePrediction(home, away, hOdds, dOdds, aOdds, league, homeFormStr, aw
   const formFav = hForm >= aForm ? home : away;
   const isHomeFormFav = hForm >= aForm;
 
-// ─── League & Tournament Strategy Engine ──────────────────────────────────────
-// Tailors predictions across 62+ world competitions including UCL, Europa, World Cups & Domestic Leagues
-function determineLeagueStrategy(league, home, away, fHp, fDp, fAp, isBig, hOdds, aOdds, h2h = null, homeFormStr = '', awayFormStr = '') {
-  const lStr = (league || '').toLowerCase();
-  const prob1X = fHp + fDp;
-  const probX2 = fAp + fDp;
-  const maxProb = Math.max(fHp, fDp, fAp);
+  // ─── League & Tournament Strategy Engine ──────────────────────────────────────
+  // Tailors predictions across 62+ world competitions including UCL, Europa, World Cups & Domestic Leagues
+  function determineLeagueStrategy(league, home, away, fHp, fDp, fAp, isBig, hOdds, aOdds, h2h = null, homeFormStr = '', awayFormStr = '') {
+    const lStr = (league || '').toLowerCase();
+    const prob1X = fHp + fDp;
+    const probX2 = fAp + fDp;
+    const maxProb = Math.max(fHp, fDp, fAp);
 
-  // Clear odds evaluation (never let market underdog get picked against heavy favorite)
-  const hasOdds = hOdds > 0 && aOdds > 0;
-  const isHomeOddsFav = hasOdds ? hOdds < aOdds : fHp > fAp;
-  const isAwayOddsFav = hasOdds ? aOdds < hOdds : fAp > fHp;
-  const oddsGap = hasOdds ? Math.abs(hOdds - aOdds) : 0;
-  const isOddsClose = hasOdds ? oddsGap <= 0.40 : Math.abs(fHp - fAp) <= 8;
+    // Clear odds evaluation (never let market underdog get picked against heavy favorite)
+    const hasOdds = hOdds > 0 && aOdds > 0;
+    const isHomeOddsFav = hasOdds ? hOdds < aOdds : fHp > fAp;
+    const isAwayOddsFav = hasOdds ? aOdds < hOdds : fAp > fHp;
+    const oddsGap = hasOdds ? Math.abs(hOdds - aOdds) : 0;
+    const isOddsClose = hasOdds ? oddsGap <= 0.40 : Math.abs(fHp - fAp) <= 8;
 
-  // Coin-flip: neither side owns a usable edge. A win-or-draw pick bought here
-  // is ~60-65% cover dressed up as a sure thing, and the "favourite" flips
-  // between market and model (e.g. 38/21/41 with the home side priced 2.15).
-  const isCoinFlip = Math.abs(fHp - fAp) <= 5;
+    // Coin-flip: neither side owns a usable edge. A win-or-draw pick bought here
+    // is ~60-65% cover dressed up as a sure thing, and the "favourite" flips
+    // between market and model (e.g. 38/21/41 with the home side priced 2.15).
+    const isCoinFlip = Math.abs(fHp - fAp) <= 5;
 
-  // Symmetrical Favorite & Edge Determination
-  const isAwayFav = (hasOdds && aOdds < hOdds && aOdds <= 2.20) || (fAp >= fHp + 5);
-  const isHomeFav = (hasOdds && hOdds < aOdds && hOdds <= 2.20) || (fHp >= fAp + 5);
+    // Symmetrical Favorite & Edge Determination
+    const isAwayFav = (hasOdds && aOdds < hOdds && aOdds <= 2.20) || (fAp >= fHp + 5);
+    const isHomeFav = (hasOdds && hOdds < aOdds && hOdds <= 2.20) || (fHp >= fAp + 5);
 
-  const isFriendly = lStr.includes('friendly') || lStr.includes('friendlies');
+    const isFriendly = lStr.includes('friendly') || lStr.includes('friendlies');
 
-  // 1. UEFA Champions League
-  const isUCL = lStr.includes('champions league') || lStr.includes('uefa.champions');
+    // 1. UEFA Champions League
+    const isUCL = lStr.includes('champions league') || lStr.includes('uefa.champions');
 
-  // 2. UEFA Europa League & Conference League
-  const isEuroCups = lStr.includes('europa') || lStr.includes('conference');
+    // 2. UEFA Europa League & Conference League
+    const isEuroCups = lStr.includes('europa') || lStr.includes('conference');
 
-  // 3. South American Continental (Libertadores / Sudamericana)
-  const isSouthAmericanCups = lStr.includes('libertadores') || lStr.includes('sudamericana');
+    // 3. South American Continental (Libertadores / Sudamericana)
+    const isSouthAmericanCups = lStr.includes('libertadores') || lStr.includes('sudamericana');
 
-  // 4. International Tournaments (World Cup, Euros, AFCON, Copa America, Nations League)
-  const isInternational = lStr.includes('fifa') || lStr.includes('world cup') ||
-    lStr.includes('nations league') || lStr.includes('euro') ||
-    lStr.includes('copa america') || lStr.includes('gold cup') ||
-    lStr.includes('africa cup') || lStr.includes('caf.nations') ||
-    lStr.includes('asian cup');
+    // 4. International Tournaments (World Cup, Euros, AFCON, Copa America, Nations League)
+    const isInternational = lStr.includes('fifa') || lStr.includes('world cup') ||
+      lStr.includes('nations league') || lStr.includes('euro') ||
+      lStr.includes('copa america') || lStr.includes('gold cup') ||
+      lStr.includes('africa cup') || lStr.includes('caf.nations') ||
+      lStr.includes('asian cup');
 
-  // 5. Domestic Knockout Cups (FA Cup, EFL Trophy, Copa del Rey, DFB Pokal, Coppa Italia, etc.)
-  const isDomesticCup = lStr.includes('cup') || lStr.includes('trophy') || lStr.includes('pokal') ||
-    lStr.includes('copa del rey') || lStr.includes('coppa italia') ||
-    lStr.includes('coupe de france') || lStr.includes('beker') ||
-    lStr.includes('taca de portugal');
+    // 5. Domestic Knockout Cups (FA Cup, EFL Trophy, Copa del Rey, DFB Pokal, Coppa Italia, etc.)
+    const isDomesticCup = lStr.includes('cup') || lStr.includes('trophy') || lStr.includes('pokal') ||
+      lStr.includes('copa del rey') || lStr.includes('coppa italia') ||
+      lStr.includes('coupe de france') || lStr.includes('beker') ||
+      lStr.includes('taca de portugal');
 
-  // 6. High-Goal Shootout Leagues (Avg > 3.2 goals, Over 1.5 hits in 89-100%)
-  const isHighScoring = lStr.includes('eredivisie') || lStr.includes('keuken') ||
-    lStr.includes('austria') || lStr.includes('premiership') ||
-    lStr.includes('eliteserien') || lStr.includes('allsvenskan') ||
-    lStr.includes('superliga') || lStr.includes('pro league') ||
-    lStr.includes('ligue 1') || lStr.includes('ligue 2') ||
-    lStr.includes('bundesliga') || lStr.includes('switzerland');
+    // 6. High-Goal Shootout Leagues (Avg > 3.2 goals, Over 1.5 hits in 89-100%)
+    const isHighScoring = lStr.includes('eredivisie') || lStr.includes('keuken') ||
+      lStr.includes('austria') || lStr.includes('premiership') ||
+      lStr.includes('eliteserien') || lStr.includes('allsvenskan') ||
+      lStr.includes('superliga') || lStr.includes('pro league') ||
+      lStr.includes('ligue 1') || lStr.includes('ligue 2') ||
+      lStr.includes('bundesliga') || lStr.includes('switzerland');
 
-  // 7. Defensive / Low-Scoring Grinds (Avg 1.4 - 2.2 goals, Under 3.5 hits 80-100%)
-  const isDefensive = lStr.includes('brazil') || lStr.includes('série a') || lStr.includes('serie a - brazil') ||
-    lStr.includes('la liga') || lStr.includes('segunda') ||
-    lStr.includes('argentina') || lStr.includes('chile') || lStr.includes('colombia') ||
-    lStr.includes('afc champions league two') || lStr.includes('greece') || lStr.includes('russia') ||
-    lStr.includes('ukraine') || lStr.includes('south africa') || lStr.includes('peru') ||
-    lStr.includes('bolivia') || lStr.includes('paraguay') || lStr.includes('uruguay');
+    // 7. Defensive / Low-Scoring Grinds (Avg 1.4 - 2.2 goals, Under 3.5 hits 80-100%)
+    const isDefensive = lStr.includes('brazil') || lStr.includes('série a') || lStr.includes('serie a - brazil') ||
+      lStr.includes('la liga') || lStr.includes('segunda') ||
+      lStr.includes('argentina') || lStr.includes('chile') || lStr.includes('colombia') ||
+      lStr.includes('afc champions league two') || lStr.includes('greece') || lStr.includes('russia') ||
+      lStr.includes('ukraine') || lStr.includes('south africa') || lStr.includes('peru') ||
+      lStr.includes('bolivia') || lStr.includes('paraguay') || lStr.includes('uruguay');
 
-  // 8. High-Draw Parity Traps (Draws occur in 35-50% of matches!)
-  const isHighDraw = lStr.includes('mls') ||
-    lStr.includes('liga mx') ||
-    lStr.includes('ekstraklasa') || lStr.includes('first league - czech');
+    // 8. High-Draw Parity Traps (Draws occur in 35-50% of matches!)
+    const isHighDraw = lStr.includes('mls') ||
+      lStr.includes('liga mx') ||
+      lStr.includes('ekstraklasa') || lStr.includes('first league - czech');
 
-  // 8b. Lower / Second-Tier Leagues (High upset & draw rate — prefer Double Chance or Over 1.5 Goals)
-  const isLowerLeague = lStr.includes('championship') || lStr.includes('league one') ||
-    lStr.includes('league two') || lStr.includes('national league') ||
-    lStr.includes('segunda') || lStr.includes('serie b') ||
-    lStr.includes('2. bundesliga') || lStr.includes('ligue 2') ||
-    lStr.includes('keuken') || lStr.includes('eerste divisie');
+    // 8b. Lower / Second-Tier Leagues (High upset & draw rate — prefer Double Chance or Over 1.5 Goals)
+    const isLowerLeague = lStr.includes('championship') || lStr.includes('league one') ||
+      lStr.includes('league two') || lStr.includes('national league') ||
+      lStr.includes('segunda') || lStr.includes('serie b') ||
+      lStr.includes('2. bundesliga') || lStr.includes('ligue 2') ||
+      lStr.includes('keuken') || lStr.includes('eerste divisie');
 
-  // 9. Home Fortresses (Home wins/draws in 75-88% of matches)
-  const isHomeFortress = lStr.includes('süper lig') || lStr.includes('super lig') ||
-    lStr.includes('pro league - saudi') ||
-    lStr.includes('saudi') || lStr.includes('primeira liga') ||
-    lStr.includes('serie a');
+    // 9. Home Fortresses (Home wins/draws in 75-88% of matches)
+    const isHomeFortress = lStr.includes('süper lig') || lStr.includes('super lig') ||
+      lStr.includes('pro league - saudi') ||
+      lStr.includes('saudi') || lStr.includes('primeira liga') ||
+      lStr.includes('serie a');
 
-  let recommendation = '';
-  let primarySafe = '';
-  let strategyAnalysis = '';
+    let recommendation = '';
+    let primarySafe = '';
+    let strategyAnalysis = '';
 
-  const isMajorTopLeague = lStr.includes('premier league') ||
-    (lStr.includes('la liga') && !lStr.includes('2')) ||
-    (lStr.includes('serie a') && !lStr.includes('brazil')) ||
-    (lStr.includes('bundesliga') && !lStr.includes('2.')) ||
-    (lStr.includes('ligue 1')) ||
-    isUCL || isEuroCups;
-  // ── 0. BLOCKBUSTER CLASHES & FRIENDLIES ──
-  if (isFriendly) {
-    if ((fHp >= 60 || (hasOdds && hOdds <= 1.55)) && !isAwayFav) {
-      recommendation = `${home} to Win (1)`;
-      primarySafe = `Safe: 1X (${home} or Draw)`;
-      strategyAnalysis = `Club Friendly: Clear Home edge (${fHp}% Win).`;
-    } else if ((fAp >= 58 || (hasOdds && aOdds <= 1.55)) && !isHomeFav) {
-      recommendation = `${away} to Win (2)`;
-      primarySafe = `Safe: X2 (${away} or Draw)`;
-      strategyAnalysis = `Club Friendly: Clear Away edge (${fAp}% Win).`;
-    } else if (isHomeFav && prob1X >= 64 && !isOddsClose) {
-      recommendation = `1X (${home} or Draw)`;
-      primarySafe = `Safe: 1X (${home} or Draw)`;
-      strategyAnalysis = `Club Friendly: Home Double Chance edge (1X ${prob1X}%).`;
-    } else if (isAwayFav && probX2 >= 64 && !isOddsClose) {
-      recommendation = `X2 (${away} or Draw)`;
-      primarySafe = `Safe: X2 (${away} or Draw)`;
-      strategyAnalysis = `Club Friendly: Away Double Chance edge (X2 ${probX2}%).`;
-    } else {
-      recommendation = `Over 1.5 Goals`;
-      primarySafe = `Safe: Over 1.5 Goals`;
-      strategyAnalysis = `Club Friendly: Balanced exhibition match — Goals Market (Over 1.5).`;
-    }
-  } else if (!hasOdds && !isMajorTopLeague) {
-    if (isDefensive) {
-      recommendation = `Under 3.5 Goals`;
-      primarySafe = `Safe: Under 3.5 Goals`;
-      strategyAnalysis = `No-Odds Defensive Fixture: Safer Under 3.5 Goals instead of guessing a side.`;
-    } else {
-      recommendation = `Over 1.5 Goals`;
-      primarySafe = `Safe: Over 1.5 Goals`;
-      strategyAnalysis = `No-Odds Fixture: Avoids cross-tier form guesses — Goals Market (Over 1.5).`;
-    }
-  } else if (isBig) {
-    const noClearBigFav = hasOdds && hOdds > 2.20 && aOdds > 2.20;
-    const hFormPct = parseFormStr(homeFormStr);
-    const aFormPct = parseFormStr(awayFormStr);
-    const favHasColdForm =
-      (isHomeOddsFav && hFormPct <= 40 && aFormPct >= 60) ||
-      (isAwayOddsFav && aFormPct <= 40 && hFormPct >= 60);
-    if (isOddsClose || isCoinFlip || noClearBigFav || favHasColdForm) {
-      if (isDefensive || isSouthAmericanCups) {
-        recommendation = `Under 3.5 Goals`;
-        primarySafe = `Safe: Under 3.5 Goals`;
-        strategyAnalysis = `Blockbuster Derby (${league}): Heavyweight clash with close odds. Defensive buffer (Under 3.5).`;
+    const isMajorTopLeague = lStr.includes('premier league') ||
+      (lStr.includes('la liga') && !lStr.includes('2')) ||
+      (lStr.includes('serie a') && !lStr.includes('brazil')) ||
+      (lStr.includes('bundesliga') && !lStr.includes('2.')) ||
+      (lStr.includes('ligue 1')) ||
+      isUCL || isEuroCups;
+    // ── 0. BLOCKBUSTER CLASHES & FRIENDLIES ──
+    if (isFriendly) {
+      if ((fHp >= 60 || (hasOdds && hOdds <= 1.55)) && !isAwayFav) {
+        recommendation = `${home} to Win (1)`;
+        primarySafe = `Safe: 1X (${home} or Draw)`;
+        strategyAnalysis = `Club Friendly: Clear Home edge (${fHp}% Win).`;
+      } else if ((fAp >= 58 || (hasOdds && aOdds <= 1.55)) && !isHomeFav) {
+        recommendation = `${away} to Win (2)`;
+        primarySafe = `Safe: X2 (${away} or Draw)`;
+        strategyAnalysis = `Club Friendly: Clear Away edge (${fAp}% Win).`;
+      } else if (isHomeFav && prob1X >= 64 && !isOddsClose) {
+        recommendation = `1X (${home} or Draw)`;
+        primarySafe = `Safe: 1X (${home} or Draw)`;
+        strategyAnalysis = `Club Friendly: Home Double Chance edge (1X ${prob1X}%).`;
+      } else if (isAwayFav && probX2 >= 64 && !isOddsClose) {
+        recommendation = `X2 (${away} or Draw)`;
+        primarySafe = `Safe: X2 (${away} or Draw)`;
+        strategyAnalysis = `Club Friendly: Away Double Chance edge (X2 ${probX2}%).`;
       } else {
         recommendation = `Over 1.5 Goals`;
         primarySafe = `Safe: Over 1.5 Goals`;
-        strategyAnalysis = `Blockbuster Clash (${league}): Evenly matched titans, goals market is the winning pick (Over 1.5).`;
+        strategyAnalysis = `Club Friendly: Balanced exhibition match — Goals Market (Over 1.5).`;
       }
-    } else if (isAwayOddsFav && fAp > fHp) {
-      recommendation = `X2 (${away} or Draw)`;
-      primarySafe = `Safe: X2 (${away} or Draw)`;
-      strategyAnalysis = `Blockbuster Clash (${league}): ${away} leads for market and model (X2 Double Chance - No blind home bias).`;
-    } else if (isHomeOddsFav && fHp > fAp) {
-      recommendation = `1X (${home} or Draw)`;
-      primarySafe = `Safe: 1X (${home} or Draw)`;
-      strategyAnalysis = `Blockbuster Clash (${league}): ${home} leads for market and model (1X Double Chance).`;
-    } else {
-      recommendation = `Over 1.5 Goals`;
-      primarySafe = `Safe: Over 1.5 Goals`;
-      strategyAnalysis = `Blockbuster Clash (${league}): Market and model disagree on the favourite - Goals Market (Over 1.5).`;
-    }
-  } else if (isGiantVsChallenger(home, away)) {
-    const homeLast2 = String(homeFormStr || '').toUpperCase().replace(/[^WDL]/g, '').slice(-2);
-    const awayLast2 = String(awayFormStr || '').toUpperCase().replace(/[^WDL]/g, '').slice(-2);
-    const toughLast2 = new Set(['LD', 'LL', 'LW']);
-    const isToughForm = toughLast2.has(homeLast2) || toughLast2.has(awayLast2);
-    const clearAwayGiant = !isToughForm && isAwayOddsFav && fAp >= 55 && (!hasOdds || aOdds <= 1.65);
-    const clearHomeGiant = !isToughForm && isHomeOddsFav && fHp >= 55 && (!hasOdds || hOdds <= 1.65);
-    if (clearAwayGiant && fAp > fHp) {
-      recommendation = `X2 (${away} or Draw)`;
-      primarySafe = `Safe: X2 (${away} or Draw)`;
-      strategyAnalysis = `Challenging Tier-2 Trip (${league}): Shielded ${away} with X2 Double Chance (no blind direct win).`;
-    } else if (clearHomeGiant && fHp > fAp) {
-      recommendation = `1X (${home} or Draw)`;
-      primarySafe = `Safe: 1X (${home} or Draw)`;
-      strategyAnalysis = `Challenging Tier-2 Visit (${league}): Shielded ${home} with 1X Double Chance against stubborn challenger.`;
-    } else {
-      recommendation = `Under 3.5 Goals`;
-      primarySafe = `Safe: Under 3.5 Goals`;
-      strategyAnalysis = `Challenging Matchup (${league}): Stubborn challenger vs top club — Under 3.5 Goals buffer.`;
-    }
-  }
-
-  // ── 1. SPECIALIZED TOURNAMENT LOGIC ──
-  else if (isUCL || isEuroCups) {
-    if (fHp >= 65 && !isAwayFav) {
-      recommendation = `${home} to Win (1)`;
-      primarySafe = `Safe: 1X (${home} or Draw)`;
-      strategyAnalysis = `European Cup: Heavy Home Favorite (${fHp}% Win).`;
-    } else if (fAp >= 60 && !isHomeFav) {
-      recommendation = `${away} to Win (2)`;
-      primarySafe = `Safe: X2 (${away} or Draw)`;
-      strategyAnalysis = `European Cup: Dominant Away Giant (${fAp}% Win).`;
-    } else if (isAwayFav && probX2 >= 65) {
-      recommendation = `X2 (${away} or Draw)`;
-      primarySafe = `Safe: X2 (${away} or Draw)`;
-      strategyAnalysis = `European Cup: Compound X2 Advantage for Away Quality (${probX2}%).`;
-    } else if (isHomeFav && prob1X >= 65) {
-      recommendation = `1X (${home} or Draw)`;
-      primarySafe = `Safe: 1X (${home} or Draw)`;
-      strategyAnalysis = `European Cup: Compound 1X Advantage for Home (${prob1X}%).`;
-    } else {
-      recommendation = `Over 1.5 Goals`;
-      primarySafe = `Safe: Over 1.5 Goals`;
-      strategyAnalysis = `European Cup Strategy: Open Goals Market (Over 1.5).`;
-    }
-  }
-
-  // ── 2. SOUTH AMERICAN CONTINENTAL & INTERNATIONAL TOURNAMENTS ──
-  else if (isSouthAmericanCups || isInternational) {
-    // Double chance is only sold on the side the model actually leads, and
-    // never in a coin flip. Selling the underdog's win-or-draw (e.g. 1X at
-    // 38/21/41) is how tight internationals turned into lost tickets.
-    const homeLeads = fHp > fAp;
-    const dcCoverage = homeLeads ? prob1X : probX2;
-    if (!isCoinFlip && fHp >= 65 && !isAwayFav) {
-      recommendation = `${home} to Win (1)`;
-      primarySafe = `Safe: 1X (${home} or Draw)`;
-      strategyAnalysis = `International/Continental: Strong Host Advantage (${fHp}%).`;
-    } else if (!isCoinFlip && fAp >= 60 && !isHomeFav) {
-      recommendation = `${away} to Win (2)`;
-      primarySafe = `Safe: X2 (${away} or Draw)`;
-      strategyAnalysis = `International/Continental: Superior Away Giant (${fAp}%).`;
-    } else if (!isCoinFlip && dcCoverage >= 64) {
-      recommendation = homeLeads ? `1X (${home} or Draw)` : `X2 (${away} or Draw)`;
-      primarySafe = `Safe: ${recommendation}`;
-      strategyAnalysis = `International/Continental: Compound ${homeLeads ? '1X' : 'X2'} Coverage (${dcCoverage}%).`;
-    } else {
-      // No side edge worth selling: use the goals market instead. Low-scoring
-      // continental profiles keep the Under 3.5 buffer; open international
-      // fixtures get Over 1.5 (the far more reliable side of that market).
-      const preferUnder = isDefensive || isSouthAmericanCups;
-      recommendation = preferUnder ? `Under 3.5 Goals` : `Over 1.5 Goals`;
-      primarySafe = `Safe: ${recommendation}`;
-      strategyAnalysis = isCoinFlip
-        ? `International/Continental: Coin-flip fixture (${fHp}/${fDp}/${fAp}) - ${recommendation} instead of a thin win-or-draw.`
-        : `International/Continental Strategy: Cautious Knockout Context (${recommendation}).`;
-    }
-  }
-
-  // ── 3. DOMESTIC KNOCKOUT CUPS ──
-  else if (isDomesticCup) {
-    if (fHp >= 70 && !isAwayFav) {
-      recommendation = `${home} to Win (1)`;
-      primarySafe = `Safe: 1X (${home} or Draw)`;
-      strategyAnalysis = `Domestic Cup: Overwhelming Home Giant (Prob >= 70%).`;
-    } else if (fAp >= 65 && !isHomeFav) {
-      recommendation = `${away} to Win (2)`;
-      primarySafe = `Safe: X2 (${away} or Draw)`;
-      strategyAnalysis = `Domestic Cup: Quality Away Giant (Prob >= 65%).`;
-    } else if (isAwayFav && probX2 >= 65) {
-      recommendation = `X2 (${away} or Draw)`;
-      primarySafe = `Safe: X2 (${away} or Draw)`;
-      strategyAnalysis = `Domestic Cup Strategy: Away Double Chance (X2 ${probX2}%).`;
-    } else if (isHomeFav && prob1X >= 65) {
-      recommendation = `1X (${home} or Draw)`;
-      primarySafe = `Safe: 1X (${home} or Draw)`;
-      strategyAnalysis = `Domestic Cup Strategy: 1X Upset Shield (${prob1X}%).`;
-    } else {
-      recommendation = `Over 1.5 Goals`;
-      primarySafe = `Safe: Over 1.5 Goals`;
-      strategyAnalysis = `Domestic Cup Strategy: Open Knockout Action (Over 1.5).`;
-    }
-  }
-
-  // ── 3b. LOWER / SECOND-TIER LEAGUES (High parity — Double Chance or Over 1.5 Goals) ──
-  else if (isLowerLeague) {
-    if ((fHp >= 74 || (hasOdds && hOdds <= 1.35)) && !isAwayFav) {
-      recommendation = `${home} to Win (1)`;
-      primarySafe = `Safe: 1X (${home} or Draw)`;
-      strategyAnalysis = `Lower League Heavy Mismatch: Dominant Host (${fHp}% Win).`;
-    } else if ((fAp >= 70 || (hasOdds && aOdds <= 1.38)) && !isHomeFav) {
-      recommendation = `${away} to Win (2)`;
-      primarySafe = `Safe: X2 (${away} or Draw)`;
-      strategyAnalysis = `Lower League Heavy Mismatch: Dominant Visitor (${fAp}% Win).`;
-    } else if (isAwayFav && probX2 >= 64 && !isOddsClose) {
-      recommendation = `X2 (${away} or Draw)`;
-      primarySafe = `Safe: X2 (${away} or Draw)`;
-      strategyAnalysis = `Lower League Strategy: Away Double Chance Shield (X2 ${probX2}%).`;
-    } else if (isHomeFav && prob1X >= 64 && !isOddsClose) {
-      recommendation = `1X (${home} or Draw)`;
-      primarySafe = `Safe: 1X (${home} or Draw)`;
-      strategyAnalysis = `Lower League Strategy: Home Double Chance Shield (1X ${prob1X}%).`;
-    } else {
-      recommendation = `Over 1.5 Goals`;
-      primarySafe = `Safe: Over 1.5 Goals`;
-      strategyAnalysis = `Lower League Goals Market: Tight matchup, reliable Over 1.5 hit rate.`;
-    }
-  }
-
-  // ── 4. DEFENSIVE LEAGUES ──
-  else if (isDefensive) {
-    if (fHp >= 65 && !isAwayFav) {
-      recommendation = `${home} to Win (1)`;
-      primarySafe = `Safe: 1X (${home} or Draw)`;
-      strategyAnalysis = `Defensive League: Heavy Home Dominance (${fHp}%).`;
-    } else if (fAp >= 60 && !isHomeFav) {
-      recommendation = `${away} to Win (2)`;
-      primarySafe = `Safe: X2 (${away} or Draw)`;
-      strategyAnalysis = `Defensive League: Heavy Away Dominance (${fAp}%).`;
-    } else if (isAwayFav && probX2 >= 65) {
-      recommendation = `X2 (${away} or Draw)`;
-      primarySafe = `Safe: X2 (${away} or Draw)`;
-      strategyAnalysis = `Defensive League: Away Double Chance (X2 ${probX2}%).`;
-    } else if (isHomeFav && prob1X >= 65) {
-      recommendation = `1X (${home} or Draw)`;
-      primarySafe = `Safe: 1X (${home} or Draw)`;
-      strategyAnalysis = `Defensive League: Home Double Chance (1X ${prob1X}%).`;
-    } else {
-      recommendation = `Under 3.5 Goals`;
-      primarySafe = `Safe: Under 3.5 Goals`;
-      strategyAnalysis = `Defensive League Strategy: High-confidence Under 3.5 Goals.`;
-    }
-  }
-
-  // ── 5. HIGH-DRAW LEAGUES ──
-  else if (isHighDraw) {
-    if (fHp >= 70 && !isAwayFav) {
-      recommendation = `${home} to Win (1)`;
-      primarySafe = `Safe: 1X (${home} or Draw)`;
-      strategyAnalysis = `High-Draw League: Overwhelming Home Favorite (${fHp}%).`;
-    } else if (fAp >= 65 && !isHomeFav) {
-      recommendation = `${away} to Win (2)`;
-      primarySafe = `Safe: X2 (${away} or Draw)`;
-      strategyAnalysis = `High-Draw League: Overwhelming Away Favorite (${fAp}%).`;
-    } else if (isAwayFav && probX2 >= 62) {
-      recommendation = `X2 (${away} or Draw)`;
-      primarySafe = `Safe: X2 (${away} or Draw)`;
-      strategyAnalysis = `High-Draw League: Away Compound Shield (X2 covers draw ${fDp}%).`;
-    } else if (isHomeFav && prob1X >= 62) {
-      recommendation = `1X (${home} or Draw)`;
-      primarySafe = `Safe: 1X (${home} or Draw)`;
-      strategyAnalysis = `High-Draw League: Home Compound Shield (1X covers draw ${fDp}%).`;
-    } else {
-      recommendation = `Over 1.5 Goals`;
-      primarySafe = `Safe: Over 1.5 Goals`;
-      strategyAnalysis = `High-Draw League Strategy: Tight match goals market.`;
-    }
-  }
-
-  // ── 6. HOME FORTRESS LEAGUES (Turkey, Saudi, Portugal, Serie A) ──
-  // CRITICAL: Never blindly give 1X to underdogs when an Away giant visits (e.g. Al Nassr)
-  else if (isHomeFortress) {
-    if (fHp >= 62 && !isAwayFav) {
-      recommendation = `${home} to Win (1)`;
-      primarySafe = `Safe: 1X (${home} or Draw)`;
-      strategyAnalysis = `Home Fortress League: Dominant Host (${fHp}% Win).`;
-    } else if (isAwayFav) {
-      if (fAp >= 58 || (hasOdds && aOdds <= 1.50)) {
-        recommendation = `${away} to Win (2)`;
-        primarySafe = `Safe: X2 (${away} or Draw)`;
-        strategyAnalysis = `Home Fortress League: Dominant Away Giant overcomes fortress (${away} ${fAp}% Win).`;
+    } else if (!hasOdds && !isMajorTopLeague) {
+      if (isDefensive) {
+        recommendation = `Under 3.5 Goals`;
+        primarySafe = `Safe: Under 3.5 Goals`;
+        strategyAnalysis = `No-Odds Defensive Fixture: Safer Under 3.5 Goals instead of guessing a side.`;
       } else {
-        recommendation = `X2 (${away} or Draw)`;
-        primarySafe = `Safe: X2 (${away} or Draw)`;
-        strategyAnalysis = `Home Fortress League: Away Favorite Double Chance (X2 ${probX2}%).`;
+        recommendation = `Over 1.5 Goals`;
+        primarySafe = `Safe: Over 1.5 Goals`;
+        strategyAnalysis = `No-Odds Fixture: Avoids cross-tier form guesses — Goals Market (Over 1.5).`;
       }
-    } else if (prob1X >= 64) {
-      recommendation = `1X (${home} or Draw)`;
-      primarySafe = `Safe: 1X (${home} or Draw)`;
-      strategyAnalysis = `Home Fortress League: 1X Home Shield (${prob1X}% Win/Draw).`;
-    } else {
-      recommendation = `Over 1.5 Goals`;
-      primarySafe = `Safe: Over 1.5 Goals`;
-      strategyAnalysis = `Home Fortress League: Competitive tie goals market.`;
-    }
-  }
-
-  // ── 7. HIGH-SCORING LEAGUES ──
-  else if (isHighScoring) {
-    if (fHp >= 65 && !isAwayFav) {
-      recommendation = `${home} to Win (1)`;
-      primarySafe = `Safe: 1X (${home} or Draw)`;
-      strategyAnalysis = `Goal-Fest League: Dominant Home Team (${fHp}%).`;
-    } else if (fAp >= 60 && !isHomeFav) {
-      recommendation = `${away} to Win (2)`;
-      primarySafe = `Safe: X2 (${away} or Draw)`;
-      strategyAnalysis = `Goal-Fest League: Dominant Away Team (${fAp}%).`;
-    } else {
-      recommendation = `Over 1.5 Goals`;
-      primarySafe = `Safe: Over 1.5 Goals`;
-      strategyAnalysis = `Goal-Fest League Strategy: Reliable Over 1.5 Goals.`;
-    }
-  }
-
-  // ── 8. UNIVERSAL BASELINE ──
-  else {
-    if (fHp >= 65 && !isAwayFav) {
-      recommendation = `${home} to Win (1)`;
-      primarySafe = `Safe: 1X (${home} or Draw)`;
-      strategyAnalysis = `Clear Home Favorite (${fHp}%): Direct Win.`;
-    } else if (fAp >= 60 && !isHomeFav) {
-      recommendation = `${away} to Win (2)`;
-      primarySafe = `Safe: X2 (${away} or Draw)`;
-      strategyAnalysis = `Clear Away Favorite (${fAp}%): Direct Win.`;
-    } else if (isAwayFav && probX2 >= 64) {
-      recommendation = `X2 (${away} or Draw)`;
-      primarySafe = `Safe: X2 (${away} or Draw)`;
-      strategyAnalysis = `Away Compound Edge (X2 ${probX2}%): Covered.`;
-    } else if (isHomeFav && prob1X >= 64) {
-      recommendation = `1X (${home} or Draw)`;
-      primarySafe = `Safe: 1X (${home} or Draw)`;
-      strategyAnalysis = `Home Compound Edge (1X ${prob1X}%): Covered.`;
-    } else if (maxProb >= 42) {
-      recommendation = `Over 1.5 Goals`;
-      primarySafe = `Safe: Over 1.5 Goals`;
-      strategyAnalysis = `Competitive Match: Goals Market (Over 1.5).`;
-    } else {
-      recommendation = `Under 3.5 Goals`;
-      primarySafe = `Safe: Under 3.5 Goals`;
-      strategyAnalysis = `Balanced Contest: Low-risk Under 3.5 Goals.`;
-    }
-  }
-
-  // ── ANTI-CONTRADICTION FINAL SANITY GUARD ──
-  // Mathematically impossible for a 1/1X pick to stand if Away has overwhelming odds/probability advantage, and vice versa!
-  // The model has to lead the side too: the market can call a tight game
-  // for the home team while the probabilities point the other way.
-  const picksHomeSide = recommendation.startsWith('1X') || recommendation.includes('to Win (1)');
-  const picksAwaySide = recommendation.startsWith('X2') || recommendation.includes('to Win (2)');
-  if (isAwayFav && fAp >= fHp && picksHomeSide) {
-    const allowDirectAway = isLowerLeague
-      ? (fAp >= 70 || (hasOdds && aOdds <= 1.38))
-      : (fAp >= 60 || (hasOdds && aOdds <= 1.48));
-    if (allowDirectAway) {
-      recommendation = `${away} to Win (2)`;
-      primarySafe = `Safe: X2 (${away} or Draw)`;
-      strategyAnalysis = `Corrected Alignment: Away Giant Favoritism (${away} ${fAp}% vs ${home} ${fHp}%).`;
-    } else {
-      recommendation = `X2 (${away} or Draw)`;
-      primarySafe = `Safe: X2 (${away} or Draw)`;
-      strategyAnalysis = `Corrected Alignment: Away Compound Edge (X2 ${probX2}%).`;
-    }
-  } else if (isHomeFav && fHp >= fAp && picksAwaySide) {
-    const allowDirectHome = isLowerLeague
-      ? (fHp >= 74 || (hasOdds && hOdds <= 1.35))
-      : (fHp >= 62 || (hasOdds && hOdds <= 1.48));
-    if (allowDirectHome) {
-      recommendation = `${home} to Win (1)`;
-      primarySafe = `Safe: 1X (${home} or Draw)`;
-      strategyAnalysis = `Corrected Alignment: Home Favorite Favoritism (${home} ${fHp}% vs ${away} ${fAp}%).`;
-    } else {
-      recommendation = `1X (${home} or Draw)`;
-      primarySafe = `Safe: 1X (${home} or Draw)`;
-      strategyAnalysis = `Corrected Alignment: Home Compound Edge (1X ${prob1X}%).`;
-    }
-  }
-
-  // ── H2H EVEN-MATCHUP / DRAW-HEAVY GUARD ──
-  // If past meetings are tight (e.g. 2W-1D-2W) or draw-heavy (>= 35% draws),
-  // shield Direct Win picks with 1X/X2 unless market odds show an extreme mismatch.
-  if (h2h && (recommendation.includes('to Win (1)') || recommendation.includes('to Win (2)'))) {
-    const h2hEven = Math.abs(h2h.h - h2h.a) <= 20;
-    const h2hDrawHeavy = h2h.d >= 35;
-    if (h2hEven || h2hDrawHeavy) {
-      const pickingHome = recommendation.includes('to Win (1)');
-      const extremeMarketOdds = hasOdds && (pickingHome ? hOdds <= 1.38 : aOdds <= 1.38);
-      if (!extremeMarketOdds) {
-        if (pickingHome && prob1X >= 64) {
-          recommendation = `1X (${home} or Draw)`;
-          primarySafe = `Safe: 1X (${home} or Draw)`;
-          strategyAnalysis = `H2H Balance Guard: ${Math.round(h2h.h)}%/${Math.round(h2h.d)}%/${Math.round(h2h.a)}% past meetings — shielded with 1X.`;
-        } else if (!pickingHome && probX2 >= 64) {
-          recommendation = `X2 (${away} or Draw)`;
-          primarySafe = `Safe: X2 (${away} or Draw)`;
-          strategyAnalysis = `H2H Balance Guard: ${Math.round(h2h.h)}%/${Math.round(h2h.d)}%/${Math.round(h2h.a)}% past meetings — shielded with X2.`;
+    } else if (isBig || isRivalryMatch(home, away)) {
+      const noClearBigFav = hasOdds && hOdds > 2.20 && aOdds > 2.20;
+      const hFormPct = parseFormStr(homeFormStr);
+      const aFormPct = parseFormStr(awayFormStr);
+      const favHasColdForm =
+        (isHomeOddsFav && hFormPct <= 40 && aFormPct >= 60) ||
+        (isAwayOddsFav && aFormPct <= 40 && hFormPct >= 60);
+      const formTrap =
+        (isHomeOddsFav && (fHp < 50 || aFormPct >= hFormPct + 15)) ||
+        (isAwayOddsFav && (fAp < 50 || hFormPct >= aFormPct + 15));
+      if (isOddsClose || isCoinFlip || noClearBigFav || favHasColdForm || formTrap) {
+        if (isDefensive || isSouthAmericanCups) {
+          recommendation = `Under 3.5 Goals`;
+          primarySafe = `Safe: Under 3.5 Goals`;
+          strategyAnalysis = `Blockbuster Derby (${league}): Heavyweight clash with close odds. Defensive buffer (Under 3.5).`;
         } else {
           recommendation = `Over 1.5 Goals`;
           primarySafe = `Safe: Over 1.5 Goals`;
-          strategyAnalysis = `H2H Balance Guard: Evenly matched series — Goals Market (Over 1.5).`;
+          strategyAnalysis = `Blockbuster Clash (${league}): Evenly matched titans, goals market is the winning pick (Over 1.5).`;
+        }
+      } else if (isAwayOddsFav && fAp > fHp) {
+        recommendation = `X2 (${away} or Draw)`;
+        primarySafe = `Safe: X2 (${away} or Draw)`;
+        strategyAnalysis = `Blockbuster Clash (${league}): ${away} leads for market and model (X2 Double Chance - No blind home bias).`;
+      } else if (isHomeOddsFav && fHp > fAp) {
+        recommendation = `1X (${home} or Draw)`;
+        primarySafe = `Safe: 1X (${home} or Draw)`;
+        strategyAnalysis = `Blockbuster Clash (${league}): ${home} leads for market and model (1X Double Chance).`;
+      } else {
+        recommendation = `Over 1.5 Goals`;
+        primarySafe = `Safe: Over 1.5 Goals`;
+        strategyAnalysis = `Blockbuster Clash (${league}): Market and model disagree on the favourite - Goals Market (Over 1.5).`;
+      }
+    } else if (isGiantVsChallenger(home, away)) {
+      const homeLast2 = String(homeFormStr || '').toUpperCase().replace(/[^WDL]/g, '').slice(-2);
+      const awayLast2 = String(awayFormStr || '').toUpperCase().replace(/[^WDL]/g, '').slice(-2);
+      const toughLast2 = new Set(['LD', 'LL', 'LW']);
+      const isToughForm = toughLast2.has(homeLast2) || toughLast2.has(awayLast2);
+      const clearAwayGiant = !isToughForm && isAwayOddsFav && fAp >= 55 && (!hasOdds || aOdds <= 1.65);
+      const clearHomeGiant = !isToughForm && isHomeOddsFav && fHp >= 55 && (!hasOdds || hOdds <= 1.65);
+      if (clearAwayGiant && fAp > fHp) {
+        recommendation = `X2 (${away} or Draw)`;
+        primarySafe = `Safe: X2 (${away} or Draw)`;
+        strategyAnalysis = `Challenging Tier-2 Trip (${league}): Shielded ${away} with X2 Double Chance (no blind direct win).`;
+      } else if (clearHomeGiant && fHp > fAp) {
+        recommendation = `1X (${home} or Draw)`;
+        primarySafe = `Safe: 1X (${home} or Draw)`;
+        strategyAnalysis = `Challenging Tier-2 Visit (${league}): Shielded ${home} with 1X Double Chance against stubborn challenger.`;
+      } else {
+        recommendation = `Under 3.5 Goals`;
+        primarySafe = `Safe: Under 3.5 Goals`;
+        strategyAnalysis = `Challenging Matchup (${league}): Stubborn challenger vs top club — Under 3.5 Goals buffer.`;
+      }
+    }
+
+    // ── 1. SPECIALIZED TOURNAMENT LOGIC ──
+    else if (isUCL || isEuroCups) {
+      if (fHp >= 65 && !isAwayFav) {
+        recommendation = `${home} to Win (1)`;
+        primarySafe = `Safe: 1X (${home} or Draw)`;
+        strategyAnalysis = `European Cup: Heavy Home Favorite (${fHp}% Win).`;
+      } else if (fAp >= 60 && !isHomeFav) {
+        recommendation = `${away} to Win (2)`;
+        primarySafe = `Safe: X2 (${away} or Draw)`;
+        strategyAnalysis = `European Cup: Dominant Away Giant (${fAp}% Win).`;
+      } else if (isAwayFav && probX2 >= 65) {
+        recommendation = `X2 (${away} or Draw)`;
+        primarySafe = `Safe: X2 (${away} or Draw)`;
+        strategyAnalysis = `European Cup: Compound X2 Advantage for Away Quality (${probX2}%).`;
+      } else if (isHomeFav && prob1X >= 65) {
+        recommendation = `1X (${home} or Draw)`;
+        primarySafe = `Safe: 1X (${home} or Draw)`;
+        strategyAnalysis = `European Cup: Compound 1X Advantage for Home (${prob1X}%).`;
+      } else {
+        recommendation = `Over 1.5 Goals`;
+        primarySafe = `Safe: Over 1.5 Goals`;
+        strategyAnalysis = `European Cup Strategy: Open Goals Market (Over 1.5).`;
+      }
+    }
+
+    // ── 2. SOUTH AMERICAN CONTINENTAL & INTERNATIONAL TOURNAMENTS ──
+    else if (isSouthAmericanCups || isInternational) {
+      // Double chance is only sold on the side the model actually leads, and
+      // never in a coin flip. Selling the underdog's win-or-draw (e.g. 1X at
+      // 38/21/41) is how tight internationals turned into lost tickets.
+      const homeLeads = fHp > fAp;
+      const dcCoverage = homeLeads ? prob1X : probX2;
+      if (!isCoinFlip && fHp >= 65 && !isAwayFav) {
+        recommendation = `${home} to Win (1)`;
+        primarySafe = `Safe: 1X (${home} or Draw)`;
+        strategyAnalysis = `International/Continental: Strong Host Advantage (${fHp}%).`;
+      } else if (!isCoinFlip && fAp >= 60 && !isHomeFav) {
+        recommendation = `${away} to Win (2)`;
+        primarySafe = `Safe: X2 (${away} or Draw)`;
+        strategyAnalysis = `International/Continental: Superior Away Giant (${fAp}%).`;
+      } else if (!isCoinFlip && dcCoverage >= 64) {
+        recommendation = homeLeads ? `1X (${home} or Draw)` : `X2 (${away} or Draw)`;
+        primarySafe = `Safe: ${recommendation}`;
+        strategyAnalysis = `International/Continental: Compound ${homeLeads ? '1X' : 'X2'} Coverage (${dcCoverage}%).`;
+      } else {
+        // No side edge worth selling: use the goals market instead. Low-scoring
+        // continental profiles keep the Under 3.5 buffer; open international
+        // fixtures get Over 1.5 (the far more reliable side of that market).
+        const preferUnder = isDefensive || isSouthAmericanCups;
+        recommendation = preferUnder ? `Under 3.5 Goals` : `Over 1.5 Goals`;
+        primarySafe = `Safe: ${recommendation}`;
+        strategyAnalysis = isCoinFlip
+          ? `International/Continental: Coin-flip fixture (${fHp}/${fDp}/${fAp}) - ${recommendation} instead of a thin win-or-draw.`
+          : `International/Continental Strategy: Cautious Knockout Context (${recommendation}).`;
+      }
+    }
+
+    // ── 3. DOMESTIC KNOCKOUT CUPS ──
+    else if (isDomesticCup) {
+      if (fHp >= 70 && !isAwayFav) {
+        recommendation = `${home} to Win (1)`;
+        primarySafe = `Safe: 1X (${home} or Draw)`;
+        strategyAnalysis = `Domestic Cup: Overwhelming Home Giant (Prob >= 70%).`;
+      } else if (fAp >= 65 && !isHomeFav) {
+        recommendation = `${away} to Win (2)`;
+        primarySafe = `Safe: X2 (${away} or Draw)`;
+        strategyAnalysis = `Domestic Cup: Quality Away Giant (Prob >= 65%).`;
+      } else if (isAwayFav && probX2 >= 65) {
+        recommendation = `X2 (${away} or Draw)`;
+        primarySafe = `Safe: X2 (${away} or Draw)`;
+        strategyAnalysis = `Domestic Cup Strategy: Away Double Chance (X2 ${probX2}%).`;
+      } else if (isHomeFav && prob1X >= 65) {
+        recommendation = `1X (${home} or Draw)`;
+        primarySafe = `Safe: 1X (${home} or Draw)`;
+        strategyAnalysis = `Domestic Cup Strategy: 1X Upset Shield (${prob1X}%).`;
+      } else {
+        recommendation = `Over 1.5 Goals`;
+        primarySafe = `Safe: Over 1.5 Goals`;
+        strategyAnalysis = `Domestic Cup Strategy: Open Knockout Action (Over 1.5).`;
+      }
+    }
+
+    // ── 3b. LOWER / SECOND-TIER LEAGUES (High parity — Double Chance or Over 1.5 Goals) ──
+    else if (isLowerLeague) {
+      if ((fHp >= 74 || (hasOdds && hOdds <= 1.35)) && !isAwayFav) {
+        recommendation = `${home} to Win (1)`;
+        primarySafe = `Safe: 1X (${home} or Draw)`;
+        strategyAnalysis = `Lower League Heavy Mismatch: Dominant Host (${fHp}% Win).`;
+      } else if ((fAp >= 70 || (hasOdds && aOdds <= 1.38)) && !isHomeFav) {
+        recommendation = `${away} to Win (2)`;
+        primarySafe = `Safe: X2 (${away} or Draw)`;
+        strategyAnalysis = `Lower League Heavy Mismatch: Dominant Visitor (${fAp}% Win).`;
+      } else if (isAwayFav && probX2 >= 64 && !isOddsClose) {
+        recommendation = `X2 (${away} or Draw)`;
+        primarySafe = `Safe: X2 (${away} or Draw)`;
+        strategyAnalysis = `Lower League Strategy: Away Double Chance Shield (X2 ${probX2}%).`;
+      } else if (isHomeFav && prob1X >= 64 && !isOddsClose) {
+        recommendation = `1X (${home} or Draw)`;
+        primarySafe = `Safe: 1X (${home} or Draw)`;
+        strategyAnalysis = `Lower League Strategy: Home Double Chance Shield (1X ${prob1X}%).`;
+      } else {
+        recommendation = `Over 1.5 Goals`;
+        primarySafe = `Safe: Over 1.5 Goals`;
+        strategyAnalysis = `Lower League Goals Market: Tight matchup, reliable Over 1.5 hit rate.`;
+      }
+    }
+
+    // ── 4. DEFENSIVE LEAGUES ──
+    else if (isDefensive) {
+      if (fHp >= 65 && !isAwayFav) {
+        recommendation = `${home} to Win (1)`;
+        primarySafe = `Safe: 1X (${home} or Draw)`;
+        strategyAnalysis = `Defensive League: Heavy Home Dominance (${fHp}%).`;
+      } else if (fAp >= 60 && !isHomeFav) {
+        recommendation = `${away} to Win (2)`;
+        primarySafe = `Safe: X2 (${away} or Draw)`;
+        strategyAnalysis = `Defensive League: Heavy Away Dominance (${fAp}%).`;
+      } else if (isAwayFav && probX2 >= 65) {
+        recommendation = `X2 (${away} or Draw)`;
+        primarySafe = `Safe: X2 (${away} or Draw)`;
+        strategyAnalysis = `Defensive League: Away Double Chance (X2 ${probX2}%).`;
+      } else if (isHomeFav && prob1X >= 65) {
+        recommendation = `1X (${home} or Draw)`;
+        primarySafe = `Safe: 1X (${home} or Draw)`;
+        strategyAnalysis = `Defensive League: Home Double Chance (1X ${prob1X}%).`;
+      } else {
+        recommendation = `Under 3.5 Goals`;
+        primarySafe = `Safe: Under 3.5 Goals`;
+        strategyAnalysis = `Defensive League Strategy: High-confidence Under 3.5 Goals.`;
+      }
+    }
+
+    // ── 5. HIGH-DRAW LEAGUES ──
+    else if (isHighDraw) {
+      if (fHp >= 70 && !isAwayFav) {
+        recommendation = `${home} to Win (1)`;
+        primarySafe = `Safe: 1X (${home} or Draw)`;
+        strategyAnalysis = `High-Draw League: Overwhelming Home Favorite (${fHp}%).`;
+      } else if (fAp >= 65 && !isHomeFav) {
+        recommendation = `${away} to Win (2)`;
+        primarySafe = `Safe: X2 (${away} or Draw)`;
+        strategyAnalysis = `High-Draw League: Overwhelming Away Favorite (${fAp}%).`;
+      } else if (isAwayFav && probX2 >= 62) {
+        recommendation = `X2 (${away} or Draw)`;
+        primarySafe = `Safe: X2 (${away} or Draw)`;
+        strategyAnalysis = `High-Draw League: Away Compound Shield (X2 covers draw ${fDp}%).`;
+      } else if (isHomeFav && prob1X >= 62) {
+        recommendation = `1X (${home} or Draw)`;
+        primarySafe = `Safe: 1X (${home} or Draw)`;
+        strategyAnalysis = `High-Draw League: Home Compound Shield (1X covers draw ${fDp}%).`;
+      } else {
+        recommendation = `Over 1.5 Goals`;
+        primarySafe = `Safe: Over 1.5 Goals`;
+        strategyAnalysis = `High-Draw League Strategy: Tight match goals market.`;
+      }
+    }
+
+    // ── 6. HOME FORTRESS LEAGUES (Turkey, Saudi, Portugal, Serie A) ──
+    // CRITICAL: Never blindly give 1X to underdogs when an Away giant visits (e.g. Al Nassr)
+    else if (isHomeFortress) {
+      if (fHp >= 62 && !isAwayFav) {
+        recommendation = `${home} to Win (1)`;
+        primarySafe = `Safe: 1X (${home} or Draw)`;
+        strategyAnalysis = `Home Fortress League: Dominant Host (${fHp}% Win).`;
+      } else if (isAwayFav) {
+        if (fAp >= 58 || (hasOdds && aOdds <= 1.50)) {
+          recommendation = `${away} to Win (2)`;
+          primarySafe = `Safe: X2 (${away} or Draw)`;
+          strategyAnalysis = `Home Fortress League: Dominant Away Giant overcomes fortress (${away} ${fAp}% Win).`;
+        } else {
+          recommendation = `X2 (${away} or Draw)`;
+          primarySafe = `Safe: X2 (${away} or Draw)`;
+          strategyAnalysis = `Home Fortress League: Away Favorite Double Chance (X2 ${probX2}%).`;
+        }
+      } else if (prob1X >= 64) {
+        recommendation = `1X (${home} or Draw)`;
+        primarySafe = `Safe: 1X (${home} or Draw)`;
+        strategyAnalysis = `Home Fortress League: 1X Home Shield (${prob1X}% Win/Draw).`;
+      } else {
+        recommendation = `Over 1.5 Goals`;
+        primarySafe = `Safe: Over 1.5 Goals`;
+        strategyAnalysis = `Home Fortress League: Competitive tie goals market.`;
+      }
+    }
+
+    // ── 7. HIGH-SCORING LEAGUES ──
+    else if (isHighScoring) {
+      if (fHp >= 65 && !isAwayFav) {
+        recommendation = `${home} to Win (1)`;
+        primarySafe = `Safe: 1X (${home} or Draw)`;
+        strategyAnalysis = `Goal-Fest League: Dominant Home Team (${fHp}%).`;
+      } else if (fAp >= 60 && !isHomeFav) {
+        recommendation = `${away} to Win (2)`;
+        primarySafe = `Safe: X2 (${away} or Draw)`;
+        strategyAnalysis = `Goal-Fest League: Dominant Away Team (${fAp}%).`;
+      } else {
+        recommendation = `Over 1.5 Goals`;
+        primarySafe = `Safe: Over 1.5 Goals`;
+        strategyAnalysis = `Goal-Fest League Strategy: Reliable Over 1.5 Goals.`;
+      }
+    }
+
+    // ── 8. UNIVERSAL BASELINE ──
+    else {
+      if (fHp >= 65 && !isAwayFav) {
+        recommendation = `${home} to Win (1)`;
+        primarySafe = `Safe: 1X (${home} or Draw)`;
+        strategyAnalysis = `Clear Home Favorite (${fHp}%): Direct Win.`;
+      } else if (fAp >= 60 && !isHomeFav) {
+        recommendation = `${away} to Win (2)`;
+        primarySafe = `Safe: X2 (${away} or Draw)`;
+        strategyAnalysis = `Clear Away Favorite (${fAp}%): Direct Win.`;
+      } else if (isAwayFav && probX2 >= 64) {
+        recommendation = `X2 (${away} or Draw)`;
+        primarySafe = `Safe: X2 (${away} or Draw)`;
+        strategyAnalysis = `Away Compound Edge (X2 ${probX2}%): Covered.`;
+      } else if (isHomeFav && prob1X >= 64) {
+        recommendation = `1X (${home} or Draw)`;
+        primarySafe = `Safe: 1X (${home} or Draw)`;
+        strategyAnalysis = `Home Compound Edge (1X ${prob1X}%): Covered.`;
+      } else if (maxProb >= 42) {
+        recommendation = `Over 1.5 Goals`;
+        primarySafe = `Safe: Over 1.5 Goals`;
+        strategyAnalysis = `Competitive Match: Goals Market (Over 1.5).`;
+      } else {
+        recommendation = `Under 3.5 Goals`;
+        primarySafe = `Safe: Under 3.5 Goals`;
+        strategyAnalysis = `Balanced Contest: Low-risk Under 3.5 Goals.`;
+      }
+    }
+
+    // ── ANTI-CONTRADICTION FINAL SANITY GUARD ──
+    // Mathematically impossible for a 1/1X pick to stand if Away has overwhelming odds/probability advantage, and vice versa!
+    // The model has to lead the side too: the market can call a tight game
+    // for the home team while the probabilities point the other way.
+    const picksHomeSide = recommendation.startsWith('1X') || recommendation.includes('to Win (1)');
+    const picksAwaySide = recommendation.startsWith('X2') || recommendation.includes('to Win (2)');
+    if (isAwayFav && fAp >= fHp && picksHomeSide) {
+      const allowDirectAway = isLowerLeague
+        ? (fAp >= 70 || (hasOdds && aOdds <= 1.38))
+        : (fAp >= 60 || (hasOdds && aOdds <= 1.48));
+      if (allowDirectAway) {
+        recommendation = `${away} to Win (2)`;
+        primarySafe = `Safe: X2 (${away} or Draw)`;
+        strategyAnalysis = `Corrected Alignment: Away Giant Favoritism (${away} ${fAp}% vs ${home} ${fHp}%).`;
+      } else {
+        recommendation = `X2 (${away} or Draw)`;
+        primarySafe = `Safe: X2 (${away} or Draw)`;
+        strategyAnalysis = `Corrected Alignment: Away Compound Edge (X2 ${probX2}%).`;
+      }
+    } else if (isHomeFav && fHp >= fAp && picksAwaySide) {
+      const allowDirectHome = isLowerLeague
+        ? (fHp >= 74 || (hasOdds && hOdds <= 1.35))
+        : (fHp >= 62 || (hasOdds && hOdds <= 1.48));
+      if (allowDirectHome) {
+        recommendation = `${home} to Win (1)`;
+        primarySafe = `Safe: 1X (${home} or Draw)`;
+        strategyAnalysis = `Corrected Alignment: Home Favorite Favoritism (${home} ${fHp}% vs ${away} ${fAp}%).`;
+      } else {
+        recommendation = `1X (${home} or Draw)`;
+        primarySafe = `Safe: 1X (${home} or Draw)`;
+        strategyAnalysis = `Corrected Alignment: Home Compound Edge (1X ${prob1X}%).`;
+      }
+    }
+
+    // ── H2H EVEN-MATCHUP / DRAW-HEAVY GUARD ──
+    // If past meetings are tight (e.g. 2W-1D-2W) or draw-heavy (>= 35% draws),
+    // shield Direct Win picks with 1X/X2 unless market odds show an extreme mismatch.
+    if (h2h && (recommendation.includes('to Win (1)') || recommendation.includes('to Win (2)'))) {
+      const h2hEven = Math.abs(h2h.h - h2h.a) <= 20;
+      const h2hDrawHeavy = h2h.d >= 35;
+      if (h2hEven || h2hDrawHeavy) {
+        const pickingHome = recommendation.includes('to Win (1)');
+        const extremeMarketOdds = hasOdds && (pickingHome ? hOdds <= 1.38 : aOdds <= 1.38);
+        if (!extremeMarketOdds) {
+          if (pickingHome && prob1X >= 64) {
+            recommendation = `1X (${home} or Draw)`;
+            primarySafe = `Safe: 1X (${home} or Draw)`;
+            strategyAnalysis = `H2H Balance Guard: ${Math.round(h2h.h)}%/${Math.round(h2h.d)}%/${Math.round(h2h.a)}% past meetings — shielded with 1X.`;
+          } else if (!pickingHome && probX2 >= 64) {
+            recommendation = `X2 (${away} or Draw)`;
+            primarySafe = `Safe: X2 (${away} or Draw)`;
+            strategyAnalysis = `H2H Balance Guard: ${Math.round(h2h.h)}%/${Math.round(h2h.d)}%/${Math.round(h2h.a)}% past meetings — shielded with X2.`;
+          } else {
+            recommendation = `Over 1.5 Goals`;
+            primarySafe = `Safe: Over 1.5 Goals`;
+            strategyAnalysis = `H2H Balance Guard: Evenly matched series — Goals Market (Over 1.5).`;
+          }
         }
       }
     }
-  }
 
-  return { recommendation, primarySafe, strategyAnalysis };
-}
+    return { recommendation, primarySafe, strategyAnalysis };
+  }
 
   // Decision logic via League-Tailored Strategy Engine
   const { recommendation, primarySafe, strategyAnalysis } = determineLeagueStrategy(
     league, home, away, fHp, fDp, fAp, isBig, hOdds, aOdds, h2h, homeFormStr, awayFormStr
   );
-  
+
   // Only quote a price when the market actually gave us one — never invent
   // a 1.70 fallback. The app renders "—" when the price is absent.
   const dnbOdds = favOdds ? Math.max(1.30, parseFloat((favOdds * 0.82).toFixed(2))) : null;
+  const isUnderVerdict = recommendation.startsWith('Under');
+  const isOverVerdict = recommendation.startsWith('Over');
+  const isSideVerdict = !isUnderVerdict && !isOverVerdict;
+  const dnbLabel = dnbOdds ? `Value: ${fav} Draw No Bet (${dnbOdds})` : `Value: ${fav} Draw No Bet`;
+  const prob1X = fHp + fDp;
+  const probX2 = fAp + fDp;
+  const dcFallback = (fHp >= fAp)
+    ? `Value: 1X (${home} or Draw)`
+    : `Value: X2 (${away} or Draw)`;
+
+  const option2 = isSideVerdict
+    ? dnbLabel
+    : (isUnderVerdict
+        ? `Value: Under 2.5 Goals`
+        : (Math.max(prob1X, probX2) >= 66 ? dcFallback : dnbLabel));
+
+  const option3 = maxProb >= 62
+    ? `Risky: ${fav} to WIN by 2+ Goals`
+    : (isUnderVerdict ? `Goals: Under 3.5 Total Goals` : `Goals: Over 1.5 Total Goals`);
+
+  const option4 = (!isUnderVerdict && fHp >= 25 && fAp >= 25)
+    ? `BTTS: Both Teams To Score - Yes`
+    : `BTTS: Both Teams To Score - No`;
+
+  const option5 = isUnderVerdict
+    ? `Alternative: ${fav} Draw No Bet${dnbOdds ? ` (${dnbOdds})` : ''}`
+    : (isOverVerdict
+        ? `Alternative: Over 2.5 Total Goals`
+        : `Alternative: ${maxProb >= 55 ? 'Over 2.5 Total Goals' : 'Over 1.5 Total Goals'}`);
+
   const stakingOptions = [
     primarySafe,
-    dnbOdds ? `Value: ${fav} Draw No Bet (${dnbOdds})` : `Value: ${fav} Draw No Bet`,
-    (isBig && maxProb < 55) ? `Goals: Over 1.5 Total Goals` : `Risky: ${fav} to WIN by 2+ Goals`,
-    `BTTS: Both Teams To Score - Yes`,
-    maxProb < 45 ? `Alternative: Under 2.5 Goals` : `Alternative: Over 2.5 Total Goals`
+    option2,
+    option3,
+    option4,
+    option5
   ];
-  
+
   const aiRating = Math.round(fAp - fHp);
 
   return {
@@ -1155,7 +1356,7 @@ function parseEspnEvent(ev, leagueLabel, leagueSlug) {
   // market publishes no 1X2 price.
   const homeRecord = homeComp.records?.[0]?.summary || null;
   const awayRecord = awayComp.records?.[0]?.summary || null;
-  
+
   const parsePoints = (records) => {
     if (!records || !records[0] || !records[0].summary) return 0;
     const parts = records[0].summary.split('-'); // e.g. "1-3-0" for W-D-L
@@ -1174,7 +1375,7 @@ function parseEspnEvent(ev, leagueLabel, leagueSlug) {
   const ai = makePrediction(homeTeam, awayTeam, hOdds, dOdds, aOdds, leagueLabel, homeForm, awayForm, ev.summaryData, homeRecord, awayRecord);
 
   // Extract match website link from ESPN links or build canonical URL
-  const matchUrl = ev.links?.find(l => l.rel?.includes('summary') || l.rel?.includes('desktop'))?.href 
+  const matchUrl = ev.links?.find(l => l.rel?.includes('summary') || l.rel?.includes('desktop'))?.href
     || (ev.id ? `https://www.espn.com/soccer/match/_/gameId/${ev.id}` : null);
 
   const homeId = String(homeComp.id || '');
@@ -1449,7 +1650,7 @@ async function fetchAllEspnFixtures(finishedEventIds = new Set()) {
           }
         }
       }
-    } catch (_) {}
+    } catch (_) { }
   }
 
   console.log(`  ESPN: fetched ${totalFetched} unique matches across leagues`);
@@ -1666,11 +1867,11 @@ function formatDigestMessage(topPicks, digestDate) {
       const prob = pickConfidence(m);
 
       msg += `#${idx + 1}  ${(m.homeTeam || '').toUpperCase()}  v  ${(m.awayTeam || '').toUpperCase()}\n` +
-             `🏆 ${shortLeague(m.league)} · ⏰ ${time}\n` +
-             `🎯 PICK  ${shortPick(m)}\n` +
-             `📊 CONF  ${confidenceBar(prob)}  ${prob}%\n` +
-             `🛡️ SAFE  ${shortSafeOption(m)}\n` +
-             `${rule}\n`;
+        `🏆 ${shortLeague(m.league)} · ⏰ ${time}\n` +
+        `🎯 PICK  ${shortPick(m)}\n` +
+        `📊 CONF  ${confidenceBar(prob)}  ${prob}%\n` +
+        `🛡️ SAFE  ${shortSafeOption(m)}\n` +
+        `${rule}\n`;
     });
     msg += '```\n';
     msg += `📲 [View all picks on the app](${PLAY_STORE_URL})\n`;
@@ -1715,7 +1916,7 @@ function evaluatePrediction(rec, hScore, aScore, hTeam, aTeam) {
   const h = parseInt(hScore, 10);
   const a = parseInt(aScore, 10);
   if (isNaN(h) || isNaN(a)) return { result: 'PENDING', isDraw: false };
-  
+
   const total = h + a;
   const isDraw = (h === a);
   const recStr = rec || '';
@@ -1786,12 +1987,12 @@ async function checkAndPostMatchResults(activePicks, matches, todayResults = [],
     }
 
     const msg = `${isPod}` +
-                `⚽ *${match.homeTeam} ${hScore} - ${aScore} ${match.awayTeam}*\n` +
-                `🏆 ${match.league || pick.league || ''}\n\n` +
-                `💡 *Our Pick:* ${pick.recommendation}\n` +
-                `${statusLine}\n\n` +
-                `🌐 [View Full Match Details & Scorecard](https://kwesiwindsurf-crypto.github.io/ai-football-predictions/)\n` +
-                `📲 _Check the app for live results & upcoming predictions!_`;
+      `⚽ *${match.homeTeam} ${hScore} - ${aScore} ${match.awayTeam}*\n` +
+      `🏆 ${match.league || pick.league || ''}\n\n` +
+      `💡 *Our Pick:* ${pick.recommendation}\n` +
+      `${statusLine}\n\n` +
+      `🌐 [View Full Match Details & Scorecard](https://kwesiwindsurf-crypto.github.io/ai-football-predictions/)\n` +
+      `📲 _Check the app for live results & upcoming predictions!_`;
 
     const success = silent ? true : await sendTelegramMessage(msg);
     if (!success) {
@@ -1836,26 +2037,26 @@ async function postDailyDashboardToTelegram(todayResults) {
   });
 
   let msg = `📊 *DAILY PERFORMANCE DASHBOARD* 📊\n` +
-            `📅 *${dateFormatted}*\n\n` +
-            `🎯 *Today's Scorecard:*\n` +
-            `✅ *Wins:* ${wins}\n` +
-            `🤝 *Draws:* ${draws} match${draws === 1 ? '' : 'es'}\n` +
-            `❌ *Losses:* ${losses}\n` +
-            `📈 *Accuracy:* ${winRate}% (${wins}/${decided || total})\n\n` +
-            `────────────────────\n` +
-            `📋 *Matches Breakdown:*\n`;
+    `📅 *${dateFormatted}*\n\n` +
+    `🎯 *Today's Scorecard:*\n` +
+    `✅ *Wins:* ${wins}\n` +
+    `🤝 *Draws:* ${draws} match${draws === 1 ? '' : 'es'}\n` +
+    `❌ *Losses:* ${losses}\n` +
+    `📈 *Accuracy:* ${winRate}% (${wins}/${decided || total})\n\n` +
+    `────────────────────\n` +
+    `📋 *Matches Breakdown:*\n`;
 
   for (const r of todayResults) {
     const icon = r.result === 'WON' ? '✅' : r.result === 'LOST' ? '❌' : '🏁';
     const pod = r.isPickOfTheDay ? ' ⭐' : '';
     const drawTag = r.isDraw ? ' (Draw)' : '';
     msg += `• *${r.homeTeam} ${r.homeScore} - ${r.awayScore} ${r.awayTeam}*${pod}\n` +
-           `  Pick: ${r.recommendation} ➔ ${icon} *${r.result}*${drawTag}\n`;
+      `  Pick: ${r.recommendation} ➔ ${icon} *${r.result}*${drawTag}\n`;
   }
 
   msg += `────────────────────\n` +
-         `📲 [View all picks on the app](https://play.google.com/store/apps/details?id=com.xantechs.predictions&pcampaignid=web_share)\n` +
-         `🌐 [Top 5 Scorecard](https://kwesiwindsurf-crypto.github.io/ai-football-predictions/)`;
+    `📲 [View all picks on the app](https://play.google.com/store/apps/details?id=com.xantechs.predictions&pcampaignid=web_share)\n` +
+    `🌐 [Top 5 Scorecard](https://kwesiwindsurf-crypto.github.io/ai-football-predictions/)`;
 
   const success = await sendTelegramMessage(msg);
   if (success) {
@@ -1949,7 +2150,7 @@ async function main() {
         }
       }
     }
-  } catch (_) {}
+  } catch (_) { }
 
   const persistedMatches = [...historicalMatchesMap.values(), ...existingMatchesMap.values()];
   const finishedEventIds = new Set(
@@ -1994,7 +2195,7 @@ async function main() {
       m.date.startsWith(digestDate) ||
       m.status === 'live'
     ));
-  
+
   // Process in small batches to avoid spamming the API
   const batchSize = 10;
   for (let i = 0; i < matchesToEnrich.length; i += batchSize) {
@@ -2021,7 +2222,7 @@ async function main() {
       m.prediction = makePrediction(m.homeTeam, m.awayTeam, m.homeOdds, m.drawOdds, m.awayOdds, m.league, m.homeForm, m.awayForm, m.h2hSummary, m.homeRecord, m.awayRecord);
     }));
   }
-  
+
   // Coverage line so a silent H2H failure can never hide again.
   const h2hCoverage = matches.filter(m => m.h2hSummary).length;
   console.log(`H2H: ${h2hCoverage}/${matches.length} fixtures have head-to-head history`);
@@ -2070,7 +2271,7 @@ async function main() {
     if (m.homeOdds != null) continue;
     // Only repair the same fixture — event ids are unique per match.
     if (existing.espnEventId != null && m.espnEventId != null &&
-        String(existing.espnEventId) !== String(m.espnEventId)) continue;
+      String(existing.espnEventId) !== String(m.espnEventId)) continue;
 
     m.homeOdds = existing.homeOdds;
     m.drawOdds = existing.drawOdds ?? null;
@@ -2216,7 +2417,7 @@ async function main() {
           });
         }
       }
-    } catch (_) {}
+    } catch (_) { }
   }
   console.log(`  Fetched full table standings for ${standingsByLeague.length} competitions.`);
 
@@ -2238,158 +2439,158 @@ async function main() {
   historicalMatches.sort((a, b) => new Date(b.date) - new Date(a.date));
   console.log(`\n  Permanent historical archive: ${historicalMatches.length} total matches preserved for the website.`);
 
-function buildAllTimeStats(historicalMatches) {
-  const decided = [];
-  for (const m of historicalMatches) {
-    if (!m || (m.status !== 'finished' && m.statusShort !== 'FT')) continue;
-    const rec = m.prediction?.recommendation;
-    if (!rec) continue;
-    const ev = evaluatePrediction(rec, m.homeScore, m.awayScore, m.homeTeam, m.awayTeam);
-    if (ev.result !== 'WON' && ev.result !== 'LOST') continue;
-    let odds = 1.85;
-    const rl = rec.toLowerCase();
-    if (rl.includes('to win (1)') && m.homeOdds > 1) odds = m.homeOdds;
-    else if (rl.includes('to win (2)') && m.awayOdds > 1) odds = m.awayOdds;
-    else if (rl.includes('draw') && !rl.includes('or draw') && m.drawOdds > 1) odds = m.drawOdds;
-    else if (rl.startsWith('1x') && m.homeOdds > 1 && m.drawOdds > 1) {
-      const imp = 1 / m.homeOdds + 1 / m.drawOdds;
-      if (imp > 0) odds = Number(Math.min(5, Math.max(1.05, 1 / imp)).toFixed(2));
-    } else if (rl.startsWith('x2') && m.awayOdds > 1 && m.drawOdds > 1) {
-      const imp = 1 / m.awayOdds + 1 / m.drawOdds;
-      if (imp > 0) odds = Number(Math.min(5, Math.max(1.05, 1 / imp)).toFixed(2));
-    }
-    decided.push({
-      id: m.id,
-      homeTeam: m.homeTeam,
-      awayTeam: m.awayTeam,
-      homeScore: m.homeScore,
-      awayScore: m.awayScore,
-      pick: rec,
-      conf: pickConfidence(m),
-      hasOdds: (m.homeOdds || 0) > 0 && (m.awayOdds || 0) > 0,
-      date: m.date,
-      league: m.league || '',
-      won: ev.result === 'WON',
-      odds,
-      profit: ev.result === 'WON' ? Number((odds - 1).toFixed(2)) : -1.0,
-    });
-  }
-
-  decided.sort((a, b) => new Date(a.date) - new Date(b.date));
-
-  let wins = 0;
-  let losses = 0;
-  let netProfit = 0;
-  let oddsSum = 0;
-  const leagueMap = new Map();
-  const allPoints = [];
-
-  for (let i = 0; i < decided.length; i++) {
-    const d = decided[i];
-    if (d.won) wins++;
-    else losses++;
-    netProfit += d.profit;
-    oddsSum += d.odds;
-    if (d.league) {
-      const cur = leagueMap.get(d.league) || { wins: 0, losses: 0 };
-      if (d.won) cur.wins++;
-      else cur.losses++;
-      leagueMap.set(d.league, cur);
-    }
-    const total = i + 1;
-    allPoints.push({
-      date: d.date,
-      cumulativeUnits: Number(netProfit.toFixed(2)),
-      runningWinRate: Number(((wins / total) * 100).toFixed(1)),
-      totalBets: total,
-    });
-  }
-
-  const settledBets = wins + losses;
-  const winRate = settledBets > 0 ? Number(((wins / settledBets) * 100).toFixed(1)) : 0;
-  const roi = settledBets > 0 ? Number(((netProfit / settledBets) * 100).toFixed(1)) : 0;
-  const averageOdds = settledBets > 0 ? Number((oddsSum / settledBets).toFixed(2)) : 0;
-
-  let currentStreak = 0;
-  if (decided.length > 0) {
-    const lastWon = decided[decided.length - 1].won;
-    for (let i = decided.length - 1; i >= 0; i--) {
-      if (decided[i].won === lastWon) currentStreak++;
-      else break;
-    }
-    if (!lastWon) currentStreak = -currentStreak;
-  }
-
-  const recentForm = decided.slice(-5).reverse().map(d => (d.won ? 'W' : 'L'));
-
-  const topWinningLeagues = Array.from(leagueMap.entries())
-    .filter(([, v]) => v.wins > 0)
-    .map(([league, v]) => ({
-      league,
-      wins: v.wins,
-      losses: v.losses,
-      winRate: Number(((v.wins / (v.wins + v.losses)) * 100).toFixed(1)),
-    }))
-    .sort((a, b) => (b.wins - a.wins) || (b.winRate - a.winRate))
-    .slice(0, 7);
-
-  // Sample up to 40 progression points evenly so the file stays < 4 KB
-  let progression = allPoints;
-  if (allPoints.length > 40) {
-    progression = [];
-    const step = (allPoints.length - 1) / 39;
-    for (let i = 0; i < 40; i++) {
-      progression.push(allPoints[Math.round(i * step)]);
-    }
-  }
-
-  // Top 2 free picks per day for the last 20 days so All-Time -> Your Picks
-  // shows the full recent free pick track record (~40 picks, ~6 KB).
-  const byDay = new Map();
-  for (const d of decided) {
-    if (!d.hasOdds || !d.date) continue;
-    const day = String(d.date).slice(0, 10);
-    if (!byDay.has(day)) byDay.set(day, []);
-    byDay.get(day).push(d);
-  }
-  const recentFreePicks = [];
-  const sortedDays = Array.from(byDay.keys()).sort((a, b) => b.localeCompare(a)).slice(0, 20);
-  for (const day of sortedDays) {
-    const dayPicks = byDay.get(day).sort((a, b) => b.conf - a.conf).slice(0, 2);
-    for (const p of dayPicks) {
-      recentFreePicks.push({
-        id: p.id,
-        homeTeam: p.homeTeam,
-        awayTeam: p.awayTeam,
-        league: p.league,
-        date: p.date,
-        pick: p.pick,
-        odds: p.odds,
-        homeScore: p.homeScore,
-        awayScore: p.awayScore,
-        status: p.won ? 'won' : 'lost',
-        profit: p.profit,
+  function buildAllTimeStats(historicalMatches) {
+    const decided = [];
+    for (const m of historicalMatches) {
+      if (!m || (m.status !== 'finished' && m.statusShort !== 'FT')) continue;
+      const rec = m.prediction?.recommendation;
+      if (!rec) continue;
+      const ev = evaluatePrediction(rec, m.homeScore, m.awayScore, m.homeTeam, m.awayTeam);
+      if (ev.result !== 'WON' && ev.result !== 'LOST') continue;
+      let odds = 1.85;
+      const rl = rec.toLowerCase();
+      if (rl.includes('to win (1)') && m.homeOdds > 1) odds = m.homeOdds;
+      else if (rl.includes('to win (2)') && m.awayOdds > 1) odds = m.awayOdds;
+      else if (rl.includes('draw') && !rl.includes('or draw') && m.drawOdds > 1) odds = m.drawOdds;
+      else if (rl.startsWith('1x') && m.homeOdds > 1 && m.drawOdds > 1) {
+        const imp = 1 / m.homeOdds + 1 / m.drawOdds;
+        if (imp > 0) odds = Number(Math.min(5, Math.max(1.05, 1 / imp)).toFixed(2));
+      } else if (rl.startsWith('x2') && m.awayOdds > 1 && m.drawOdds > 1) {
+        const imp = 1 / m.awayOdds + 1 / m.drawOdds;
+        if (imp > 0) odds = Number(Math.min(5, Math.max(1.05, 1 / imp)).toFixed(2));
+      }
+      decided.push({
+        id: m.id,
+        homeTeam: m.homeTeam,
+        awayTeam: m.awayTeam,
+        homeScore: m.homeScore,
+        awayScore: m.awayScore,
+        pick: rec,
+        conf: pickConfidence(m),
+        hasOdds: (m.homeOdds || 0) > 0 && (m.awayOdds || 0) > 0,
+        date: m.date,
+        league: m.league || '',
+        won: ev.result === 'WON',
+        odds,
+        profit: ev.result === 'WON' ? Number((odds - 1).toFixed(2)) : -1.0,
       });
     }
-  }
 
-  return {
-    updatedAt: new Date().toISOString(),
-    settledBets,
-    wins,
-    losses,
-    voids: 0,
-    winRate,
-    netProfit: Number(netProfit.toFixed(2)),
-    roi,
-    averageOdds,
-    currentStreak,
-    recentForm,
-    topWinningLeagues,
-    progression,
-    recentFreePicks,
-  };
-}
+    decided.sort((a, b) => new Date(a.date) - new Date(b.date));
+
+    let wins = 0;
+    let losses = 0;
+    let netProfit = 0;
+    let oddsSum = 0;
+    const leagueMap = new Map();
+    const allPoints = [];
+
+    for (let i = 0; i < decided.length; i++) {
+      const d = decided[i];
+      if (d.won) wins++;
+      else losses++;
+      netProfit += d.profit;
+      oddsSum += d.odds;
+      if (d.league) {
+        const cur = leagueMap.get(d.league) || { wins: 0, losses: 0 };
+        if (d.won) cur.wins++;
+        else cur.losses++;
+        leagueMap.set(d.league, cur);
+      }
+      const total = i + 1;
+      allPoints.push({
+        date: d.date,
+        cumulativeUnits: Number(netProfit.toFixed(2)),
+        runningWinRate: Number(((wins / total) * 100).toFixed(1)),
+        totalBets: total,
+      });
+    }
+
+    const settledBets = wins + losses;
+    const winRate = settledBets > 0 ? Number(((wins / settledBets) * 100).toFixed(1)) : 0;
+    const roi = settledBets > 0 ? Number(((netProfit / settledBets) * 100).toFixed(1)) : 0;
+    const averageOdds = settledBets > 0 ? Number((oddsSum / settledBets).toFixed(2)) : 0;
+
+    let currentStreak = 0;
+    if (decided.length > 0) {
+      const lastWon = decided[decided.length - 1].won;
+      for (let i = decided.length - 1; i >= 0; i--) {
+        if (decided[i].won === lastWon) currentStreak++;
+        else break;
+      }
+      if (!lastWon) currentStreak = -currentStreak;
+    }
+
+    const recentForm = decided.slice(-5).reverse().map(d => (d.won ? 'W' : 'L'));
+
+    const topWinningLeagues = Array.from(leagueMap.entries())
+      .filter(([, v]) => v.wins > 0)
+      .map(([league, v]) => ({
+        league,
+        wins: v.wins,
+        losses: v.losses,
+        winRate: Number(((v.wins / (v.wins + v.losses)) * 100).toFixed(1)),
+      }))
+      .sort((a, b) => (b.wins - a.wins) || (b.winRate - a.winRate))
+      .slice(0, 7);
+
+    // Sample up to 40 progression points evenly so the file stays < 4 KB
+    let progression = allPoints;
+    if (allPoints.length > 40) {
+      progression = [];
+      const step = (allPoints.length - 1) / 39;
+      for (let i = 0; i < 40; i++) {
+        progression.push(allPoints[Math.round(i * step)]);
+      }
+    }
+
+    // Top 2 free picks per day for the last 20 days so All-Time -> Your Picks
+    // shows the full recent free pick track record (~40 picks, ~6 KB).
+    const byDay = new Map();
+    for (const d of decided) {
+      if (!d.hasOdds || !d.date) continue;
+      const day = String(d.date).slice(0, 10);
+      if (!byDay.has(day)) byDay.set(day, []);
+      byDay.get(day).push(d);
+    }
+    const recentFreePicks = [];
+    const sortedDays = Array.from(byDay.keys()).sort((a, b) => b.localeCompare(a)).slice(0, 20);
+    for (const day of sortedDays) {
+      const dayPicks = byDay.get(day).sort((a, b) => b.conf - a.conf).slice(0, 2);
+      for (const p of dayPicks) {
+        recentFreePicks.push({
+          id: p.id,
+          homeTeam: p.homeTeam,
+          awayTeam: p.awayTeam,
+          league: p.league,
+          date: p.date,
+          pick: p.pick,
+          odds: p.odds,
+          homeScore: p.homeScore,
+          awayScore: p.awayScore,
+          status: p.won ? 'won' : 'lost',
+          profit: p.profit,
+        });
+      }
+    }
+
+    return {
+      updatedAt: new Date().toISOString(),
+      settledBets,
+      wins,
+      losses,
+      voids: 0,
+      winRate,
+      netProfit: Number(netProfit.toFixed(2)),
+      roi,
+      averageOdds,
+      currentStreak,
+      recentForm,
+      topWinningLeagues,
+      progression,
+      recentFreePicks,
+    };
+  }
 
   // Write history to docs/data/history.json for persistent Git storage
   try {
