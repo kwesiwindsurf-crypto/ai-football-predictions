@@ -655,7 +655,13 @@ function determineLeagueStrategy(league, home, away, fHp, fDp, fAp, isBig, hOdds
       strategyAnalysis = `No-Odds Fixture: Avoids cross-tier form guesses — Goals Market (Over 1.5).`;
     }
   } else if (isBig) {
-    if (isOddsClose || isCoinFlip) {
+    const noClearBigFav = hasOdds && hOdds > 2.20 && aOdds > 2.20;
+    const hFormPct = parseFormStr(homeFormStr);
+    const aFormPct = parseFormStr(awayFormStr);
+    const favHasColdForm =
+      (isHomeOddsFav && hFormPct <= 40 && aFormPct >= 60) ||
+      (isAwayOddsFav && aFormPct <= 40 && hFormPct >= 60);
+    if (isOddsClose || isCoinFlip || noClearBigFav || favHasColdForm) {
       if (isDefensive || isSouthAmericanCups) {
         recommendation = `Under 3.5 Goals`;
         primarySafe = `Safe: Under 3.5 Goals`;
