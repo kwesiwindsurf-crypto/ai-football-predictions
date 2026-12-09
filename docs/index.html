@@ -2178,7 +2178,7 @@
                  EXCLUDED_LEAGUE_PATTERNS.some(re => re.test(s));
         };
 
-        const applyDataset = (staticHistory, liveJson) => {
+        const applyDataset = (staticHistory, liveJson, overlayJson = null) => {
           const officialList = Array.isArray(liveJson?.activeTelegramPicks) && liveJson.activeTelegramPicks.length > 0
             ? liveJson.activeTelegramPicks
             : (Array.isArray(json?.activeTelegramPicks) ? json.activeTelegramPicks : null);
@@ -2189,7 +2189,8 @@
             });
           }
           const rolling = liveJson.matchesData?.matches || liveJson.matches || [];
-          datasetLastUpdated = liveJson.matchesData?.lastUpdated || datasetLastUpdated;
+          const overlay = overlayJson ? (overlayJson.matchesData?.matches || overlayJson.matches || []) : [];
+          datasetLastUpdated = overlayJson?.matchesData?.lastUpdated || liveJson.matchesData?.lastUpdated || datasetLastUpdated;
           const hist = Array.isArray(liveJson.historicalMatches) ? liveJson.historicalMatches : [];
           const matchMap = new Map();
           const putMatch = (m) => {
@@ -2198,6 +2199,7 @@
           };
           [...staticHistory, ...hist].forEach(putMatch);
           rolling.forEach(putMatch);
+          overlay.forEach(putMatch);
 
           const cleanMatches = Array.from(matchMap.values()).filter(m => !isExcludedLeagueName(m.league));
           allMatches = cleanMatches.map(m => {
@@ -2230,20 +2232,20 @@
         applyDataset([], json);
         if (loading) loading.style.display = 'none';
 
-        // 2. Background Upgrade: fetch Render live deltas + full 23MB history.json
-        //    without blocking initial predictions render.
+        // 2. Background Upgrade: fetch Render /live deltas + full history.json
+        //    and merge them ON TOP of Cloudflare Edge (never replacing it).
         Promise.allSettled([
-          fetch(`${RENDER_API_URL}${cacheBuster}`).then(r => r.ok ? r.json() : null),
+          fetch(`${RENDER_API_URL}/live${cacheBuster}`).then(r => r.ok ? r.json() : null),
           fetch('./data/history.json').then(r => r.ok ? r.json() : []),
         ]).then(([renderRes, histRes]) => {
-          const liveJson = (renderRes.status === 'fulfilled' && renderRes.value && (renderRes.value.matchesData || renderRes.value.matches))
+          const renderOverlay = (renderRes.status === 'fulfilled' && renderRes.value && Array.isArray(renderRes.value.matches))
             ? renderRes.value
-            : json;
+            : null;
           const staticHist = (histRes.status === 'fulfilled' && Array.isArray(histRes.value))
             ? histRes.value
             : [];
-          if (liveJson !== json || staticHist.length > 0) {
-            applyDataset(staticHist, liveJson);
+          if (renderOverlay || staticHist.length > 0) {
+            applyDataset(staticHist, json, renderOverlay);
           }
         }).catch(() => {});
 
