@@ -2290,7 +2290,11 @@
 
       // Overall record = decided bets only (wins + losses); pending/ungraded games are excluded
       const decided = wins + losses;
-      const accuracy = decided > 0 ? Math.round((wins / decided) * 100) : 0;
+      const useQuick = quickStats && (quickStats.settledBets || 0) > decided;
+      const finalWins = useQuick ? (quickStats.wins ?? wins) : wins;
+      const finalLosses = useQuick ? (quickStats.losses ?? losses) : losses;
+      const finalDecided = finalWins + finalLosses;
+      const accuracy = finalDecided > 0 ? Math.round((finalWins / finalDecided) * 100) : 0;
 
       // Win & Loss Streaks (chronological across decided matches)
       const decidedList = allMatches
@@ -2329,8 +2333,8 @@
       }
 
       document.getElementById('tracker-accuracy').innerText = `${accuracy}%`;
-      document.getElementById('tracker-wins').innerText = wins;
-      document.getElementById('tracker-losses').innerText = losses;
+      document.getElementById('tracker-wins').innerText = finalWins;
+      document.getElementById('tracker-losses').innerText = finalLosses;
 
       // Update radial SVG ring progress
       const maxOffset = 219.9;
