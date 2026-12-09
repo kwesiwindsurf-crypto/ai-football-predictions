@@ -1835,6 +1835,7 @@
     const API_URL = RENDER_API_URL;
     let allMatches = [];
     let officialTopPickRank = new Map();
+    let quickStats = null;
     let datasetLastUpdated = null;
 
     const compareTopPicks = (a, b) => {
@@ -2108,7 +2109,7 @@
         // 1. Instant Edge Load: Fetch Cloudflare Edge (<30ms) + lightweight alltime_stats.json (<4KB)
         //    in parallel so today's predictions & the all-time scorecard paint immediately.
         let json = null;
-        let quickStats = null;
+        quickStats = null;
         const [cfResult, statsResult] = await Promise.allSettled([
           fetch(`${CF_API_URL}${cacheBuster}`).then(r => r.ok ? r.json() : null),
           fetch(`./data/alltime_stats.json${cacheBuster}`).then(r => r.ok ? r.json() : null),
