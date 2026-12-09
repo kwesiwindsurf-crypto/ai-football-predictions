@@ -1836,6 +1836,7 @@
     const CF_API_URL = 'https://ai-football-bot.xantechs00.workers.dev';
     const API_URL = RENDER_API_URL;
     let allMatches = [];
+    let officialTopPickRank = new Map();
     let datasetLastUpdated = null;
     let currentDateFilter = 'today'; // Default to Today's matches
     let currentStatusFilter = 'all';
@@ -2161,6 +2162,15 @@
         };
 
         const applyDataset = (staticHistory, liveJson) => {
+          const officialList = Array.isArray(liveJson?.activeTelegramPicks) && liveJson.activeTelegramPicks.length > 0
+            ? liveJson.activeTelegramPicks
+            : (Array.isArray(json?.activeTelegramPicks) ? json.activeTelegramPicks : null);
+          if (officialList) {
+            officialTopPickRank = new Map();
+            officialList.forEach((p, idx) => {
+              if (p && p.id) officialTopPickRank.set(p.id, p.rank || (p.isPickOfTheDay ? 1 : idx + 1));
+            });
+          }
           const rolling = liveJson.matchesData?.matches || liveJson.matches || [];
           datasetLastUpdated = liveJson.matchesData?.lastUpdated || datasetLastUpdated;
           const hist = Array.isArray(liveJson.historicalMatches) ? liveJson.historicalMatches : [];
@@ -2614,6 +2624,9 @@
       // Sort by highest AI confidence & edge, and show ONLY the Top 5 picks per day
       const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.xantechs.predictions&pcampaignid=web_share';
       const byConfidence = (a, b) => {
+        const rankA = officialTopPickRank.get(a.id) ?? 999;
+        const rankB = officialTopPickRank.get(b.id) ?? 999;
+        if (rankA !== rankB) return rankA - rankB;
         const hasOddsA = (Number(a.homeOdds) > 0 && Number(a.awayOdds) > 0) ? 1 : 0;
         const hasOddsB = (Number(b.homeOdds) > 0 && Number(b.awayOdds) > 0) ? 1 : 0;
         if (hasOddsB !== hasOddsA) return hasOddsB - hasOddsA;
