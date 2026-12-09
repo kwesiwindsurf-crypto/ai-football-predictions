@@ -171,7 +171,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Castellón-Eibar-2026-12-09",
@@ -319,7 +321,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "FC-Andorra-Mallorca-2026-12-09",
@@ -493,7 +497,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Granada-Tenerife-2026-12-09",
@@ -667,7 +673,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Arsenal-Real-Madrid-2026-12-09",
@@ -874,7 +882,7 @@
     "venue": "Emirates Stadium, London",
     "venueName": "Emirates Stadium",
     "venueCity": "London",
-    "attendance": null,
+    "attendance": 58226,
     "seriesSummary": null,
     "referee": null,
     "prediction": {
@@ -893,7 +901,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Borussia-Dortmund-Internazionale-2026-12-09",
@@ -1048,7 +1058,7 @@
     "venue": "Signal Iduna Park, Aue",
     "venueName": "Signal Iduna Park",
     "venueCity": "Aue",
-    "attendance": null,
+    "attendance": 81365,
     "seriesSummary": null,
     "referee": null,
     "prediction": {
@@ -1067,7 +1077,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "LASK-Linz-Fenerbahce-2026-12-09",
@@ -1261,7 +1273,7 @@
     "venue": "Raiffeisen Arena (Linz), Linz",
     "venueName": "Raiffeisen Arena (Linz)",
     "venueCity": "Linz",
-    "attendance": null,
+    "attendance": 19080,
     "seriesSummary": null,
     "referee": null,
     "prediction": {
@@ -1280,7 +1292,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Lens-Bodo/Glimt-2026-12-09",
@@ -1409,7 +1423,7 @@
     "venue": "Stade Bollaert-Delelis, Lens",
     "venueName": "Stade Bollaert-Delelis",
     "venueCity": "Lens",
-    "attendance": null,
+    "attendance": 37878,
     "seriesSummary": null,
     "referee": null,
     "prediction": {
@@ -1428,7 +1442,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Liverpool-FC-Porto-2026-12-09",
@@ -1622,7 +1638,7 @@
     "venue": "Anfield, Liverpool",
     "venueName": "Anfield",
     "venueCity": "Liverpool",
-    "attendance": null,
+    "attendance": 59997,
     "seriesSummary": null,
     "referee": null,
     "prediction": {
@@ -1641,7 +1657,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "PSV-Eindhoven-Atlético-Madrid-2026-12-09",
@@ -1796,7 +1814,7 @@
     "venue": "Philips Stadion, Eindhoven",
     "venueName": "Philips Stadion",
     "venueCity": "Eindhoven",
-    "attendance": null,
+    "attendance": 34300,
     "seriesSummary": null,
     "referee": null,
     "prediction": {
@@ -1815,7 +1833,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "VfB-Stuttgart-Lille-2026-12-09",
@@ -1957,7 +1977,7 @@
     "venue": "MHPArena, Stuttgart",
     "venueName": "MHPArena",
     "venueCity": "Stuttgart",
-    "attendance": null,
+    "attendance": 58500,
     "seriesSummary": null,
     "referee": null,
     "prediction": {
@@ -1976,7 +1996,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Derby-County-Bristol-City-2026-12-09",
@@ -2111,7 +2133,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Lincoln-City-Stoke-City-2026-12-09",
@@ -2285,7 +2309,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Preston-North-End-Portsmouth-2026-12-09",
@@ -2446,7 +2472,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Under 2.5 Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Barrow-Tamworth-2026-12-09",
@@ -2617,7 +2645,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Gateshead-FC-Halifax-Town-2026-12-09",
@@ -2723,7 +2753,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Scunthorpe-United-AFC-Fylde-2026-12-09",
@@ -2946,7 +2978,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Yeovil-Town-Wealdstone-2026-12-09",
@@ -3117,7 +3151,9 @@
         "BTTS: Both Teams To Score - Yes",
         "Alternative: Over 2.5 Total Goals"
       ]
-    }
+    },
+    "homeScorers": [],
+    "awayScorers": []
   },
   {
     "id": "Rayo-Vallecano-Athletic-Club-2026-12-09",
