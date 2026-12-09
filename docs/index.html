@@ -2236,7 +2236,7 @@
         //    and merge them ON TOP of Cloudflare Edge (never replacing it).
         Promise.allSettled([
           fetch(`${RENDER_API_URL}/live${cacheBuster}`).then(r => r.ok ? r.json() : null),
-          fetch('./data/history.json').then(r => r.ok ? r.json() : []),
+          fetch(`./data/history.json${cacheBuster}`).then(r => r.ok ? r.json() : []),
         ]).then(([renderRes, histRes]) => {
           const renderOverlay = (renderRes.status === 'fulfilled' && renderRes.value && Array.isArray(renderRes.value.matches))
             ? renderRes.value
