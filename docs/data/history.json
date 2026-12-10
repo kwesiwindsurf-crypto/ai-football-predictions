@@ -302,7 +302,7 @@
     "venue": "Nou Estadi Castalia, Castellón",
     "venueName": "Nou Estadi Castalia",
     "venueCity": "Castellón",
-    "attendance": null,
+    "attendance": 10595,
     "seriesSummary": null,
     "referee": null,
     "prediction": {
@@ -654,7 +654,7 @@
     "venue": "Nuevo Estadio de Los Cármenes, Granada",
     "venueName": "Nuevo Estadio de Los Cármenes",
     "venueCity": "Granada",
-    "attendance": null,
+    "attendance": 9424,
     "seriesSummary": null,
     "referee": null,
     "prediction": {
@@ -931657,7 +931657,16 @@
         "BTTS: Both Teams To Score - Yes (1.78)",
         "Alternative: Over 2.5 Total Goals (1.70)"
       ]
-    }
+    },
+    "stats": null,
+    "events": [],
+    "homeScorers": [],
+    "awayScorers": [],
+    "referee": null,
+    "venue": "Peristeri Stadium, Athens",
+    "venueName": "Peristeri Stadium",
+    "venueCity": "Athens",
+    "attendance": null
   },
   {
     "id": "Newcastle-United-Aston-Villa",
