@@ -211,41 +211,28 @@ const BIG_TEAMS = [
   'saint-etienne', 'montpellier', 'reims', 'metz', 'nantes'
 ];
 
-const CHALLENGER_TEAMS = [
-  // England
-  'brentford', 'brighton', 'nottingham forest', 'crystal palace', 'fulham', 'everton',
-  // Greece
-  'ofi crete', 'aris',
-  // Russia
-  'krasnodar', 'rubin kazan', 'baltika', 'rostov',
-  // Ukraine
-  'polissya zhytomyr', 'karpaty lviv', 'metalist 1925 kharkiv', 'lnz cherkasy', 'zorya luhansk',
-  // Austria
-  'lask', 'sv ried', 'tsv hartberg',
-  // Switzerland
-  'lugano', 'fc sion', 'st. gallen', 'servette',
-  // Denmark
-  'viborg', 'nordsjaelland', 'odense boldklub', 'agf aarhus',
-  // Norway
-  'viking', 'lillestrom', 'tromso', 'brann',
-  // Sweden
-  'ik sirius', 'hammarby', 'bk hacken', 'vasteras sk', 'if elfsborg',
-  // Poland
-  'gornik zabrze', 'zaglebie lubin', 'piast gliwice', 'pogon szczecin', 'jagiellonia bialystok', 'rakow czestochowa',
-  // Czech Republic
-  'slovan liberec', 'mlada boleslav', 'sigma olomouc', 'jablonec',
-  // Chile, Colombia, South Africa, Australia
-  'everton de vina del mar', 'coquimbo unido', 'deportes limache', 'palestino',
-  'independiente medellin', 'atletico bucaramanga', 'deportes tolima', 'once caldas',
-  'amazulu', 'milford fc', 'sekhukhune united', 'stellenbosch',
-  'wellington phoenix', 'western sydney wanderers', 'macarthur fc', 'auckland fc', 'brisbane roar',
-  // Lower & Second Divisions
-  'stockport county', 'oxford united', 'bradford city', 'cambridge united', 'leyton orient', 'reading',
-  'barnet', 'grimsby town', 'walsall', 'york city', 'crewe alexandra', 'gillingham',
-  'castellon', 'burgos', 'cordoba', 'eibar', 'sporting gijon', 'sporting de gijon',
-  'modena', 'mantova', 'ascoli', 'carrarese', 'avellino', 'pisa',
-  'magdeburg', 'arminia bielefeld', 'heidenheim', 'dynamo dresden',
-  'nancy', 'dunkerque', 'pau fc', 'annecy', 'red star'
+const LEAGUE_CHALLENGERS = [
+  { match: l => l.includes('premier league') && l.includes('england'), teams: ['brentford', 'brighton', 'nottingham forest', 'crystal palace', 'fulham', 'everton'] },
+  { match: l => l.includes('league one'), teams: ['stockport county', 'oxford united', 'bradford city', 'cambridge united', 'leyton orient', 'reading'] },
+  { match: l => l.includes('league two'), teams: ['barnet', 'grimsby town', 'walsall', 'york city', 'crewe alexandra', 'gillingham'] },
+  { match: l => l.includes('segunda'), teams: ['castellon', 'burgos', 'cordoba', 'eibar', 'sporting gijon', 'sporting de gijon'] },
+  { match: l => l.includes('serie b'), teams: ['modena', 'mantova', 'ascoli', 'carrarese', 'avellino', 'pisa'] },
+  { match: l => l.includes('2. bundesliga'), teams: ['magdeburg', 'arminia bielefeld', 'heidenheim', 'dynamo dresden'] },
+  { match: l => l.includes('ligue 2'), teams: ['nancy', 'dunkerque', 'pau fc', 'annecy', 'red star'] },
+  { match: l => l.includes('greece'), teams: ['ofi crete', 'aris'] },
+  { match: l => l.includes('russia'), teams: ['krasnodar', 'rubin kazan', 'baltika', 'rostov'] },
+  { match: l => l.includes('ukraine'), teams: ['polissya zhytomyr', 'karpaty lviv', 'metalist 1925 kharkiv', 'lnz cherkasy', 'zorya luhansk'] },
+  { match: l => l.includes('austria'), teams: ['lask', 'sv ried', 'tsv hartberg'] },
+  { match: l => l.includes('switzerland'), teams: ['lugano', 'fc sion', 'st. gallen', 'servette'] },
+  { match: l => l.includes('denmark'), teams: ['viborg', 'nordsjaelland', 'odense boldklub', 'agf aarhus'] },
+  { match: l => l.includes('norway'), teams: ['viking', 'lillestrom', 'tromso', 'brann'] },
+  { match: l => l.includes('sweden'), teams: ['ik sirius', 'hammarby', 'bk hacken', 'vasteras sk', 'if elfsborg'] },
+  { match: l => l.includes('poland'), teams: ['gornik zabrze', 'zaglebie lubin', 'piast gliwice', 'pogon szczecin', 'jagiellonia bialystok', 'rakow czestochowa'] },
+  { match: l => l.includes('czech'), teams: ['slovan liberec', 'mlada boleslav', 'sigma olomouc', 'jablonec'] },
+  { match: l => l.includes('chile'), teams: ['everton de vina del mar', 'coquimbo unido', 'deportes limache', 'palestino'] },
+  { match: l => l.includes('colombia'), teams: ['independiente medellin', 'atletico bucaramanga', 'deportes tolima', 'once caldas'] },
+  { match: l => l.includes('south africa'), teams: ['amazulu', 'milford fc', 'sekhukhune united', 'stellenbosch'] },
+  { match: l => l.includes('australia'), teams: ['wellington phoenix', 'western sydney wanderers', 'macarthur fc', 'auckland fc', 'brisbane roar'] }
 ];
 
 function normalizeTeamStr(str) {
@@ -364,14 +351,17 @@ function isRivalryMatch(homeTeam, awayTeam) {
 
 function isBigGame(homeTeam, awayTeam) {
   return BIG_TEAMS.some(t => matchesTeamToken(homeTeam, t)) &&
-         BIG_TEAMS.some(t => matchesTeamToken(awayTeam, t));
+    BIG_TEAMS.some(t => matchesTeamToken(awayTeam, t));
 }
 
-function isGiantVsChallenger(homeTeam, awayTeam) {
+function isGiantVsChallenger(homeTeam, awayTeam, league = '') {
+  const l = (league || '').toLowerCase();
+  const group = LEAGUE_CHALLENGERS.find(g => g.match(l));
+  if (!group) return false;
   const hBig = BIG_TEAMS.some(t => matchesTeamToken(homeTeam, t));
   const aBig = BIG_TEAMS.some(t => matchesTeamToken(awayTeam, t));
-  const hChal = CHALLENGER_TEAMS.some(t => matchesTeamToken(homeTeam, t));
-  const aChal = CHALLENGER_TEAMS.some(t => matchesTeamToken(awayTeam, t));
+  const hChal = group.teams.some(t => matchesTeamToken(homeTeam, t));
+  const aChal = group.teams.some(t => matchesTeamToken(awayTeam, t));
   return (hBig && aChal) || (aBig && hChal);
 }
 
@@ -855,24 +845,14 @@ function makePrediction(home, away, hOdds, dOdds, aOdds, league, homeFormStr, aw
         primarySafe = `Safe: Over 1.5 Goals`;
         strategyAnalysis = `Blockbuster Clash (${league}): Market and model disagree on the favourite - Goals Market (Over 1.5).`;
       }
-    } else if (isGiantVsChallenger(home, away)) {
+    } else if (isGiantVsChallenger(home, away, league) && !(hasOdds && (hOdds <= 1.28 || aOdds <= 1.28))) {
       const homeLast2 = String(homeFormStr || '').toUpperCase().replace(/[^WDL]/g, '').slice(-2);
       const awayLast2 = String(awayFormStr || '').toUpperCase().replace(/[^WDL]/g, '').slice(-2);
       const toughLast2 = new Set(['LD', 'LL', 'LW']);
       const isToughForm = toughLast2.has(homeLast2) || toughLast2.has(awayLast2);
       const clearAwayGiant = !isToughForm && isAwayOddsFav && fAp >= 55 && (!hasOdds || aOdds <= 1.65);
       const clearHomeGiant = !isToughForm && isHomeOddsFav && fHp >= 55 && (!hasOdds || hOdds <= 1.65);
-      const overwhelmingHomeGiant = !isToughForm && isHomeOddsFav && fHp >= 72 && hasOdds && hOdds <= 1.30;
-      const overwhelmingAwayGiant = !isToughForm && isAwayOddsFav && fAp >= 70 && hasOdds && aOdds <= 1.30;
-      if (overwhelmingHomeGiant && fHp > fAp) {
-        recommendation = `${home} to Win (1)`;
-        primarySafe = `Safe: 1X (${home} or Draw)`;
-        strategyAnalysis = `Overwhelming Tier Mismatch (${league}): ${home} (${fHp}% @ ${hOdds}) — Direct Win.`;
-      } else if (overwhelmingAwayGiant && fAp > fHp) {
-        recommendation = `${away} to Win (2)`;
-        primarySafe = `Safe: X2 (${away} or Draw)`;
-        strategyAnalysis = `Overwhelming Tier Mismatch (${league}): ${away} (${fAp}% @ ${aOdds}) — Direct Win.`;
-      } else if (clearAwayGiant && fAp > fHp) {
+      if (clearAwayGiant && fAp > fHp) {
         recommendation = `X2 (${away} or Draw)`;
         primarySafe = `Safe: X2 (${away} or Draw)`;
         strategyAnalysis = `Challenging Tier-2 Trip (${league}): Shielded ${away} with X2 Double Chance (no blind direct win).`;
@@ -1203,8 +1183,8 @@ function makePrediction(home, away, hOdds, dOdds, aOdds, league, homeFormStr, aw
   const option2 = isSideVerdict
     ? dnbLabel
     : (isUnderVerdict
-        ? `Value: Under 2.5 Goals`
-        : (Math.max(prob1X, probX2) >= 66 ? dcFallback : dnbLabel));
+      ? `Value: Under 2.5 Goals`
+      : (Math.max(prob1X, probX2) >= 66 ? dcFallback : dnbLabel));
 
   const option3 = maxProb >= 62
     ? `Risky: ${fav} to WIN by 2+ Goals`
@@ -1217,8 +1197,8 @@ function makePrediction(home, away, hOdds, dOdds, aOdds, league, homeFormStr, aw
   const option5 = isUnderVerdict
     ? `Alternative: ${fav} Draw No Bet${dnbOdds ? ` (${dnbOdds})` : ''}`
     : (isOverVerdict
-        ? `Alternative: Over 2.5 Total Goals`
-        : `Alternative: ${maxProb >= 55 ? 'Over 2.5 Total Goals' : 'Over 1.5 Total Goals'}`);
+      ? `Alternative: Over 2.5 Total Goals`
+      : `Alternative: ${maxProb >= 55 ? 'Over 2.5 Total Goals' : 'Over 1.5 Total Goals'}`);
 
   const stakingOptions = [
     primarySafe,
