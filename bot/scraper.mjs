@@ -862,7 +862,17 @@ function makePrediction(home, away, hOdds, dOdds, aOdds, league, homeFormStr, aw
       const isToughForm = toughLast2.has(homeLast2) || toughLast2.has(awayLast2);
       const clearAwayGiant = !isToughForm && isAwayOddsFav && fAp >= 55 && (!hasOdds || aOdds <= 1.65);
       const clearHomeGiant = !isToughForm && isHomeOddsFav && fHp >= 55 && (!hasOdds || hOdds <= 1.65);
-      if (clearAwayGiant && fAp > fHp) {
+      const overwhelmingHomeGiant = !isToughForm && isHomeOddsFav && fHp >= 72 && hasOdds && hOdds <= 1.30;
+      const overwhelmingAwayGiant = !isToughForm && isAwayOddsFav && fAp >= 70 && hasOdds && aOdds <= 1.30;
+      if (overwhelmingHomeGiant && fHp > fAp) {
+        recommendation = `${home} to Win (1)`;
+        primarySafe = `Safe: 1X (${home} or Draw)`;
+        strategyAnalysis = `Overwhelming Tier Mismatch (${league}): ${home} (${fHp}% @ ${hOdds}) — Direct Win.`;
+      } else if (overwhelmingAwayGiant && fAp > fHp) {
+        recommendation = `${away} to Win (2)`;
+        primarySafe = `Safe: X2 (${away} or Draw)`;
+        strategyAnalysis = `Overwhelming Tier Mismatch (${league}): ${away} (${fAp}% @ ${aOdds}) — Direct Win.`;
+      } else if (clearAwayGiant && fAp > fHp) {
         recommendation = `X2 (${away} or Draw)`;
         primarySafe = `Safe: X2 (${away} or Draw)`;
         strategyAnalysis = `Challenging Tier-2 Trip (${league}): Shielded ${away} with X2 Double Chance (no blind direct win).`;
