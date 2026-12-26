@@ -838268,7 +838268,16 @@
         "BTTS: Both Teams To Score - Yes (1.78)",
         "Alternative: Over 2.5 Total Goals (1.70)"
       ]
-    }
+    },
+    "stats": null,
+    "events": [],
+    "homeScorers": [],
+    "awayScorers": [],
+    "referee": null,
+    "venue": "Al-Awwal Park, King Fahd International Stadium",
+    "venueName": "Al-Awwal Park",
+    "venueCity": "King Fahd International Stadium",
+    "attendance": null
   },
   {
     "id": "Al-Qadsiah-Al-Sadd",
